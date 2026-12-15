@@ -36,6 +36,40 @@ let celsius = C.create someValue
 
 Each unit of measure then includes functions to convert to each for example, converting each Temperature unit of measure to each other Temperature - it also includes a function to take a value and apply a unit of measure to it.
 
+### Changes to results in 1.0.16
+
+Some conversions return slightly different values from 1.0.15 and earlier. If you store results, or have tests that expect exact figures, check them when you upgrade.
+
+* **US cups:** conversions to and from cubic feet, cubic inches, cubic metres and oil barrels now use the standard US cup (236.588 ml). They previously used 240 ml.
+* **Time:** a year is now always 365 days, and a month is a twelfth of a year. Some conversions previously used an average calendar year (365.2425 days) or a rounded number of seconds. If you need calendar dates, use the .NET date and time types instead.
+* **Energy:** some conversions between electronvolts and calories or kilocalories, and between US therms and electronvolts, foot pounds or kilojoules, use more accurate figures.
+* **Data storage and data transfer rate:** some conversions to and from kibibits and mebibits (and their per second rates) use exact figures in place of rounded ones.
+
+Examples, converting a value of 1:
+
+| Area | Conversion | 1.0.15 | 1.0.16 | Difference |
+|---|---|---|---|---|
+| US cups | Cubic metres to US cups | 4166.67 | 4226.7528 | 1.4% |
+| US cups | US cups to cubic inches | 14.6457 | 14.4375 | 1.4% |
+| Energy | Calories to electronvolts | 2.6131937E+19 | 2.6114474E+19 | 0.07% |
+| Energy | US therms to foot pounds | 77816937.1 | 77798350.5 | 0.02% |
+| Energy | US therms to kilojoules | 105480.04 | 105480.4 | 0.0003% |
+| Time | Years to milliseconds | 31556952000 | 31536000000 | 0.07% |
+| Time | Months to milliseconds | 2629746000 | 2628000000 | 0.07% |
+| Time | Decades to seconds | 315400000 | 315360000 | 0.01% |
+| Data | Megabits to mebibits | 0.953670678 | 0.953674316 | 0.0004% |
+
+### Renamed units in 1.0.16
+
+Four units have new names. Code that uses the old names needs updating before it will compile.
+
+| Unit | 1.0.15 | 1.0.16 |
+|---|---|---|
+| Kilobits | `k` | `kb` |
+| Kibibits | `kibibit` | `Kib` |
+| Mebibits | `mebibit` | `Mib` |
+| Mebibits Per Second | `Mibit` | `Mibitps` |
+
 ### Acceleration
 
 	* Centimetres Per Second Squared (cmps2)
