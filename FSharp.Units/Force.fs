@@ -20,6 +20,10 @@ module Force =
         static member toPoundals(value : float<dyn>) = pdl.create(float value / 13825.4954376)
         /// Converts the supplied Dynes value to Kilogram-force
         static member toKilogramforce(value : float<dyn>) = kp.create(float value / 980665.0)
+        /// Converts the supplied Dynes value to Pounds Force
+        static member toPoundsForce(value : float<dyn>) = lbf.create(float value / 444822.16152605)
+        /// Converts the supplied Dynes value to Kilonewtons
+        static member toKilonewtons(value : float<dyn>) = kN.create(float value / 1.0e+8)
     and /// Kilogram-force (kp) units
         [<Measure>] kp =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<kp> value
@@ -29,6 +33,23 @@ module Force =
         static member toDynes(value : float<kp>) = dyn.create(float value * 980665.0)
         /// Converts the supplied Kilogram-force value to Poundals
         static member toPoundals(value : float<kp>) = pdl.create(float value * 70.93163528397)
+        /// Converts the supplied Kilogram-force value to Pounds Force
+        static member toPoundsForce(value : float<kp>) = lbf.create(float value / 0.45359237)
+        /// Converts the supplied Kilogram-force value to Kilonewtons
+        static member toKilonewtons(value : float<kp>) = kN.create(float value * 0.00980665)
+    and /// Kilonewtons (kN) units
+        [<Measure>] kN =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<kN> value
+        /// Converts the supplied Kilonewtons value to Newtons
+        static member toNewtons(value : float<kN>) = N.create(float value * 1000.0)
+        /// Converts the supplied Kilonewtons value to Dynes
+        static member toDynes(value : float<kN>) = dyn.create(float value * 1.0e+8)
+        /// Converts the supplied Kilonewtons value to Poundals
+        static member toPoundals(value : float<kN>) = pdl.create(float value / 0.000138254954376)
+        /// Converts the supplied Kilonewtons value to Kilogram-force
+        static member toKilogramforce(value : float<kN>) = kp.create(float value / 0.00980665)
+        /// Converts the supplied Kilonewtons value to Pounds Force
+        static member toPoundsForce(value : float<kN>) = lbf.create(float value / 0.0044482216152605)
     and /// Newtons (N) units
         [<Measure>] N =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<N> value
@@ -38,6 +59,10 @@ module Force =
         static member toPoundals(value : float<N>) = pdl.create(float value * 7.23301)
         /// Converts the supplied Newtons value to Kilogram-force
         static member toKilogramforce(value : float<N>) = kp.create(float value / 9.80665)
+        /// Converts the supplied Newtons value to Pounds Force
+        static member toPoundsForce(value : float<N>) = lbf.create(float value / 4.4482216152605)
+        /// Converts the supplied Newtons value to Kilonewtons
+        static member toKilonewtons(value : float<N>) = kN.create(float value / 1000.0)
     and /// Poundals (pdl) units
         [<Measure>] pdl =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<pdl> value
@@ -47,3 +72,20 @@ module Force =
         static member toDynes(value : float<pdl>) = dyn.create(float value * 13825.4954376)
         /// Converts the supplied Poundals value to Kilogram-force
         static member toKilogramforce(value : float<pdl>) = kp.create(float value / 70.93163528397)
+        /// Converts the supplied Poundals value to Pounds Force
+        static member toPoundsForce(value : float<pdl>) = lbf.create(float value / 32.174048556430446)
+        /// Converts the supplied Poundals value to Kilonewtons
+        static member toKilonewtons(value : float<pdl>) = kN.create(float value * 0.000138254954376)
+    and /// Pounds Force (lbf) units
+        [<Measure>] lbf =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<lbf> value
+        /// Converts the supplied Pounds Force value to Newtons
+        static member toNewtons(value : float<lbf>) = N.create(float value * 4.4482216152605)
+        /// Converts the supplied Pounds Force value to Dynes
+        static member toDynes(value : float<lbf>) = dyn.create(float value * 444822.16152605)
+        /// Converts the supplied Pounds Force value to Poundals
+        static member toPoundals(value : float<lbf>) = pdl.create(float value * 32.174048556430446)
+        /// Converts the supplied Pounds Force value to Kilogram-force
+        static member toKilogramforce(value : float<lbf>) = kp.create(float value * 0.45359237)
+        /// Converts the supplied Pounds Force value to Kilonewtons
+        static member toKilonewtons(value : float<lbf>) = kN.create(float value * 0.0044482216152605)

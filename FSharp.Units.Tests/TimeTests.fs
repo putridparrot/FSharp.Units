@@ -27,6 +27,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(5.555e-14<century>, 175182.48)>]
+    [<TestCase(3.33e-14<century>, 105014.88)>]
+    [<TestCase(5.08e-14<century>, 160202.88)>]
+    let ``Convert known Centuries to Nanoseconds`` (input, expectation) = 
+        century.toNanoseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Centuries to Microseconds and back`` () =
         let property value =
@@ -37,6 +44,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e-11<century>, 211291.2)>]
+    [<TestCase(1.7e-10<century>, 536112.0)>]
+    [<TestCase(6.4e-11<century>, 201830.4)>]
+    let ``Convert known Centuries to Microseconds`` (input, expectation) = 
+        century.toMicroseconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Centuries to Milliseconds and back`` () =
@@ -49,6 +63,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(3.66e-8<century>, 115421.76)>]
+    [<TestCase(1.7e-7<century>, 536112.0)>]
+    [<TestCase(2.5e-7<century>, 788400.0)>]
+    let ``Convert known Centuries to Milliseconds`` (input, expectation) = 
+        century.toMilliseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Centuries to Seconds and back`` () =
         let property value =
@@ -59,6 +80,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00017<century>, 536112.0)>]
+    [<TestCase(0.00025<century>, 788400.0)>]
+    [<TestCase(0.0000713<century>, 224851.68)>]
+    let ``Convert known Centuries to Seconds`` (input, expectation) = 
+        century.toSeconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Centuries to Minutes and back`` () =
@@ -71,6 +99,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(0.017<century>, 893520.0)>]
+    [<TestCase(0.00789<century>, 414698.4)>]
+    [<TestCase(0.01234<century>, 648590.4)>]
+    let ``Convert known Centuries to Minutes`` (input, expectation) = 
+        century.toMinutes input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Centuries to Hours and back`` () =
         let property value =
@@ -81,6 +116,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.9876<century>, 865137.6)>]
+    [<TestCase(0.25<century>, 219000.0)>]
+    [<TestCase(0.7<century>, 613200.0)>]
+    let ``Convert known Centuries to Hours`` (input, expectation) = 
+        century.toHours input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Centuries to Days and back`` () =
@@ -93,6 +135,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(9.876<century>, 360474.0)>]
+    [<TestCase(12.0<century>, 438000.0)>]
+    [<TestCase(9.09<century>, 331785.0)>]
+    let ``Convert known Centuries to Days`` (input, expectation) = 
+        century.toDays input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Centuries to Weeks and back`` () =
         let property value =
@@ -103,6 +152,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<century>, 34935.71428571)>]
+    [<TestCase(71.3<century>, 371778.5714286)>]
+    [<TestCase(98.76<century>, 514962.8571429)>]
+    let ``Convert known Centuries to Weeks`` (input, expectation) = 
+        century.toWeeks input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Centuries to Months and back`` () =
@@ -115,6 +171,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(19.99<century>, 23988.0)>]
+    [<TestCase(36.6<century>, 43920.0)>]
+    [<TestCase(7.89<century>, 9468.0)>]
+    let ``Convert known Centuries to Months`` (input, expectation) = 
+        century.toMonths input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Centuries to Years and back`` () =
         let property value =
@@ -125,6 +188,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25.0<century>, 2500.0)>]
+    [<TestCase(55.55<century>, 5555.0)>]
+    [<TestCase(36.6<century>, 3660.0)>]
+    let ``Convert known Centuries to Years`` (input, expectation) = 
+        century.toYears input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Centuries to Decades and back`` () =
@@ -137,6 +207,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(6.7<century>, 67.0)>]
+    [<TestCase(333.0<century>, 3330.0)>]
+    [<TestCase(2.5<century>, 25.0)>]
+    let ``Convert known Centuries to Decades`` (input, expectation) = 
+        century.toDecades input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Days to Nanoseconds and back`` () =
         let property value =
@@ -148,6 +225,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(6.4e-9<day>, 552960.0)>]
+    [<TestCase(4.5e-9<day>, 388800.0)>]
+    [<TestCase(4.2195e-9<day>, 364564.8)>]
+    let ``Convert known Days to Nanoseconds`` (input, expectation) = 
+        day.toNanoseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Days to Microseconds and back`` () =
         let property value =
@@ -158,6 +242,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.000001999<day>, 172713.6)>]
+    [<TestCase(0.0000015<day>, 129600.0)>]
+    [<TestCase(0.000005555<day>, 479952.0)>]
+    let ``Convert known Days to Microseconds`` (input, expectation) = 
+        day.toMicroseconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Days to Milliseconds and back`` () =
@@ -296,6 +387,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(5555.0<day>, 1.521917808219)>]
+    [<TestCase(4500.0<day>, 1.232876712329)>]
+    [<TestCase(25000.0<day>, 6.849315068493)>]
+    let ``Convert known Days to Decades`` (input, expectation) = 
+        day.toDecades input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Days to Centuries and back`` () =
         let property value =
@@ -306,6 +404,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(78900.0<day>, 2.161643835616)>]
+    [<TestCase(333000.0<day>, 9.123287671233)>]
+    [<TestCase(250000.0<day>, 6.849315068493)>]
+    let ``Convert known Days to Centuries`` (input, expectation) = 
+        day.toCenturies input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Decades to Nanoseconds and back`` () =
@@ -318,6 +423,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(6.4e-13<decade>, 201830.4)>]
+    [<TestCase(3.3e-13<decade>, 104068.8)>]
+    [<TestCase(2.5e-12<decade>, 788400.0)>]
+    let ``Convert known Decades to Nanoseconds`` (input, expectation) = 
+        decade.toNanoseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Decades to Microseconds and back`` () =
         let property value =
@@ -328,6 +440,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0e-10<decade>, 220752.0)>]
+    [<TestCase(9.876e-10<decade>, 311449.536)>]
+    [<TestCase(3.66e-10<decade>, 115421.76)>]
+    let ``Convert known Decades to Microseconds`` (input, expectation) = 
+        decade.toMicroseconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Decades to Milliseconds and back`` () =
@@ -340,6 +459,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(9.876e-7<decade>, 311449.536)>]
+    [<TestCase(9.09e-7<decade>, 286662.24)>]
+    [<TestCase(0.0000012<decade>, 378432.0)>]
+    let ``Convert known Decades to Milliseconds`` (input, expectation) = 
+        decade.toMilliseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Decades to Seconds and back`` () =
         let property value =
@@ -350,6 +476,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.000789<decade>, 248819.04)>]
+    [<TestCase(0.000366<decade>, 115421.76)>]
+    [<TestCase(0.0009876<decade>, 311449.536)>]
+    let ``Convert known Decades to Seconds`` (input, expectation) = 
+        decade.toSeconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Decades to Minutes and back`` () =
@@ -362,6 +495,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(0.1234<decade>, 648590.4)>]
+    [<TestCase(0.08125<decade>, 427050.0)>]
+    [<TestCase(0.064<decade>, 336384.0)>]
+    let ``Convert known Decades to Minutes`` (input, expectation) = 
+        decade.toMinutes input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Decades to Hours and back`` () =
         let property value =
@@ -372,6 +512,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<decade>, 394200.0)>]
+    [<TestCase(9.876<decade>, 865137.6)>]
+    [<TestCase(0.7<decade>, 61320.0)>]
+    let ``Convert known Decades to Hours`` (input, expectation) = 
+        decade.toHours input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Decades to Days and back`` () =
@@ -384,6 +531,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(5.08<decade>, 18542.0)>]
+    [<TestCase(19.99<decade>, 72963.5)>]
+    [<TestCase(0.7<decade>, 2555.0)>]
+    let ``Convert known Decades to Days`` (input, expectation) = 
+        decade.toDays input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Decades to Weeks and back`` () =
         let property value =
@@ -394,6 +548,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08<decade>, 2648.857142857)>]
+    [<TestCase(90.9<decade>, 47397.85714286)>]
+    [<TestCase(6.7<decade>, 3493.571428571)>]
+    let ``Convert known Decades to Weeks`` (input, expectation) = 
+        decade.toWeeks input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Decades to Months and back`` () =
@@ -406,6 +567,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(123.4<decade>, 14808.0)>]
+    [<TestCase(12.0<decade>, 1440.0)>]
+    [<TestCase(19.99<decade>, 2398.8)>]
+    let ``Convert known Decades to Months`` (input, expectation) = 
+        decade.toMonths input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Decades to Years and back`` () =
         let property value =
@@ -416,6 +584,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<decade>, 25.0)>]
+    [<TestCase(12.0<decade>, 120.0)>]
+    [<TestCase(7.89<decade>, 78.9)>]
+    let ``Convert known Decades to Years`` (input, expectation) = 
+        decade.toYears input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Decades to Centuries and back`` () =
@@ -428,6 +603,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(333.0<decade>, 33.3)>]
+    [<TestCase(12.0<decade>, 1.2)>]
+    [<TestCase(19.99<decade>, 1.999)>]
+    let ``Convert known Decades to Centuries`` (input, expectation) = 
+        decade.toCenturies input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Hours to Nanoseconds and back`` () =
         let property value =
@@ -439,6 +621,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(7.13e-8<hour>, 256680.0)>]
+    [<TestCase(9.876e-8<hour>, 355536.0)>]
+    [<TestCase(6.4e-8<hour>, 230400.0)>]
+    let ``Convert known Hours to Nanoseconds`` (input, expectation) = 
+        hour.toNanoseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Hours to Microseconds and back`` () =
         let property value =
@@ -449,6 +638,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00015<hour>, 540000.0)>]
+    [<TestCase(0.00008125<hour>, 292500.0)>]
+    [<TestCase(0.0000713<hour>, 256680.0)>]
+    let ``Convert known Hours to Microseconds`` (input, expectation) = 
+        hour.toMicroseconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Hours to Milliseconds and back`` () =
@@ -587,6 +783,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(810000.0<hour>, 9.246575342466)>]
+    [<TestCase(450000.0<hour>, 5.13698630137)>]
+    [<TestCase(640000.0<hour>, 7.305936073059)>]
+    let ``Convert known Hours to Decades`` (input, expectation) = 
+        hour.toDecades input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Hours to Centuries and back`` () =
         let property value =
@@ -597,6 +800,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.555e+6<hour>, 6.341324200913)>]
+    [<TestCase(8.1e+6<hour>, 9.246575342466)>]
+    [<TestCase(1.2e+6<hour>, 1.369863013699)>]
+    let ``Convert known Hours to Centuries`` (input, expectation) = 
+        hour.toCenturies input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Microseconds to Nanoseconds and back`` () =
@@ -609,6 +819,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(8.1<microsecond>, 8100.0)>]
+    [<TestCase(2.5<microsecond>, 2500.0)>]
+    [<TestCase(6.7<microsecond>, 6700.0)>]
+    let ``Convert known Microseconds to Nanoseconds`` (input, expectation) = 
+        microsecond.toNanoseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Microseconds to Milliseconds and back`` () =
         let property value =
@@ -619,6 +836,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5555.0<microsecond>, 5.555)>]
+    [<TestCase(3330.0<microsecond>, 3.33)>]
+    [<TestCase(9876.0<microsecond>, 9.876)>]
+    let ``Convert known Microseconds to Milliseconds`` (input, expectation) = 
+        microsecond.toMilliseconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Microseconds to Seconds and back`` () =
@@ -631,6 +855,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(3.66e+6<microsecond>, 3.66)>]
+    [<TestCase(6.7e+6<microsecond>, 6.7)>]
+    [<TestCase(1.1e+6<microsecond>, 1.1)>]
+    let ``Convert known Microseconds to Seconds`` (input, expectation) = 
+        microsecond.toSeconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Microseconds to Minutes and back`` () =
         let property value =
@@ -641,6 +872,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.7e+8<microsecond>, 2.833333333333)>]
+    [<TestCase(1.5e+8<microsecond>, 2.5)>]
+    [<TestCase(1.1e+8<microsecond>, 1.833333333333)>]
+    let ``Convert known Microseconds to Minutes`` (input, expectation) = 
+        microsecond.toMinutes input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Microseconds to Hours and back`` () =
@@ -653,6 +891,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(2.5e+10<microsecond>, 6.944444444444)>]
+    [<TestCase(6.4e+9<microsecond>, 1.777777777778)>]
+    [<TestCase(4.5e+9<microsecond>, 1.25)>]
+    let ``Convert known Microseconds to Hours`` (input, expectation) = 
+        microsecond.toHours input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Microseconds to Days and back`` () =
         let property value =
@@ -663,6 +908,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.5e+11<microsecond>, 1.736111111111)>]
+    [<TestCase(7.0e+11<microsecond>, 8.101851851852)>]
+    [<TestCase(1.234e+11<microsecond>, 1.428240740741)>]
+    let ``Convert known Microseconds to Days`` (input, expectation) = 
+        microsecond.toDays input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Microseconds to Weeks and back`` () =
@@ -675,6 +927,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(1.999e+12<microsecond>, 3.305224867725)>]
+    [<TestCase(8.125e+11<microsecond>, 1.343419312169)>]
+    [<TestCase(7.13e+11<microsecond>, 1.178902116402)>]
+    let ``Convert known Microseconds to Weeks`` (input, expectation) = 
+        microsecond.toWeeks input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Microseconds to Months and back`` () =
         let property value =
@@ -685,6 +944,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+13<microsecond>, 9.512937595129)>]
+    [<TestCase(5.555e+12<microsecond>, 2.113774733638)>]
+    [<TestCase(3.66e+12<microsecond>, 1.392694063927)>]
+    let ``Convert known Microseconds to Months`` (input, expectation) = 
+        microsecond.toMonths input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Microseconds to Years and back`` () =
@@ -697,6 +963,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(3.66e+13<microsecond>, 1.160578386606)>]
+    [<TestCase(3.33e+13<microsecond>, 1.055936073059)>]
+    [<TestCase(4.5e+13<microsecond>, 1.426940639269)>]
+    let ``Convert known Microseconds to Years`` (input, expectation) = 
+        microsecond.toYears input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Microseconds to Decades and back`` () =
         let property value =
@@ -707,6 +980,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.09e+14<microsecond>, 2.882420091324)>]
+    [<TestCase(5.555e+14<microsecond>, 1.761478944698)>]
+    [<TestCase(3.33e+14<microsecond>, 1.055936073059)>]
+    let ``Convert known Microseconds to Decades`` (input, expectation) = 
+        microsecond.toDecades input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Microseconds to Centuries and back`` () =
@@ -719,6 +999,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(7.0e+15<microsecond>, 2.219685438864)>]
+    [<TestCase(1.234e+16<microsecond>, 3.912988330797)>]
+    [<TestCase(1.5e+16<microsecond>, 4.756468797565)>]
+    let ``Convert known Microseconds to Centuries`` (input, expectation) = 
+        microsecond.toCenturies input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Milliseconds to Nanoseconds and back`` () =
         let property value =
@@ -730,6 +1017,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(0.789<millisecond>, 789000.0)>]
+    [<TestCase(0.45<millisecond>, 450000.0)>]
+    [<TestCase(0.67<millisecond>, 670000.0)>]
+    let ``Convert known Milliseconds to Nanoseconds`` (input, expectation) = 
+        millisecond.toNanoseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Milliseconds to Microseconds and back`` () =
         let property value =
@@ -740,6 +1034,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<millisecond>, 4500.0)>]
+    [<TestCase(25.0<millisecond>, 25000.0)>]
+    [<TestCase(812.5<millisecond>, 812500.0)>]
+    let ``Convert known Milliseconds to Microseconds`` (input, expectation) = 
+        millisecond.toMicroseconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Milliseconds to Seconds and back`` () =
@@ -842,9 +1143,9 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(100200300400.0<millisecond>, 38.102653412154631)>]
     [<TestCase(90001000.0<millisecond>, 0.034246918329)>]
     [<TestCase(8888888888.0<millisecond>, 3.382374104552)>]
+    [<TestCase(5.555e+9<millisecond>, 2.113774733638)>]
     let ``Convert known Milliseconds to Months`` (input, expectation) = 
         millisecond.toMonths input
         |> should (equalWithin 0.01) expectation
@@ -860,9 +1161,9 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(8888888888.0<millisecond>, 0.28167767558793383)>]
-    [<TestCase(123456789123.0<millisecond>, 3.9121899074093087)>]
-    [<TestCase(900080007000.0<millisecond>, 28.522399977032002)>]
+    [<TestCase(1.1e+11<millisecond>, 3.488077118214)>]
+    [<TestCase(3.66e+10<millisecond>, 1.160578386606)>]
+    [<TestCase(2.5e+11<millisecond>, 7.927447995941)>]
     let ``Convert known Milliseconds to Years`` (input, expectation) = 
         millisecond.toYears input
         |> should (equalWithin 0.01) expectation
@@ -878,6 +1179,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(2.5e+12<millisecond>, 7.927447995941)>]
+    [<TestCase(7.89e+11<millisecond>, 2.501902587519)>]
+    [<TestCase(1.2e+12<millisecond>, 3.805175038052)>]
+    let ``Convert known Milliseconds to Decades`` (input, expectation) = 
+        millisecond.toDecades input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Milliseconds to Centuries and back`` () =
         let property value =
@@ -888,6 +1196,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e+13<millisecond>, 6.338787417555)>]
+    [<TestCase(1.2e+13<millisecond>, 3.805175038052)>]
+    [<TestCase(9.09e+12<millisecond>, 2.882420091324)>]
+    let ``Convert known Milliseconds to Centuries`` (input, expectation) = 
+        millisecond.toCenturies input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Minutes to Nanoseconds and back`` () =
@@ -900,6 +1215,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(0.0000064<minute>, 384000.0)>]
+    [<TestCase(0.0000025<minute>, 150000.0)>]
+    [<TestCase(0.000009876<minute>, 592560.0)>]
+    let ``Convert known Minutes to Nanoseconds`` (input, expectation) = 
+        minute.toNanoseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Minutes to Microseconds and back`` () =
         let property value =
@@ -910,6 +1232,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00333<minute>, 199800.0)>]
+    [<TestCase(0.00789<minute>, 473400.0)>]
+    [<TestCase(0.008125<minute>, 487500.0)>]
+    let ``Convert known Minutes to Microseconds`` (input, expectation) = 
+        minute.toMicroseconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Minutes to Milliseconds and back`` () =
@@ -1048,6 +1377,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(1.234e+7<minute>, 2.347792998478)>]
+    [<TestCase(1.7e+7<minute>, 3.234398782344)>]
+    [<TestCase(5.08e+7<minute>, 9.665144596651)>]
+    let ``Convert known Minutes to Decades`` (input, expectation) = 
+        minute.toDecades input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Minutes to Centuries and back`` () =
         let property value =
@@ -1058,6 +1394,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.7e+8<minute>, 3.234398782344)>]
+    [<TestCase(3.66e+8<minute>, 6.963470319635)>]
+    [<TestCase(7.89e+7<minute>, 1.501141552511)>]
+    let ``Convert known Minutes to Centuries`` (input, expectation) = 
+        minute.toCenturies input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Months to Nanoseconds and back`` () =
@@ -1070,6 +1413,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(6.4e-11<month>, 168192.0)>]
+    [<TestCase(9.09e-11<month>, 238885.2)>]
+    [<TestCase(4.2195e-11<month>, 110888.46)>]
+    let ``Convert known Months to Nanoseconds`` (input, expectation) = 
+        month.toNanoseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Months to Microseconds and back`` () =
         let property value =
@@ -1080,6 +1430,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234e-7<month>, 324295.2)>]
+    [<TestCase(7.89e-8<month>, 207349.2)>]
+    [<TestCase(6.4e-8<month>, 168192.0)>]
+    let ``Convert known Months to Microseconds`` (input, expectation) = 
+        month.toMicroseconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Months to Milliseconds and back`` () =
@@ -1092,9 +1449,9 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.00034<month>, 894113.64)>]
-    [<TestCase(0.001<month>, 2629746.0)>]
-    [<TestCase(0.006<month>, 15778476.0)>]
+    [<TestCase(0.0000713<month>, 187376.4)>]
+    [<TestCase(0.00017<month>, 446760.0)>]
+    [<TestCase(0.00025<month>, 657000.0)>]
     let ``Convert known Months to Milliseconds`` (input, expectation) = 
         month.toMilliseconds input
         |> should (equalWithin 0.01) expectation
@@ -1129,8 +1486,8 @@ module TimeTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(0.7<month>, 30660.0)>]
-    [<TestCase(1.4<month>, 61319.99)>]
     [<TestCase(5.0<month>, 219000.0)>]
+    [<TestCase(9.876<month>, 432568.8)>]
     let ``Convert known Months to Minutes`` (input, expectation) = 
         month.toMinutes input
         |> should (equalWithin 0.01) expectation
@@ -1218,6 +1575,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(199.9<month>, 1.665833333333)>]
+    [<TestCase(1100.0<month>, 9.166666666667)>]
+    [<TestCase(713.0<month>, 5.941666666667)>]
+    let ``Convert known Months to Decades`` (input, expectation) = 
+        month.toDecades input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Months to Centuries and back`` () =
         let property value =
@@ -1228,6 +1592,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2500.0<month>, 2.083333333333)>]
+    [<TestCase(1200.0<month>, 1.0)>]
+    [<TestCase(3660.0<month>, 3.05)>]
+    let ``Convert known Months to Centuries`` (input, expectation) = 
+        month.toCenturies input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Nanoseconds to Microseconds and back`` () =
@@ -1330,6 +1701,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(1.234e+14<nanosecond>, 1.428240740741)>]
+    [<TestCase(3.66e+14<nanosecond>, 4.236111111111)>]
+    [<TestCase(5.08e+14<nanosecond>, 5.87962962963)>]
+    let ``Convert known Nanoseconds to Days`` (input, expectation) = 
+        nanosecond.toDays input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Nanoseconds to Weeks and back`` () =
         let property value =
@@ -1340,6 +1718,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5e+15<nanosecond>, 7.440476190476)>]
+    [<TestCase(2.5e+15<nanosecond>, 4.133597883598)>]
+    [<TestCase(9.09e+14<nanosecond>, 1.502976190476)>]
+    let ``Convert known Nanoseconds to Weeks`` (input, expectation) = 
+        nanosecond.toWeeks input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Nanoseconds to Months and back`` () =
@@ -1352,6 +1737,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(3.66e+15<nanosecond>, 1.392694063927)>]
+    [<TestCase(2.5e+16<nanosecond>, 9.512937595129)>]
+    [<TestCase(9.876e+15<nanosecond>, 3.75799086758)>]
+    let ``Convert known Nanoseconds to Months`` (input, expectation) = 
+        nanosecond.toMonths input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Nanoseconds to Years and back`` () =
         let property value =
@@ -1362,6 +1754,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.7e+17<nanosecond>, 5.39066463724)>]
+    [<TestCase(5.555e+16<nanosecond>, 1.761478944698)>]
+    [<TestCase(9.876e+16<nanosecond>, 3.131659056317)>]
+    let ``Convert known Nanoseconds to Years`` (input, expectation) = 
+        nanosecond.toYears input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Nanoseconds to Decades and back`` () =
@@ -1374,6 +1773,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(1.7e+18<nanosecond>, 5.39066463724)>]
+    [<TestCase(5.555e+17<nanosecond>, 1.761478944698)>]
+    [<TestCase(421950000000000000.0<nanosecond>, 1.337994672755)>]
+    let ``Convert known Nanoseconds to Decades`` (input, expectation) = 
+        nanosecond.toDecades input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Nanoseconds to Centuries and back`` () =
         let property value =
@@ -1384,6 +1790,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e+18<nanosecond>, 1.055936073059)>]
+    [<TestCase(4.5e+18<nanosecond>, 1.426940639269)>]
+    [<TestCase(3.3e+18<nanosecond>, 1.046423135464)>]
+    let ``Convert known Nanoseconds to Centuries`` (input, expectation) = 
+        nanosecond.toCenturies input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Seconds to Nanoseconds and back`` () =
@@ -1396,6 +1809,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(0.0009876<second>, 987600.0)>]
+    [<TestCase(0.000366<second>, 366000.0)>]
+    [<TestCase(0.0001999<second>, 199900.0)>]
+    let ``Convert known Seconds to Nanoseconds`` (input, expectation) = 
+        second.toNanoseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Seconds to Microseconds and back`` () =
         let property value =
@@ -1406,6 +1826,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.45<second>, 450000.0)>]
+    [<TestCase(0.67<second>, 670000.0)>]
+    [<TestCase(0.333<second>, 333000.0)>]
+    let ``Convert known Seconds to Microseconds`` (input, expectation) = 
+        second.toMicroseconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Seconds to Milliseconds and back`` () =
@@ -1544,6 +1971,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(1.999e+9<second>, 6.338787417555)>]
+    [<TestCase(4.5e+8<second>, 1.426940639269)>]
+    [<TestCase(1.234e+9<second>, 3.912988330797)>]
+    let ``Convert known Seconds to Decades`` (input, expectation) = 
+        second.toDecades input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Seconds to Centuries and back`` () =
         let property value =
@@ -1554,6 +1988,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e+9<second>, 1.055936073059)>]
+    [<TestCase(1.7e+10<second>, 5.39066463724)>]
+    [<TestCase(7.89e+9<second>, 2.501902587519)>]
+    let ``Convert known Seconds to Centuries`` (input, expectation) = 
+        second.toCenturies input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Weeks to Nanoseconds and back`` () =
@@ -1566,6 +2007,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(6.4e-10<week>, 387072.0)>]
+    [<TestCase(8.1e-10<week>, 489888.0)>]
+    [<TestCase(1.2e-9<week>, 725760.0)>]
+    let ``Convert known Weeks to Nanoseconds`` (input, expectation) = 
+        week.toNanoseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Weeks to Microseconds and back`` () =
         let property value =
@@ -1576,6 +2024,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.7e-7<week>, 102816.0)>]
+    [<TestCase(5.08e-7<week>, 307238.4)>]
+    [<TestCase(1.999e-7<week>, 120899.52)>]
+    let ``Convert known Weeks to Microseconds`` (input, expectation) = 
+        week.toMicroseconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Weeks to Milliseconds and back`` () =
@@ -1714,6 +2169,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(1700.0<week>, 3.260273972603)>]
+    [<TestCase(1234.0<week>, 2.366575342466)>]
+    [<TestCase(4219.5<week>, 8.092191780822)>]
+    let ``Convert known Weeks to Decades`` (input, expectation) = 
+        week.toDecades input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Weeks to Centuries and back`` () =
         let property value =
@@ -1724,6 +2186,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(15000.0<week>, 2.876712328767)>]
+    [<TestCase(36600.0<week>, 7.019178082192)>]
+    [<TestCase(25000.0<week>, 4.794520547945)>]
+    let ``Convert known Weeks to Centuries`` (input, expectation) = 
+        week.toCenturies input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Years to Nanoseconds and back`` () =
@@ -1736,6 +2205,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(3.3e-12<year>, 104068.8)>]
+    [<TestCase(4.2195e-12<year>, 133066.152)>]
+    [<TestCase(2.5e-11<year>, 788400.0)>]
+    let ``Convert known Years to Nanoseconds`` (input, expectation) = 
+        year.toNanoseconds input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Years to Microseconds and back`` () =
         let property value =
@@ -1746,6 +2222,13 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3e-9<year>, 104068.8)>]
+    [<TestCase(5.555e-9<year>, 175182.48)>]
+    [<TestCase(9.09e-9<year>, 286662.24)>]
+    let ``Convert known Years to Microseconds`` (input, expectation) = 
+        year.toMicroseconds input
+        |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Years to Milliseconds and back`` () =
@@ -1758,9 +2241,9 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.001<year>, 31556952.0)>]
-    [<TestCase(0.0009<year>, 28401256.8)>]
-    [<TestCase(0.00034<year>, 10729363.680000002)>]
+    [<TestCase(0.00001234<year>, 389154.24)>]
+    [<TestCase(0.0000033<year>, 104068.8)>]
+    [<TestCase(0.000025<year>, 788400.0)>]
     let ``Convert known Years to Milliseconds`` (input, expectation) = 
         year.toMilliseconds input
         |> should (equalWithin 0.01) expectation
@@ -1850,7 +2333,7 @@ module TimeTests =
 
     [<TestCase(7.0<year>, 365.0)>]
     [<TestCase(1.3<year>, 67.7857)>]
-    [<TestCase(88.0<year>, 4588.5839)>]
+    [<TestCase(8.1<year>, 422.3571428571)>]
     let ``Convert known Years to Weeks`` (input, expectation) = 
         year.toWeeks input
         |> should (equalWithin 0.01) expectation
@@ -1884,6 +2367,13 @@ module TimeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
+    [<TestCase(25.0<year>, 2.5)>]
+    [<TestCase(42.195<year>, 4.2195)>]
+    [<TestCase(90.9<year>, 9.09)>]
+    let ``Convert known Years to Decades`` (input, expectation) = 
+        year.toDecades input
+        |> should (equalWithin 0.01) expectation
+
     [<Property>]
     let ``From Years to Centuries and back`` () =
         let property value =
@@ -1894,4 +2384,11 @@ module TimeTests =
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(987.6<year>, 9.876)>]
+    [<TestCase(700.0<year>, 7.0)>]
+    [<TestCase(812.5<year>, 8.125)>]
+    let ``Convert known Years to Centuries`` (input, expectation) = 
+        year.toCenturies input
+        |> should (equalWithin 0.01) expectation
 

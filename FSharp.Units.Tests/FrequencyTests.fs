@@ -46,7 +46,7 @@ module FrequencyTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(0.009<GHz>, 9000.0)>]
-    [<TestCase(1e-5<GHz>, 10.0)>]
+    [<TestCase(1.0e-5<GHz>, 10.0)>]
     [<TestCase(0.000065<GHz>, 65.0)>]
     let ``Convert known Gigahertz to Kilohertz`` (input, expectation) = 
         GHz.toKilohertz input
@@ -118,7 +118,7 @@ module FrequencyTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(100900900.0<Hz>, 0.1009009)>]
-    [<TestCase(9.0<Hz>, 9e-9)>]
+    [<TestCase(9.0<Hz>, 9.0e-9)>]
     [<TestCase(90909090.0<Hz>, 0.09090909)>]
     let ``Convert known Hertz to Gigahertz`` (input, expectation) = 
         Hz.toGigahertz input

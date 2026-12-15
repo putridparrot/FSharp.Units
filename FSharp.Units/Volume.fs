@@ -45,7 +45,7 @@ module Volume =
         /// Converts the supplied Cubic Feet value to US Fluid Ounces
         static member toUSFluidOunces(value : float<feet3>) = usfloz.create(float value * 957.506)
         /// Converts the supplied Cubic Feet value to US Cups
-        static member toUSCups(value : float<feet3>) = uscup.create(float value * 117.987)
+        static member toUSCups(value : float<feet3>) = uscup.create(float value * 119.68831168831169)
         /// Converts the supplied Cubic Feet value to Cubic Metres
         static member toCubicMetres(value : float<feet3>) = m3.create(float value / 35.3147)
         /// Converts the supplied Cubic Feet value to Cubic Inches
@@ -86,7 +86,7 @@ module Volume =
         /// Converts the supplied Cubic Inches value to US Fluid Ounces
         static member toUSFluidOunces(value : float<inch3>) = usfloz.create(float value / 1.80469)
         /// Converts the supplied Cubic Inches value to US Cups
-        static member toUSCups(value : float<inch3>) = uscup.create(float value / 14.6457)
+        static member toUSCups(value : float<inch3>) = uscup.create(float value / 14.4375)
         /// Converts the supplied Cubic Inches value to Cubic Metres
         static member toCubicMetres(value : float<inch3>) = m3.create(float value / 61023.7)
         /// Converts the supplied Cubic Inches value to Cubic Feet
@@ -127,7 +127,7 @@ module Volume =
         /// Converts the supplied Cubic Metres value to US Fluid Ounces
         static member toUSFluidOunces(value : float<m3>) = usfloz.create(float value * 33814.0)
         /// Converts the supplied Cubic Metres value to US Cups
-        static member toUSCups(value : float<m3>) = uscup.create(float value * 4166.67)
+        static member toUSCups(value : float<m3>) = uscup.create(float value / 0.0002365882365)
         /// Converts the supplied Cubic Metres value to Cubic Feet
         static member toCubicFeet(value : float<m3>) = feet3.create(float value * 35.3147)
         /// Converts the supplied Cubic Metres value to Cubic Inches
@@ -373,7 +373,7 @@ module Volume =
         /// Converts the supplied Oil Barrels value to US Fluid Ounces
         static member toUSFluidOunces(value : float<oilbarrel>) = usfloz.create(float value * 5376.0)
         /// Converts the supplied Oil Barrels value to US Cups
-        static member toUSCups(value : float<oilbarrel>) = uscup.create(float value * 662.447)
+        static member toUSCups(value : float<oilbarrel>) = uscup.create(float value * 672.0)
         /// Converts the supplied Oil Barrels value to Cubic Metres
         static member toCubicMetres(value : float<oilbarrel>) = m3.create(float value / 6.28981)
         /// Converts the supplied Oil Barrels value to Cubic Feet
@@ -578,13 +578,13 @@ module Volume =
         /// Converts the supplied US Cups value to US Fluid Ounces
         static member toUSFluidOunces(value : float<uscup>) = usfloz.create(float value * 8.0)
         /// Converts the supplied US Cups value to Cubic Metres
-        static member toCubicMetres(value : float<uscup>) = m3.create(float value / 4166.67)
+        static member toCubicMetres(value : float<uscup>) = m3.create(float value * 0.0002365882365)
         /// Converts the supplied US Cups value to Cubic Feet
-        static member toCubicFeet(value : float<uscup>) = feet3.create(float value / 117.987)
+        static member toCubicFeet(value : float<uscup>) = feet3.create(float value / 119.68831168831169)
         /// Converts the supplied US Cups value to Cubic Inches
-        static member toCubicInches(value : float<uscup>) = inch3.create(float value * 14.6457)
+        static member toCubicInches(value : float<uscup>) = inch3.create(float value * 14.4375)
         /// Converts the supplied US Cups value to Oil Barrels
-        static member toOilBarrels(value : float<uscup>) = oilbarrel.create(float value / 662.447)
+        static member toOilBarrels(value : float<uscup>) = oilbarrel.create(float value / 672.0)
     and /// US Fluid Ounces (usfloz) units
         [<Measure>] usfloz =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<usfloz> value

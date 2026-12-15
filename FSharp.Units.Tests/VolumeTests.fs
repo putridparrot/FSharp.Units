@@ -297,9 +297,9 @@ module VolumeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(77.0<feet3>, 9084.99)>]
-    [<TestCase(8.0<feet3>, 943.895)>]
-    [<TestCase(4.79714<feet3>, 566.0)>]
+    [<TestCase(12.0<feet3>, 1436.25974026)>]
+    [<TestCase(1.1<feet3>, 131.6571428571)>]
+    [<TestCase(64.0<feet3>, 7660.051948052)>]
     let ``Convert known Cubic Feet to US Cups`` (input, expectation) = 
         feet3.toUSCups input
         |> should (equalWithin 0.01) expectation
@@ -639,9 +639,9 @@ module VolumeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(7.0<inch3>, 0.477956)>]
-    [<TestCase(77.0<inch3>, 5.25752)>]
-    [<TestCase(123.0<inch3>, 8.39837)>]
+    [<TestCase(25.0<inch3>, 1.731601731602)>]
+    [<TestCase(110.0<inch3>, 7.619047619048)>]
+    [<TestCase(333.0<inch3>, 23.06493506494)>]
     let ``Convert known Cubic Inches to US Cups`` (input, expectation) = 
         inch3.toUSCups input
         |> should (equalWithin 0.01) expectation
@@ -981,9 +981,9 @@ module VolumeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(7.0<m3>, 29166.7)>]
-    [<TestCase(11.0<m3>, 45833.37)>]
-    [<TestCase(66.0<m3>, 275000.22)>]
+    [<TestCase(5.08<m3>, 21471.90441567)>]
+    [<TestCase(98.76<m3>, 417434.1102543)>]
+    [<TestCase(71.3<m3>, 301367.4773302)>]
     let ``Convert known Cubic Metres to US Cups`` (input, expectation) = 
         m3.toUSCups input
         |> should (equalWithin 0.01) expectation
@@ -3033,9 +3033,9 @@ module VolumeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(55.0<oilbarrel>, 36434.5849)>]
-    [<TestCase(0.686847<oilbarrel>, 455.0)>]
-    [<TestCase(9.2<oilbarrel>, 6094.51)>]
+    [<TestCase(6.7<oilbarrel>, 4502.4)>]
+    [<TestCase(64.0<oilbarrel>, 43008.0)>]
+    [<TestCase(333.0<oilbarrel>, 223776.0)>]
     let ``Convert known Oil Barrels to US Cups`` (input, expectation) = 
         oilbarrel.toUSCups input
         |> should (equalWithin 0.01) expectation
@@ -4743,9 +4743,9 @@ module VolumeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(4555.0<uscup>, 1.0932)>]
-    [<TestCase(100900.0<uscup>, 24.216)>]
-    [<TestCase(7800.0<uscup>, 1.872)>]
+    [<TestCase(9876.0<uscup>, 2.336545423674)>]
+    [<TestCase(33300.0<uscup>, 7.87838827545)>]
+    [<TestCase(25000.0<uscup>, 5.9147059125)>]
     let ``Convert known US Cups to Cubic Metres`` (input, expectation) = 
         uscup.toCubicMetres input
         |> should (equalWithin 0.01) expectation
@@ -4761,9 +4761,9 @@ module VolumeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(88.0<uscup>, 0.745846)>]
-    [<TestCase(471.947<uscup>, 4.0)>]
-    [<TestCase(123.0<uscup>, 1.04249)>]
+    [<TestCase(670.0<uscup>, 5.597873263889)>]
+    [<TestCase(700.0<uscup>, 5.848524305556)>]
+    [<TestCase(333.0<uscup>, 2.7822265625)>]
     let ``Convert known US Cups to Cubic Feet`` (input, expectation) = 
         uscup.toCubicFeet input
         |> should (equalWithin 0.01) expectation
@@ -4779,9 +4779,9 @@ module VolumeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(6.0<uscup>, 87.8742)>]
-    [<TestCase(2.3<uscup>, 33.6851)>]
-    [<TestCase(0.9<uscup>, 13.1811)>]
+    [<TestCase(1.1<uscup>, 15.88125)>]
+    [<TestCase(333.0<uscup>, 4807.6875)>]
+    [<TestCase(64.0<uscup>, 924.0)>]
     let ``Convert known US Cups to Cubic Inches`` (input, expectation) = 
         uscup.toCubicInches input
         |> should (equalWithin 0.01) expectation
@@ -4797,9 +4797,9 @@ module VolumeTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(43721.5<uscup>, 66.0)>]
-    [<TestCase(1111.0<uscup>, 1.677115)>]
-    [<TestCase(3312.24<uscup>, 5.0)>]
+    [<TestCase(3660.0<uscup>, 5.446428571429)>]
+    [<TestCase(1999.0<uscup>, 2.974702380952)>]
+    [<TestCase(3330.0<uscup>, 4.955357142857)>]
     let ``Convert known US Cups to Oil Barrels`` (input, expectation) = 
         uscup.toOilBarrels input
         |> should (equalWithin 0.01) expectation

@@ -10,14 +10,82 @@ open Microsoft.FSharp.Core
 
 module Power =
 
-    /// Mechanical Horse Power (hp) units
+    /// Btu Per Hour (btuh) units
     [<Measure>]
-    type hp =
+    type btuh =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<btuh> value
+        /// Converts the supplied Btu Per Hour value to Mechanical Horse Power
+        static member toMechanicalHorsePower(value : float<btuh>) = hp.create(float value / 2544.4335776440241)
+        /// Converts the supplied Btu Per Hour value to Metric Horse Power
+        static member toMetricHorsePower(value : float<btuh>) = ps.create(float value / 2509.6259059885599)
+        /// Converts the supplied Btu Per Hour value to Watts
+        static member toWatts(value : float<btuh>) = W.create(float value / 3.4121416331279419)
+        /// Converts the supplied Btu Per Hour value to Kilowatts
+        static member toKilowatts(value : float<btuh>) = kW.create(float value / 3412.1416331279419)
+        /// Converts the supplied Btu Per Hour value to Megawatts
+        static member toMegawatts(value : float<btuh>) = MW.create(float value / 3412141.6331279419)
+    and /// Kilowatts (kW) units
+        [<Measure>] kW =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<kW> value
+        /// Converts the supplied Kilowatts value to Mechanical Horse Power
+        static member toMechanicalHorsePower(value : float<kW>) = hp.create(float value / 0.74569987158227022)
+        /// Converts the supplied Kilowatts value to Metric Horse Power
+        static member toMetricHorsePower(value : float<kW>) = ps.create(float value / 0.73549875)
+        /// Converts the supplied Kilowatts value to Watts
+        static member toWatts(value : float<kW>) = W.create(float value * 1000.0)
+        /// Converts the supplied Kilowatts value to Megawatts
+        static member toMegawatts(value : float<kW>) = MW.create(float value / 1000.0)
+        /// Converts the supplied Kilowatts value to Btu Per Hour
+        static member toBtuPerHour(value : float<kW>) = btuh.create(float value * 3412.1416331279419)
+    and /// Mechanical Horse Power (hp) units
+        [<Measure>] hp =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<hp> value
         /// Converts the supplied Mechanical Horse Power value to Metric Horse Power
         static member toMetricHorsePower(value : float<hp>) = ps.create(float value * 1.013869665424)
+        /// Converts the supplied Mechanical Horse Power value to Watts
+        static member toWatts(value : float<hp>) = W.create(float value * 745.69987158227022)
+        /// Converts the supplied Mechanical Horse Power value to Kilowatts
+        static member toKilowatts(value : float<hp>) = kW.create(float value * 0.74569987158227022)
+        /// Converts the supplied Mechanical Horse Power value to Megawatts
+        static member toMegawatts(value : float<hp>) = MW.create(float value * 0.00074569987158227022)
+        /// Converts the supplied Mechanical Horse Power value to Btu Per Hour
+        static member toBtuPerHour(value : float<hp>) = btuh.create(float value * 2544.4335776440241)
+    and /// Megawatts (MW) units
+        [<Measure>] MW =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<MW> value
+        /// Converts the supplied Megawatts value to Mechanical Horse Power
+        static member toMechanicalHorsePower(value : float<MW>) = hp.create(float value / 0.00074569987158227022)
+        /// Converts the supplied Megawatts value to Metric Horse Power
+        static member toMetricHorsePower(value : float<MW>) = ps.create(float value / 0.00073549875)
+        /// Converts the supplied Megawatts value to Watts
+        static member toWatts(value : float<MW>) = W.create(float value * 1.0e+6)
+        /// Converts the supplied Megawatts value to Kilowatts
+        static member toKilowatts(value : float<MW>) = kW.create(float value * 1000.0)
+        /// Converts the supplied Megawatts value to Btu Per Hour
+        static member toBtuPerHour(value : float<MW>) = btuh.create(float value * 3412141.6331279419)
     and /// Metric Horse Power (ps) units
         [<Measure>] ps =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<ps> value
         /// Converts the supplied Metric Horse Power value to Mechanical Horse Power
         static member toMechanicalHorsePower(value : float<ps>) = hp.create(float value / 1.013869665424)
+        /// Converts the supplied Metric Horse Power value to Watts
+        static member toWatts(value : float<ps>) = W.create(float value * 735.49875)
+        /// Converts the supplied Metric Horse Power value to Kilowatts
+        static member toKilowatts(value : float<ps>) = kW.create(float value * 0.73549875)
+        /// Converts the supplied Metric Horse Power value to Megawatts
+        static member toMegawatts(value : float<ps>) = MW.create(float value * 0.00073549875)
+        /// Converts the supplied Metric Horse Power value to Btu Per Hour
+        static member toBtuPerHour(value : float<ps>) = btuh.create(float value * 2509.6259059885599)
+    and /// Watts (W) units
+        [<Measure>] W =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<W> value
+        /// Converts the supplied Watts value to Mechanical Horse Power
+        static member toMechanicalHorsePower(value : float<W>) = hp.create(float value / 745.69987158227022)
+        /// Converts the supplied Watts value to Metric Horse Power
+        static member toMetricHorsePower(value : float<W>) = ps.create(float value / 735.49875)
+        /// Converts the supplied Watts value to Kilowatts
+        static member toKilowatts(value : float<W>) = kW.create(float value / 1000.0)
+        /// Converts the supplied Watts value to Megawatts
+        static member toMegawatts(value : float<W>) = MW.create(float value / 1.0e+6)
+        /// Converts the supplied Watts value to Btu Per Hour
+        static member toBtuPerHour(value : float<W>) = btuh.create(float value * 3.4121416331279419)

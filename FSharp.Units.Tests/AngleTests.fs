@@ -108,6 +108,24 @@ module AngleTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Degrees to Turns and back`` () =
+        let property value =
+            let convertTo = deg.toTurns (deg.create value)
+            let convertBack = turn.toDegrees convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1100.0<deg>, 3.055555555556)>]
+    [<TestCase(2500.0<deg>, 6.944444444444)>]
+    [<TestCase(987.6<deg>, 2.743333333333)>]
+    let ``Convert known Degrees to Turns`` (input, expectation) = 
+        deg.toTurns input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Gradians to Degrees and back`` () =
         let property value =
             let convertTo = grad.toDegrees (grad.create value)
@@ -195,6 +213,24 @@ module AngleTests =
     [<TestCase(5.1<grad>, 16524.0)>]
     let ``Convert known Gradians to Seconds Of Arc`` (input, expectation) = 
         grad.toSecondsOfArc input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gradians to Turns and back`` () =
+        let property value =
+            let convertTo = grad.toTurns (grad.create value)
+            let convertBack = turn.toGradians convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2500.0<grad>, 6.25)>]
+    [<TestCase(3660.0<grad>, 9.15)>]
+    [<TestCase(789.0<grad>, 1.9725)>]
+    let ``Convert known Gradians to Turns`` (input, expectation) = 
+        grad.toTurns input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -289,6 +325,24 @@ module AngleTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Milliradians to Turns and back`` () =
+        let property value =
+            let convertTo = mrad.toTurns (mrad.create value)
+            let convertBack = turn.toMilliradians convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17000.0<mrad>, 2.705634032562)>]
+    [<TestCase(7130.0<mrad>, 1.134774744245)>]
+    [<TestCase(8125.0<mrad>, 1.293133912622)>]
+    let ``Convert known Milliradians to Turns`` (input, expectation) = 
+        mrad.toTurns input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Minute Of Arc to Degrees and back`` () =
         let property value =
             let convertTo = arcmin.toDegrees (arcmin.create value)
@@ -376,6 +430,24 @@ module AngleTests =
     [<TestCase(901.6<arcmin>, 54096.0)>]
     let ``Convert known Minute Of Arc to Seconds Of Arc`` (input, expectation) = 
         arcmin.toSecondsOfArc input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Minute Of Arc to Turns and back`` () =
+        let property value =
+            let convertTo = arcmin.toTurns (arcmin.create value)
+            let convertBack = turn.toMinuteOfArc convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(81250.0<arcmin>, 3.761574074074)>]
+    [<TestCase(55550.0<arcmin>, 2.571759259259)>]
+    [<TestCase(78900.0<arcmin>, 3.652777777778)>]
+    let ``Convert known Minute Of Arc to Turns`` (input, expectation) = 
+        arcmin.toTurns input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -470,6 +542,24 @@ module AngleTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Radians to Turns and back`` () =
+        let property value =
+            let convertTo = rad.toTurns (rad.create value)
+            let convertBack = turn.toRadians convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0<rad>, 1.114084601643)>]
+    [<TestCase(8.1<rad>, 1.289155039044)>]
+    [<TestCase(812.5<rad>, 129.3133912622)>]
+    let ``Convert known Radians to Turns`` (input, expectation) = 
+        rad.toTurns input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Seconds Of Arc to Degrees and back`` () =
         let property value =
             let convertTo = arcseconds.toDegrees (arcseconds.create value)
@@ -557,5 +647,131 @@ module AngleTests =
     [<TestCase(8091.0<arcseconds>, 134.85)>]
     let ``Convert known Seconds Of Arc to Minute Of Arc`` (input, expectation) = 
         arcseconds.toMinuteOfArc input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Seconds Of Arc to Turns and back`` () =
+        let property value =
+            let convertTo = arcseconds.toTurns (arcseconds.create value)
+            let convertBack = turn.toSecondsOfArc convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+7<arcseconds>, 9.259259259259)>]
+    [<TestCase(5.555e+6<arcseconds>, 4.286265432099)>]
+    [<TestCase(1.1e+7<arcseconds>, 8.487654320988)>]
+    let ``Convert known Seconds Of Arc to Turns`` (input, expectation) = 
+        arcseconds.toTurns input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Turns to Degrees and back`` () =
+        let property value =
+            let convertTo = turn.toDegrees (turn.create value)
+            let convertBack = deg.toTurns convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<turn>, 7196.4)>]
+    [<TestCase(5.08<turn>, 1828.8)>]
+    [<TestCase(98.76<turn>, 35553.6)>]
+    let ``Convert known Turns to Degrees`` (input, expectation) = 
+        turn.toDegrees input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Turns to Radians and back`` () =
+        let property value =
+            let convertTo = turn.toRadians (turn.create value)
+            let convertBack = rad.toTurns convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<turn>, 571.1415444226)>]
+    [<TestCase(12.0<turn>, 75.39822368616)>]
+    [<TestCase(3.3<turn>, 20.73451151369)>]
+    let ``Convert known Turns to Radians`` (input, expectation) = 
+        turn.toRadians input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Turns to Gradians and back`` () =
+        let property value =
+            let convertTo = turn.toGradians (turn.create value)
+            let convertBack = grad.toTurns convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55.55<turn>, 22220.0)>]
+    [<TestCase(8.1<turn>, 3240.0)>]
+    [<TestCase(1.1<turn>, 440.0)>]
+    let ``Convert known Turns to Gradians`` (input, expectation) = 
+        turn.toGradians input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Turns to Milliradians and back`` () =
+        let property value =
+            let convertTo = turn.toMilliradians (turn.create value)
+            let convertBack = mrad.toTurns convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<turn>, 75398.22368616)>]
+    [<TestCase(81.25<turn>, 510508.8062083)>]
+    [<TestCase(36.6<turn>, 229964.5822428)>]
+    let ``Convert known Turns to Milliradians`` (input, expectation) = 
+        turn.toMilliradians input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Turns to Minute Of Arc and back`` () =
+        let property value =
+            let convertTo = turn.toMinuteOfArc (turn.create value)
+            let convertBack = arcmin.toTurns convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13<turn>, 154008.0)>]
+    [<TestCase(8.125<turn>, 175500.0)>]
+    [<TestCase(12.0<turn>, 259200.0)>]
+    let ``Convert known Turns to Minute Of Arc`` (input, expectation) = 
+        turn.toMinuteOfArc input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Turns to Seconds Of Arc and back`` () =
+        let property value =
+            let convertTo = turn.toSecondsOfArc (turn.create value)
+            let convertBack = arcseconds.toTurns convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.1999<turn>, 259070.4)>]
+    [<TestCase(0.08125<turn>, 105300.0)>]
+    [<TestCase(0.333<turn>, 431568.0)>]
+    let ``Convert known Turns to Seconds Of Arc`` (input, expectation) = 
+        turn.toSecondsOfArc input
         |> should (equalWithin 0.01) expectation
 

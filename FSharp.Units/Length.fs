@@ -30,6 +30,10 @@ module Length =
         static member toMiles(value : float<cm>) = mile.create(float value / 160934.4)
         /// Converts the supplied Centimetres value to Nautical Miles
         static member toNauticalMiles(value : float<cm>) = NM.create(float value / 185200.0)
+        /// Converts the supplied Centimetres value to Micrometres
+        static member toMicrometres(value : float<cm>) = micrometre.create(float value * 10000.0)
+        /// Converts the supplied Centimetres value to Nanometres
+        static member toNanometres(value : float<cm>) = nanometre.create(float value * 1.0e+7)
     and /// Feet (ft) units
         [<Measure>] ft =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<ft> value
@@ -49,6 +53,10 @@ module Length =
         static member toMiles(value : float<ft>) = mile.create(float value / 5280.0)
         /// Converts the supplied Feet value to Nautical Miles
         static member toNauticalMiles(value : float<ft>) = NM.create(float value / 6076.12)
+        /// Converts the supplied Feet value to Micrometres
+        static member toMicrometres(value : float<ft>) = micrometre.create(float value * 304800.0)
+        /// Converts the supplied Feet value to Nanometres
+        static member toNanometres(value : float<ft>) = nanometre.create(float value * 3.048e+8)
     and /// Inches (inch) units
         [<Measure>] inch =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<inch> value
@@ -68,6 +76,10 @@ module Length =
         static member toMiles(value : float<inch>) = mile.create(float value / 63360.0)
         /// Converts the supplied Inches value to Nautical Miles
         static member toNauticalMiles(value : float<inch>) = NM.create(float value / 72913.4)
+        /// Converts the supplied Inches value to Micrometres
+        static member toMicrometres(value : float<inch>) = micrometre.create(float value * 25400.0)
+        /// Converts the supplied Inches value to Nanometres
+        static member toNanometres(value : float<inch>) = nanometre.create(float value * 2.54e+7)
     and /// Kilometres (km) units
         [<Measure>] km =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<km> value
@@ -87,6 +99,10 @@ module Length =
         static member toMiles(value : float<km>) = mile.create(float value / 1.609344)
         /// Converts the supplied Kilometres value to Nautical Miles
         static member toNauticalMiles(value : float<km>) = NM.create(float value / 1.85200)
+        /// Converts the supplied Kilometres value to Micrometres
+        static member toMicrometres(value : float<km>) = micrometre.create(float value * 1.0e+9)
+        /// Converts the supplied Kilometres value to Nanometres
+        static member toNanometres(value : float<km>) = nanometre.create(float value * 1.0e+12)
     and /// Metres (m) units
         [<Measure>] m =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<m> value
@@ -106,6 +122,33 @@ module Length =
         static member toMiles(value : float<m>) = mile.create(float value / 1609.344)
         /// Converts the supplied Metres value to Nautical Miles
         static member toNauticalMiles(value : float<m>) = NM.create(float value / 1852.0)
+        /// Converts the supplied Metres value to Micrometres
+        static member toMicrometres(value : float<m>) = micrometre.create(float value * 1.0e+6)
+        /// Converts the supplied Metres value to Nanometres
+        static member toNanometres(value : float<m>) = nanometre.create(float value * 1.0e+9)
+    and /// Micrometres (micrometre) units
+        [<Measure>] micrometre =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<micrometre> value
+        /// Converts the supplied Micrometres value to Millimetres
+        static member toMillimetres(value : float<micrometre>) = mm.create(float value / 1000.0)
+        /// Converts the supplied Micrometres value to Centimetres
+        static member toCentimetres(value : float<micrometre>) = cm.create(float value / 10000.0)
+        /// Converts the supplied Micrometres value to Metres
+        static member toMetres(value : float<micrometre>) = m.create(float value / 1.0e+6)
+        /// Converts the supplied Micrometres value to Kilometres
+        static member toKilometres(value : float<micrometre>) = km.create(float value / 1.0e+9)
+        /// Converts the supplied Micrometres value to Inches
+        static member toInches(value : float<micrometre>) = inch.create(float value / 25400.0)
+        /// Converts the supplied Micrometres value to Feet
+        static member toFeet(value : float<micrometre>) = ft.create(float value / 304800.0)
+        /// Converts the supplied Micrometres value to Yards
+        static member toYards(value : float<micrometre>) = yard.create(float value / 914400.0)
+        /// Converts the supplied Micrometres value to Miles
+        static member toMiles(value : float<micrometre>) = mile.create(float value / 1609344000.0)
+        /// Converts the supplied Micrometres value to Nautical Miles
+        static member toNauticalMiles(value : float<micrometre>) = NM.create(float value / 1.852e+9)
+        /// Converts the supplied Micrometres value to Nanometres
+        static member toNanometres(value : float<micrometre>) = nanometre.create(float value * 1000.0)
     and /// Miles (mile) units
         [<Measure>] mile =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<mile> value
@@ -125,6 +168,10 @@ module Length =
         static member toYards(value : float<mile>) = yard.create(float value * 1760.0)
         /// Converts the supplied Miles value to Nautical Miles
         static member toNauticalMiles(value : float<mile>) = NM.create(float value / 1.15078)
+        /// Converts the supplied Miles value to Micrometres
+        static member toMicrometres(value : float<mile>) = micrometre.create(float value * 1609344000.0)
+        /// Converts the supplied Miles value to Nanometres
+        static member toNanometres(value : float<mile>) = nanometre.create(float value * 1609344000000.0)
     and /// Millimetres (mm) units
         [<Measure>] mm =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<mm> value
@@ -144,6 +191,33 @@ module Length =
         static member toMiles(value : float<mm>) = mile.create(float value / 1609344.0)
         /// Converts the supplied Millimetres value to Nautical Miles
         static member toNauticalMiles(value : float<mm>) = NM.create(float value / 1852000.0)
+        /// Converts the supplied Millimetres value to Micrometres
+        static member toMicrometres(value : float<mm>) = micrometre.create(float value * 1000.0)
+        /// Converts the supplied Millimetres value to Nanometres
+        static member toNanometres(value : float<mm>) = nanometre.create(float value * 1.0e+6)
+    and /// Nanometres (nanometre) units
+        [<Measure>] nanometre =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<nanometre> value
+        /// Converts the supplied Nanometres value to Millimetres
+        static member toMillimetres(value : float<nanometre>) = mm.create(float value / 1.0e+6)
+        /// Converts the supplied Nanometres value to Centimetres
+        static member toCentimetres(value : float<nanometre>) = cm.create(float value / 1.0e+7)
+        /// Converts the supplied Nanometres value to Metres
+        static member toMetres(value : float<nanometre>) = m.create(float value / 1.0e+9)
+        /// Converts the supplied Nanometres value to Kilometres
+        static member toKilometres(value : float<nanometre>) = km.create(float value / 1.0e+12)
+        /// Converts the supplied Nanometres value to Inches
+        static member toInches(value : float<nanometre>) = inch.create(float value / 2.54e+7)
+        /// Converts the supplied Nanometres value to Feet
+        static member toFeet(value : float<nanometre>) = ft.create(float value / 3.048e+8)
+        /// Converts the supplied Nanometres value to Yards
+        static member toYards(value : float<nanometre>) = yard.create(float value / 9.144e+8)
+        /// Converts the supplied Nanometres value to Miles
+        static member toMiles(value : float<nanometre>) = mile.create(float value / 1609344000000.0)
+        /// Converts the supplied Nanometres value to Nautical Miles
+        static member toNauticalMiles(value : float<nanometre>) = NM.create(float value / 1.852e+12)
+        /// Converts the supplied Nanometres value to Micrometres
+        static member toMicrometres(value : float<nanometre>) = micrometre.create(float value / 1000.0)
     and /// Nautical Miles (NM) units
         [<Measure>] NM =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<NM> value
@@ -163,6 +237,10 @@ module Length =
         static member toYards(value : float<NM>) = yard.create(float value * 2025.37)
         /// Converts the supplied Nautical Miles value to Miles
         static member toMiles(value : float<NM>) = mile.create(float value * 1.15078)
+        /// Converts the supplied Nautical Miles value to Micrometres
+        static member toMicrometres(value : float<NM>) = micrometre.create(float value * 1.852e+9)
+        /// Converts the supplied Nautical Miles value to Nanometres
+        static member toNanometres(value : float<NM>) = nanometre.create(float value * 1.852e+12)
     and /// Yards (yard) units
         [<Measure>] yard =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<yard> value
@@ -182,3 +260,7 @@ module Length =
         static member toMiles(value : float<yard>) = mile.create(float value / 1760.0)
         /// Converts the supplied Yards value to Nautical Miles
         static member toNauticalMiles(value : float<yard>) = NM.create(float value / 2025.37)
+        /// Converts the supplied Yards value to Micrometres
+        static member toMicrometres(value : float<yard>) = micrometre.create(float value * 914400.0)
+        /// Converts the supplied Yards value to Nanometres
+        static member toNanometres(value : float<yard>) = nanometre.create(float value * 9.144e+8)

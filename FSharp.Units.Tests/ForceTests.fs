@@ -71,6 +71,42 @@ module ForceTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Dynes to Pounds Force and back`` () =
+        let property value =
+            let convertTo = dyn.toPoundsForce (dyn.create value)
+            let convertBack = lbf.toDynes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812500.0<dyn>, 1.826572662685)>]
+    [<TestCase(4219500.0<dyn>, 9.485813354092)>]
+    [<TestCase(1.1e+6<dyn>, 2.472898374097)>]
+    let ``Convert known Dynes to Pounds Force`` (input, expectation) = 
+        dyn.toPoundsForce input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Dynes to Kilonewtons and back`` () =
+        let property value =
+            let convertTo = dyn.toKilonewtons (dyn.create value)
+            let convertBack = kN.toDynes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e+8<dyn>, 6.7)>]
+    [<TestCase(1.234e+8<dyn>, 1.234)>]
+    [<TestCase(3.66e+8<dyn>, 3.66)>]
+    let ``Convert known Dynes to Kilonewtons`` (input, expectation) = 
+        dyn.toKilonewtons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Kilogram-force to Newtons and back`` () =
         let property value =
             let convertTo = kp.toNewtons (kp.create value)
@@ -122,6 +158,132 @@ module ForceTests =
     [<TestCase(0.9<kp>, 63.8385)>]
     let ``Convert known Kilogram-force to Poundals`` (input, expectation) = 
         kp.toPoundals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilogram-force to Pounds Force and back`` () =
+        let property value =
+            let convertTo = kp.toPoundsForce (kp.create value)
+            let convertBack = lbf.toKilogramforce convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(150.0<kp>, 330.6933932773)>]
+    [<TestCase(3.3<kp>, 7.275254652101)>]
+    [<TestCase(71.3<kp>, 157.1895929378)>]
+    let ``Convert known Kilogram-force to Pounds Force`` (input, expectation) = 
+        kp.toPoundsForce input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilogram-force to Kilonewtons and back`` () =
+        let property value =
+            let convertTo = kp.toKilonewtons (kp.create value)
+            let convertBack = kN.toKilogramforce convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(366.0<kp>, 3.5892339)>]
+    [<TestCase(987.6<kp>, 9.68504754)>]
+    [<TestCase(713.0<kp>, 6.99214145)>]
+    let ``Convert known Kilogram-force to Kilonewtons`` (input, expectation) = 
+        kp.toKilonewtons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilonewtons to Newtons and back`` () =
+        let property value =
+            let convertTo = kN.toNewtons (kN.create value)
+            let convertBack = N.toKilonewtons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25.0<kN>, 25000.0)>]
+    [<TestCase(12.0<kN>, 12000.0)>]
+    [<TestCase(150.0<kN>, 150000.0)>]
+    let ``Convert known Kilonewtons to Newtons`` (input, expectation) = 
+        kN.toNewtons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilonewtons to Dynes and back`` () =
+        let property value =
+            let convertTo = kN.toDynes (kN.create value)
+            let convertBack = dyn.toKilonewtons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.001234<kN>, 123400.0)>]
+    [<TestCase(0.00713<kN>, 713000.0)>]
+    [<TestCase(0.0025<kN>, 250000.0)>]
+    let ``Convert known Kilonewtons to Dynes`` (input, expectation) = 
+        kN.toDynes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilonewtons to Poundals and back`` () =
+        let property value =
+            let convertTo = kN.toPoundals (kN.create value)
+            let convertBack = pdl.toKilonewtons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1<kN>, 7956.315236331)>]
+    [<TestCase(123.4<kN>, 892553.9092393)>]
+    [<TestCase(7.89<kN>, 57068.47928605)>]
+    let ``Convert known Kilonewtons to Poundals`` (input, expectation) = 
+        kN.toPoundals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilonewtons to Kilogram-force and back`` () =
+        let property value =
+            let convertTo = kN.toKilogramforce (kN.create value)
+            let convertBack = kp.toKilonewtons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<kN>, 683.2098626952)>]
+    [<TestCase(64.0<kN>, 6526.183763059)>]
+    [<TestCase(4.5<kN>, 458.8722958401)>]
+    let ``Convert known Kilonewtons to Kilogram-force`` (input, expectation) = 
+        kN.toKilogramforce input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilonewtons to Pounds Force and back`` () =
+        let property value =
+            let convertTo = kN.toPoundsForce (kN.create value)
+            let convertBack = lbf.toKilonewtons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55.55<kN>, 12488.13678919)>]
+    [<TestCase(2.5<kN>, 562.0223577493)>]
+    [<TestCase(123.4<kN>, 27741.4235785)>]
+    let ``Convert known Kilonewtons to Pounds Force`` (input, expectation) = 
+        kN.toPoundsForce input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -179,6 +341,42 @@ module ForceTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Newtons to Pounds Force and back`` () =
+        let property value =
+            let convertTo = N.toPoundsForce (N.create value)
+            let convertBack = lbf.toNewtons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17.0<N>, 3.821752032695)>]
+    [<TestCase(8.1<N>, 1.820952439108)>]
+    [<TestCase(33.0<N>, 7.41869512229)>]
+    let ``Convert known Newtons to Pounds Force`` (input, expectation) = 
+        N.toPoundsForce input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Newtons to Kilonewtons and back`` () =
+        let property value =
+            let convertTo = N.toKilonewtons (N.create value)
+            let convertBack = kN.toNewtons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1200.0<N>, 1.2)>]
+    [<TestCase(4219.5<N>, 4.2195)>]
+    [<TestCase(5080.0<N>, 5.08)>]
+    let ``Convert known Newtons to Kilonewtons`` (input, expectation) = 
+        N.toKilonewtons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Poundals to Newtons and back`` () =
         let property value =
             let convertTo = pdl.toNewtons (pdl.create value)
@@ -230,5 +428,131 @@ module ForceTests =
     [<TestCase(9.5<pdl>, 0.133932)>]
     let ``Convert known Poundals to Kilogram-force`` (input, expectation) = 
         pdl.toKilogramforce input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Poundals to Pounds Force and back`` () =
+        let property value =
+            let convertTo = pdl.toPoundsForce (pdl.create value)
+            let convertBack = lbf.toPoundals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(36.6<pdl>, 1.137562776279)>]
+    [<TestCase(110.0<pdl>, 3.418904518872)>]
+    [<TestCase(45.0<pdl>, 1.398642757721)>]
+    let ``Convert known Poundals to Pounds Force`` (input, expectation) = 
+        pdl.toPoundsForce input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Poundals to Kilonewtons and back`` () =
+        let property value =
+            let convertTo = pdl.toKilonewtons (pdl.create value)
+            let convertBack = kN.toPoundals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(11000.0<pdl>, 1.520804498136)>]
+    [<TestCase(50800.0<pdl>, 7.023351682301)>]
+    [<TestCase(64000.0<pdl>, 8.848317080064)>]
+    let ``Convert known Poundals to Kilonewtons`` (input, expectation) = 
+        pdl.toKilonewtons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pounds Force to Newtons and back`` () =
+        let property value =
+            let convertTo = lbf.toNewtons (lbf.create value)
+            let convertBack = N.toPoundsForce convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(42.195<lbf>, 187.6927110559)>]
+    [<TestCase(6.7<lbf>, 29.80308482225)>]
+    [<TestCase(90.9<lbf>, 404.3433448272)>]
+    let ``Convert known Pounds Force to Newtons`` (input, expectation) = 
+        lbf.toNewtons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pounds Force to Dynes and back`` () =
+        let property value =
+            let convertTo = lbf.toDynes (lbf.create value)
+            let convertBack = dyn.toPoundsForce convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.45<lbf>, 200169.9726867)>]
+    [<TestCase(0.9876<lbf>, 439306.3667231)>]
+    [<TestCase(1.7<lbf>, 756197.6745943)>]
+    let ``Convert known Pounds Force to Dynes`` (input, expectation) = 
+        lbf.toDynes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pounds Force to Poundals and back`` () =
+        let property value =
+            let convertTo = lbf.toPoundals (lbf.create value)
+            let convertBack = pdl.toPoundsForce convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<lbf>, 10713.95816929)>]
+    [<TestCase(42.195<lbf>, 1357.583978839)>]
+    [<TestCase(36.6<lbf>, 1177.570177165)>]
+    let ``Convert known Pounds Force to Poundals`` (input, expectation) = 
+        lbf.toPoundals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pounds Force to Kilogram-force and back`` () =
+        let property value =
+            let convertTo = lbf.toKilogramforce (lbf.create value)
+            let convertBack = kp.toPoundsForce convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<lbf>, 1.496854821)>]
+    [<TestCase(36.6<lbf>, 16.601480742)>]
+    [<TestCase(7.89<lbf>, 3.5788437993)>]
+    let ``Convert known Pounds Force to Kilogram-force`` (input, expectation) = 
+        lbf.toKilogramforce input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pounds Force to Kilonewtons and back`` () =
+        let property value =
+            let convertTo = lbf.toKilonewtons (lbf.create value)
+            let convertBack = kN.toPoundsForce convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(713.0<lbf>, 3.171582011681)>]
+    [<TestCase(1200.0<lbf>, 5.337865938313)>]
+    [<TestCase(812.5<lbf>, 3.614180062399)>]
+    let ``Convert known Pounds Force to Kilonewtons`` (input, expectation) = 
+        lbf.toKilonewtons input
         |> should (equalWithin 0.01) expectation
 

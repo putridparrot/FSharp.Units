@@ -89,6 +89,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Bits Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = bps.toPetaBitsPerSecond (bps.create value)
+            let convertBack = Pbps.toBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+15<bps>, 1.2)>]
+    [<TestCase(7.13e+15<bps>, 7.13)>]
+    [<TestCase(1.999e+15<bps>, 1.999)>]
+    let ``Convert known Bits Per Second to PetaBits Per Second`` (input, expectation) = 
+        bps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Bits Per Second to KiloBytes Per Second and back`` () =
         let property value =
             let convertTo = bps.toKiloBytesPerSecond (bps.create value)
@@ -161,6 +179,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Bits Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = bps.toPetaBytesPerSecond (bps.create value)
+            let convertBack = PBps.toBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.66e+16<bps>, 4.575)>]
+    [<TestCase(9.09e+15<bps>, 1.13625)>]
+    [<TestCase(1.5e+16<bps>, 1.875)>]
+    let ``Convert known Bits Per Second to PetaBytes Per Second`` (input, expectation) = 
+        bps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Bits Per Second to Kibibits Per Second and back`` () =
         let property value =
             let convertTo = bps.toKibibitsPerSecond (bps.create value)
@@ -182,7 +218,7 @@ module DataTransferRateTests =
     let ``From Bits Per Second to Mebibits Per Second and back`` () =
         let property value =
             let convertTo = bps.toMebibitsPerSecond (bps.create value)
-            let convertBack = Mibit.toBitsPerSecond convertTo
+            let convertBack = Mibitps.toBitsPerSecond convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -194,6 +230,870 @@ module DataTransferRateTests =
     [<TestCase(900800.0<bps>, 0.859069824)>]
     let ``Convert known Bits Per Second to Mebibits Per Second`` (input, expectation) = 
         bps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = bps.toGibibitsPerSecond (bps.create value)
+            let convertBack = Gibitps.toBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e+9<bps>, 6.640329957008)>]
+    [<TestCase(3.66e+9<bps>, 3.408640623093)>]
+    [<TestCase(3.33e+9<bps>, 3.10130417347)>]
+    let ``Convert known Bits Per Second to Gibibits Per Second`` (input, expectation) = 
+        bps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = bps.toTebibitsPerSecond (bps.create value)
+            let convertBack = Tibitps.toBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+12<bps>, 2.273736754432)>]
+    [<TestCase(3.66e+12<bps>, 3.328750608489)>]
+    [<TestCase(1.1e+12<bps>, 1.00044417195)>]
+    let ``Convert known Bits Per Second to Tebibits Per Second`` (input, expectation) = 
+        bps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = bps.toPebibitsPerSecond (bps.create value)
+            let convertBack = Pibitps.toBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0e+15<bps>, 6.217248937901)>]
+    [<TestCase(2.5e+15<bps>, 2.22044604925)>]
+    [<TestCase(8.125e+15<bps>, 7.216449660064)>]
+    let ``Convert known Bits Per Second to Pebibits Per Second`` (input, expectation) = 
+        bps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = bps.toKibibytesPerSecond (bps.create value)
+            let convertBack = KiBps.toBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19990.0<bps>, 2.440185546875)>]
+    [<TestCase(70000.0<bps>, 8.544921875)>]
+    [<TestCase(67000.0<bps>, 8.1787109375)>]
+    let ``Convert known Bits Per Second to Kibibytes Per Second`` (input, expectation) = 
+        bps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = bps.toMebibytesPerSecond (bps.create value)
+            let convertBack = MiBps.toBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5e+7<bps>, 5.364418029785)>]
+    [<TestCase(8.1e+7<bps>, 9.655952453613)>]
+    [<TestCase(7.0e+7<bps>, 8.344650268555)>]
+    let ``Convert known Bits Per Second to Mebibytes Per Second`` (input, expectation) = 
+        bps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = bps.toGibibytesPerSecond (bps.create value)
+            let convertBack = GiBps.toBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+10<bps>, 1.396983861923)>]
+    [<TestCase(2.5e+10<bps>, 2.910383045673)>]
+    [<TestCase(8.125e+10<bps>, 9.458744898438)>]
+    let ``Convert known Bits Per Second to Gibibytes Per Second`` (input, expectation) = 
+        bps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = bps.toTebibytesPerSecond (bps.create value)
+            let convertBack = TiBps.toBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(42195000000000.0<bps>, 4.797016117664)>]
+    [<TestCase(5.08e+13<bps>, 5.775291356258)>]
+    [<TestCase(3.33e+13<bps>, 3.78577169613)>]
+    let ``Convert known Bits Per Second to Tebibytes Per Second`` (input, expectation) = 
+        bps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = bps.toPebibytesPerSecond (bps.create value)
+            let convertBack = PiBps.toBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.5e+16<bps>, 1.665334536938)>]
+    [<TestCase(2.5e+16<bps>, 2.775557561563)>]
+    [<TestCase(7.13e+16<bps>, 7.915890165577)>]
+    let ``Convert known Bits Per Second to Pebibytes Per Second`` (input, expectation) = 
+        bps.toPebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to Bits Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toBitsPerSecond (Gibitps.create value)
+            let convertBack = bps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00012<Gibitps>, 128849.01888)>]
+    [<TestCase(0.000366<Gibitps>, 392989.507584)>]
+    [<TestCase(0.000508<Gibitps>, 545460.846592)>]
+    let ``Convert known Gibibits Per Second to Bits Per Second`` (input, expectation) = 
+        Gibitps.toBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to KiloBits Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toKiloBitsPerSecond (Gibitps.create value)
+            let convertBack = kbps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.42195<Gibitps>, 453065.3626368)>]
+    [<TestCase(0.8125<Gibitps>, 872415.232)>]
+    [<TestCase(0.25<Gibitps>, 268435.456)>]
+    let ``Convert known Gibibits Per Second to KiloBits Per Second`` (input, expectation) = 
+        Gibitps.toKiloBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to MegaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toMegaBitsPerSecond (Gibitps.create value)
+            let convertBack = Mbps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<Gibitps>, 3543.3480192)>]
+    [<TestCase(36.6<Gibitps>, 39298.9507584)>]
+    [<TestCase(12.0<Gibitps>, 12884.901888)>]
+    let ``Convert known Gibibits Per Second to MegaBits Per Second`` (input, expectation) = 
+        Gibitps.toMegaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to GigaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toGigaBitsPerSecond (Gibitps.create value)
+            let convertBack = Gbps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25.0<Gibitps>, 26.8435456)>]
+    [<TestCase(8.1<Gibitps>, 8.6973087744)>]
+    [<TestCase(7.89<Gibitps>, 8.47182299136)>]
+    let ``Convert known Gibibits Per Second to GigaBits Per Second`` (input, expectation) = 
+        Gibitps.toGigaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to TeraBits Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toTeraBitsPerSecond (Gibitps.create value)
+            let convertBack = Tbps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3660.0<Gibitps>, 3.92989507584)>]
+    [<TestCase(5555.0<Gibitps>, 5.96463583232)>]
+    [<TestCase(3300.0<Gibitps>, 3.5433480192)>]
+    let ``Convert known Gibibits Per Second to TeraBits Per Second`` (input, expectation) = 
+        Gibitps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toPetaBitsPerSecond (Gibitps.create value)
+            let convertBack = Pbps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e+6<Gibitps>, 7.1940702208)>]
+    [<TestCase(7.13e+6<Gibitps>, 7.65577920512)>]
+    [<TestCase(6.4e+6<Gibitps>, 6.8719476736)>]
+    let ``Convert known Gibibits Per Second to PetaBits Per Second`` (input, expectation) = 
+        Gibitps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to KiloBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toKiloBytesPerSecond (Gibitps.create value)
+            let convertBack = kBps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<Gibitps>, 335544.32)>]
+    [<TestCase(3.33<Gibitps>, 446945.03424)>]
+    [<TestCase(6.4<Gibitps>, 858993.4592)>]
+    let ``Convert known Gibibits Per Second to KiloBytes Per Second`` (input, expectation) = 
+        Gibitps.toKiloBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to MegaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toMegaBytesPerSecond (Gibitps.create value)
+            let convertBack = MBps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.7<Gibitps>, 93.9524096)>]
+    [<TestCase(6.7<Gibitps>, 899.2587776)>]
+    [<TestCase(8.1<Gibitps>, 1087.1635968)>]
+    let ``Convert known Gibibits Per Second to MegaBytes Per Second`` (input, expectation) = 
+        Gibitps.toMegaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to GigaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toGigaBytesPerSecond (Gibitps.create value)
+            let convertBack = GBps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<Gibitps>, 9.5697240064)>]
+    [<TestCase(50.8<Gibitps>, 6.8182605824)>]
+    [<TestCase(55.55<Gibitps>, 7.4557947904)>]
+    let ``Convert known Gibibits Per Second to GigaBytes Per Second`` (input, expectation) = 
+        Gibitps.toGigaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to TeraBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toTeraBytesPerSecond (Gibitps.create value)
+            let convertBack = TBps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9876.0<Gibitps>, 1.325534281728)>]
+    [<TestCase(17000.0<Gibitps>, 2.281701376)>]
+    [<TestCase(67000.0<Gibitps>, 8.992587776)>]
+    let ``Convert known Gibibits Per Second to TeraBytes Per Second`` (input, expectation) = 
+        Gibitps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toPetaBytesPerSecond (Gibitps.create value)
+            let convertBack = PBps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08e+7<Gibitps>, 6.8182605824)>]
+    [<TestCase(1.5e+7<Gibitps>, 2.01326592)>]
+    [<TestCase(6.4e+7<Gibitps>, 8.589934592)>]
+    let ``Convert known Gibibits Per Second to PetaBytes Per Second`` (input, expectation) = 
+        Gibitps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to Kibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toKibibitsPerSecond (Gibitps.create value)
+            let convertBack = Kibitps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.11<Gibitps>, 115343.36)>]
+    [<TestCase(0.09876<Gibitps>, 103557.36576)>]
+    [<TestCase(0.909<Gibitps>, 953155.584)>]
+    let ``Convert known Gibibits Per Second to Kibibits Per Second`` (input, expectation) = 
+        Gibitps.toKibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to Mebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toMebibitsPerSecond (Gibitps.create value)
+            let convertBack = Mibitps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(64.0<Gibitps>, 65536.0)>]
+    [<TestCase(7.89<Gibitps>, 8079.36)>]
+    [<TestCase(90.9<Gibitps>, 93081.6)>]
+    let ``Convert known Gibibits Per Second to Mebibits Per Second`` (input, expectation) = 
+        Gibitps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toTebibitsPerSecond (Gibitps.create value)
+            let convertBack = Tibitps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5080.0<Gibitps>, 4.9609375)>]
+    [<TestCase(7130.0<Gibitps>, 6.962890625)>]
+    [<TestCase(1200.0<Gibitps>, 1.171875)>]
+    let ``Convert known Gibibits Per Second to Tebibits Per Second`` (input, expectation) = 
+        Gibitps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toPebibitsPerSecond (Gibitps.create value)
+            let convertBack = Pibitps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e+6<Gibitps>, 1.906394958496)>]
+    [<TestCase(3.33e+6<Gibitps>, 3.175735473633)>]
+    [<TestCase(3.3e+6<Gibitps>, 3.147125244141)>]
+    let ``Convert known Gibibits Per Second to Pebibits Per Second`` (input, expectation) = 
+        Gibitps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toKibibytesPerSecond (Gibitps.create value)
+            let convertBack = KiBps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<Gibitps>, 878182.4)>]
+    [<TestCase(3.33<Gibitps>, 436469.76)>]
+    [<TestCase(0.789<Gibitps>, 103415.808)>]
+    let ``Convert known Gibibits Per Second to Kibibytes Per Second`` (input, expectation) = 
+        Gibitps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toMebibytesPerSecond (Gibitps.create value)
+            let convertBack = MiBps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08<Gibitps>, 650.24)>]
+    [<TestCase(0.7<Gibitps>, 89.6)>]
+    [<TestCase(812.5<Gibitps>, 104000.0)>]
+    let ``Convert known Gibibits Per Second to Mebibytes Per Second`` (input, expectation) = 
+        Gibitps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toGibibytesPerSecond (Gibitps.create value)
+            let convertBack = GiBps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(36.6<Gibitps>, 4.575)>]
+    [<TestCase(42.195<Gibitps>, 5.274375)>]
+    [<TestCase(25.0<Gibitps>, 3.125)>]
+    let ``Convert known Gibibits Per Second to Gibibytes Per Second`` (input, expectation) = 
+        Gibitps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toTebibytesPerSecond (Gibitps.create value)
+            let convertBack = TiBps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71300.0<Gibitps>, 8.70361328125)>]
+    [<TestCase(25000.0<Gibitps>, 3.0517578125)>]
+    [<TestCase(67000.0<Gibitps>, 8.1787109375)>]
+    let ``Convert known Gibibits Per Second to Tebibytes Per Second`` (input, expectation) = 
+        Gibitps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gibitps.toPebibytesPerSecond (Gibitps.create value)
+            let convertBack = PiBps.toGibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0e+7<Gibitps>, 8.344650268555)>]
+    [<TestCase(8.125e+7<Gibitps>, 9.685754776001)>]
+    [<TestCase(2.5e+7<Gibitps>, 2.98023223877)>]
+    let ``Convert known Gibibits Per Second to Pebibytes Per Second`` (input, expectation) = 
+        Gibitps.toPebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to Bits Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toBitsPerSecond (GiBps.create value)
+            let convertBack = bps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0000789<GiBps>, 677745.8393088)>]
+    [<TestCase(0.000067<GiBps>, 575525.617664)>]
+    [<TestCase(0.0000508<GiBps>, 436368.6772736)>]
+    let ``Convert known Gibibytes Per Second to Bits Per Second`` (input, expectation) = 
+        GiBps.toBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to KiloBits Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toKiloBitsPerSecond (GiBps.create value)
+            let convertBack = kbps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.064<GiBps>, 549755.813888)>]
+    [<TestCase(0.025<GiBps>, 214748.3648)>]
+    [<TestCase(0.05555<GiBps>, 477170.8665856)>]
+    let ``Convert known Gibibytes Per Second to KiloBits Per Second`` (input, expectation) = 
+        GiBps.toKiloBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to MegaBits Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toMegaBitsPerSecond (GiBps.create value)
+            let convertBack = Mbps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<GiBps>, 612462.3364096)>]
+    [<TestCase(25.0<GiBps>, 214748.3648)>]
+    [<TestCase(36.6<GiBps>, 314391.6060672)>]
+    let ``Convert known Gibibytes Per Second to MegaBits Per Second`` (input, expectation) = 
+        GiBps.toMegaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to GigaBits Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toGigaBitsPerSecond (GiBps.create value)
+            let convertBack = Gbps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17.0<GiBps>, 146.028888064)>]
+    [<TestCase(7.89<GiBps>, 67.77458393088)>]
+    [<TestCase(64.0<GiBps>, 549.755813888)>]
+    let ``Convert known Gibibytes Per Second to GigaBits Per Second`` (input, expectation) = 
+        GiBps.toGigaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to TeraBits Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toTeraBitsPerSecond (GiBps.create value)
+            let convertBack = Tbps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(700.0<GiBps>, 6.0129542144)>]
+    [<TestCase(450.0<GiBps>, 3.8654705664)>]
+    [<TestCase(120.0<GiBps>, 1.03079215104)>]
+    let ``Convert known Gibibytes Per Second to TeraBits Per Second`` (input, expectation) = 
+        GiBps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toPetaBitsPerSecond (GiBps.create value)
+            let convertBack = Pbps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1e+6<GiBps>, 9.4489280512)>]
+    [<TestCase(555500.0<GiBps>, 4.771708665856)>]
+    [<TestCase(812500.0<GiBps>, 6.979321856)>]
+    let ``Convert known Gibibytes Per Second to PetaBits Per Second`` (input, expectation) = 
+        GiBps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to KiloBytes Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toKiloBytesPerSecond (GiBps.create value)
+            let convertBack = kBps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.1234<GiBps>, 132499.7410816)>]
+    [<TestCase(0.12<GiBps>, 128849.01888)>]
+    [<TestCase(0.508<GiBps>, 545460.846592)>]
+    let ``Convert known Gibibytes Per Second to KiloBytes Per Second`` (input, expectation) = 
+        GiBps.toKiloBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to MegaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toMegaBytesPerSecond (GiBps.create value)
+            let convertBack = MBps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<GiBps>, 76557.7920512)>]
+    [<TestCase(1.1<GiBps>, 1181.1160064)>]
+    [<TestCase(17.0<GiBps>, 18253.611008)>]
+    let ``Convert known Gibibytes Per Second to MegaBytes Per Second`` (input, expectation) = 
+        GiBps.toMegaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to GigaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toGigaBytesPerSecond (GiBps.create value)
+            let convertBack = GBps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812.5<GiBps>, 872.415232)>]
+    [<TestCase(4.5<GiBps>, 4.831838208)>]
+    [<TestCase(36.6<GiBps>, 39.2989507584)>]
+    let ``Convert known Gibibytes Per Second to GigaBytes Per Second`` (input, expectation) = 
+        GiBps.toGigaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to TeraBytes Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toTeraBytesPerSecond (GiBps.create value)
+            let convertBack = TBps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4500.0<GiBps>, 4.831838208)>]
+    [<TestCase(7130.0<GiBps>, 7.65577920512)>]
+    [<TestCase(6700.0<GiBps>, 7.1940702208)>]
+    let ``Convert known Gibibytes Per Second to TeraBytes Per Second`` (input, expectation) = 
+        GiBps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toPetaBytesPerSecond (GiBps.create value)
+            let convertBack = PBps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4219500.0<GiBps>, 4.530653626368)>]
+    [<TestCase(6.7e+6<GiBps>, 7.1940702208)>]
+    [<TestCase(1.7e+6<GiBps>, 1.8253611008)>]
+    let ``Convert known Gibibytes Per Second to PetaBytes Per Second`` (input, expectation) = 
+        GiBps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to Kibibits Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toKibibitsPerSecond (GiBps.create value)
+            let convertBack = Kibitps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0366<GiBps>, 307023.0528)>]
+    [<TestCase(0.033<GiBps>, 276824.064)>]
+    [<TestCase(0.015<GiBps>, 125829.12)>]
+    let ``Convert known Gibibytes Per Second to Kibibits Per Second`` (input, expectation) = 
+        GiBps.toKibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to Mebibits Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toMebibitsPerSecond (GiBps.create value)
+            let convertBack = Mibitps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<GiBps>, 163758.08)>]
+    [<TestCase(12.34<GiBps>, 101089.28)>]
+    [<TestCase(1.1<GiBps>, 9011.2)>]
+    let ``Convert known Gibibytes Per Second to Mebibits Per Second`` (input, expectation) = 
+        GiBps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toGibibitsPerSecond (GiBps.create value)
+            let convertBack = Gibitps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<GiBps>, 2664.0)>]
+    [<TestCase(1.1<GiBps>, 8.8)>]
+    [<TestCase(42.195<GiBps>, 337.56)>]
+    let ``Convert known Gibibytes Per Second to Gibibits Per Second`` (input, expectation) = 
+        GiBps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toTebibitsPerSecond (GiBps.create value)
+            let convertBack = Tibitps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(508.0<GiBps>, 3.96875)>]
+    [<TestCase(700.0<GiBps>, 5.46875)>]
+    [<TestCase(640.0<GiBps>, 5.0)>]
+    let ``Convert known Gibibytes Per Second to Tebibits Per Second`` (input, expectation) = 
+        GiBps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toPebibitsPerSecond (GiBps.create value)
+            let convertBack = Pibitps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(170000.0<GiBps>, 1.296997070313)>]
+    [<TestCase(150000.0<GiBps>, 1.144409179688)>]
+    [<TestCase(421950.0<GiBps>, 3.219223022461)>]
+    let ``Convert known Gibibytes Per Second to Pebibits Per Second`` (input, expectation) = 
+        GiBps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toKibibytesPerSecond (GiBps.create value)
+            let convertBack = KiBps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.17<GiBps>, 178257.92)>]
+    [<TestCase(0.333<GiBps>, 349175.808)>]
+    [<TestCase(0.09876<GiBps>, 103557.36576)>]
+    let ``Convert known Gibibytes Per Second to Kibibytes Per Second`` (input, expectation) = 
+        GiBps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toMebibytesPerSecond (GiBps.create value)
+            let convertBack = MiBps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812.5<GiBps>, 832000.0)>]
+    [<TestCase(123.4<GiBps>, 126361.6)>]
+    [<TestCase(5.08<GiBps>, 5201.92)>]
+    let ``Convert known Gibibytes Per Second to Mebibytes Per Second`` (input, expectation) = 
+        GiBps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toTebibytesPerSecond (GiBps.create value)
+            let convertBack = TiBps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5555.0<GiBps>, 5.4248046875)>]
+    [<TestCase(8125.0<GiBps>, 7.9345703125)>]
+    [<TestCase(1234.0<GiBps>, 1.205078125)>]
+    let ``Convert known Gibibytes Per Second to Tebibytes Per Second`` (input, expectation) = 
+        GiBps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = GiBps.toPebibytesPerSecond (GiBps.create value)
+            let convertBack = PiBps.toGibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5e+6<GiBps>, 4.291534423828)>]
+    [<TestCase(7.89e+6<GiBps>, 7.524490356445)>]
+    [<TestCase(1.234e+6<GiBps>, 1.176834106445)>]
+    let ``Convert known Gibibytes Per Second to Pebibytes Per Second`` (input, expectation) = 
+        GiBps.toPebibytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -269,6 +1169,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From GigaBits Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Gbps.toPetaBitsPerSecond (Gbps.create value)
+            let convertBack = Pbps.toGigaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5e+6<Gbps>, 4.5)>]
+    [<TestCase(6.7e+6<Gbps>, 6.7)>]
+    [<TestCase(4219500.0<Gbps>, 4.2195)>]
+    let ``Convert known GigaBits Per Second to PetaBits Per Second`` (input, expectation) = 
+        Gbps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From GigaBits Per Second to KiloBytes Per Second and back`` () =
         let property value =
             let convertTo = Gbps.toKiloBytesPerSecond (Gbps.create value)
@@ -341,6 +1259,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From GigaBits Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gbps.toPetaBytesPerSecond (Gbps.create value)
+            let convertBack = PBps.toGigaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4e+7<Gbps>, 8.0)>]
+    [<TestCase(1.2e+7<Gbps>, 1.5)>]
+    [<TestCase(8.125e+6<Gbps>, 1.015625)>]
+    let ``Convert known GigaBits Per Second to PetaBytes Per Second`` (input, expectation) = 
+        Gbps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From GigaBits Per Second to Kibibits Per Second and back`` () =
         let property value =
             let convertTo = Gbps.toKibibitsPerSecond (Gbps.create value)
@@ -362,7 +1298,7 @@ module DataTransferRateTests =
     let ``From GigaBits Per Second to Mebibits Per Second and back`` () =
         let property value =
             let convertTo = Gbps.toMebibitsPerSecond (Gbps.create value)
-            let convertBack = Mibit.toGigaBitsPerSecond convertTo
+            let convertBack = Mibitps.toGigaBitsPerSecond convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -374,6 +1310,150 @@ module DataTransferRateTests =
     [<TestCase(6.1<Gbps>, 5817.413330078)>]
     let ``Convert known GigaBits Per Second to Mebibits Per Second`` (input, expectation) = 
         Gbps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBits Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Gbps.toGibibitsPerSecond (Gbps.create value)
+            let convertBack = Gibitps.toGigaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<Gbps>, 2.328306436539)>]
+    [<TestCase(6.7<Gbps>, 6.239861249924)>]
+    [<TestCase(12.0<Gbps>, 11.17587089539)>]
+    let ``Convert known GigaBits Per Second to Gibibits Per Second`` (input, expectation) = 
+        Gbps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBits Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Gbps.toTebibitsPerSecond (Gbps.create value)
+            let convertBack = Tibitps.toGigaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1500.0<Gbps>, 1.364242052659)>]
+    [<TestCase(9876.0<Gbps>, 8.982169674709)>]
+    [<TestCase(5555.0<Gbps>, 5.052243068349)>]
+    let ``Convert known GigaBits Per Second to Tebibits Per Second`` (input, expectation) = 
+        Gbps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBits Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Gbps.toPebibitsPerSecond (Gbps.create value)
+            let convertBack = Pibitps.toGigaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+6<Gbps>, 2.22044604925)>]
+    [<TestCase(4.5e+6<Gbps>, 3.996802888651)>]
+    [<TestCase(9.09e+6<Gbps>, 8.073541835074)>]
+    let ``Convert known GigaBits Per Second to Pebibits Per Second`` (input, expectation) = 
+        Gbps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBits Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gbps.toKibibytesPerSecond (Gbps.create value)
+            let convertBack = KiBps.toGigaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<Gbps>, 305175.78125)>]
+    [<TestCase(1.5<Gbps>, 183105.46875)>]
+    [<TestCase(5.08<Gbps>, 620117.1875)>]
+    let ``Convert known GigaBits Per Second to Kibibytes Per Second`` (input, expectation) = 
+        Gbps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBits Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gbps.toMebibytesPerSecond (Gbps.create value)
+            let convertBack = MiBps.toGigaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<Gbps>, 10836.12442017)>]
+    [<TestCase(25.0<Gbps>, 2980.23223877)>]
+    [<TestCase(12.0<Gbps>, 1430.511474609)>]
+    let ``Convert known GigaBits Per Second to Mebibytes Per Second`` (input, expectation) = 
+        Gbps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBits Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gbps.toGibibytesPerSecond (Gbps.create value)
+            let convertBack = GiBps.toGigaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(64.0<Gbps>, 7.450580596924)>]
+    [<TestCase(33.0<Gbps>, 3.841705620289)>]
+    [<TestCase(78.9<Gbps>, 9.185168892145)>]
+    let ``Convert known GigaBits Per Second to Gibibytes Per Second`` (input, expectation) = 
+        Gbps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBits Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gbps.toTebibytesPerSecond (Gbps.create value)
+            let convertBack = TiBps.toGigaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17000.0<Gbps>, 1.932676241267)>]
+    [<TestCase(15000.0<Gbps>, 1.705302565824)>]
+    [<TestCase(9876.0<Gbps>, 1.122771209339)>]
+    let ``Convert known GigaBits Per Second to Tebibytes Per Second`` (input, expectation) = 
+        Gbps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBits Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Gbps.toPebibytesPerSecond (Gbps.create value)
+            let convertBack = PiBps.toGigaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e+7<Gbps>, 7.915890165577)>]
+    [<TestCase(7.89e+7<Gbps>, 8.759659664292)>]
+    [<TestCase(6.4e+7<Gbps>, 7.105427357601)>]
+    let ``Convert known GigaBits Per Second to Pebibytes Per Second`` (input, expectation) = 
+        Gbps.toPebibytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -389,7 +1469,7 @@ module DataTransferRateTests =
 
     [<TestCase(0.004<GBps>, 32000000.0)>]
     [<TestCase(0.012<GBps>, 96000000.0)>]
-    [<TestCase(3e-9<GBps>, 24.0)>]
+    [<TestCase(3.0e-9<GBps>, 24.0)>]
     let ``Convert known GigaBytes Per Second to Bits Per Second`` (input, expectation) = 
         GBps.toBitsPerSecond input
         |> should (equalWithin 0.01) expectation
@@ -467,6 +1547,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From GigaBytes Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = GBps.toPetaBitsPerSecond (GBps.create value)
+            let convertBack = Pbps.toGigaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(700000.0<GBps>, 5.6)>]
+    [<TestCase(330000.0<GBps>, 2.64)>]
+    [<TestCase(199900.0<GBps>, 1.5992)>]
+    let ``Convert known GigaBytes Per Second to PetaBits Per Second`` (input, expectation) = 
+        GBps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From GigaBytes Per Second to KiloBytes Per Second and back`` () =
         let property value =
             let convertTo = GBps.toKiloBytesPerSecond (GBps.create value)
@@ -521,6 +1619,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From GigaBytes Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = GBps.toPetaBytesPerSecond (GBps.create value)
+            let convertBack = PBps.toGigaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.09e+6<GBps>, 9.09)>]
+    [<TestCase(3.33e+6<GBps>, 3.33)>]
+    [<TestCase(1.999e+6<GBps>, 1.999)>]
+    let ``Convert known GigaBytes Per Second to PetaBytes Per Second`` (input, expectation) = 
+        GBps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From GigaBytes Per Second to Kibibits Per Second and back`` () =
         let property value =
             let convertTo = GBps.toKibibitsPerSecond (GBps.create value)
@@ -542,7 +1658,7 @@ module DataTransferRateTests =
     let ``From GigaBytes Per Second to Mebibits Per Second and back`` () =
         let property value =
             let convertTo = GBps.toMebibitsPerSecond (GBps.create value)
-            let convertBack = Mibit.toGigaBytesPerSecond convertTo
+            let convertBack = Mibitps.toGigaBytesPerSecond convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -550,10 +1666,154 @@ module DataTransferRateTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(0.009<GBps>, 68.66451)>]
-    [<TestCase(1.2<GBps>, 9155.268)>]
-    [<TestCase(19.2<GBps>, 146484.288)>]
+    [<TestCase(17.0<GBps>, 129699.7070313)>]
+    [<TestCase(15.0<GBps>, 114440.9179688)>]
     let ``Convert known GigaBytes Per Second to Mebibits Per Second`` (input, expectation) = 
         GBps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBytes Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = GBps.toGibibitsPerSecond (GBps.create value)
+            let convertBack = Gibitps.toGigaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(64.0<GBps>, 476.8371582031)>]
+    [<TestCase(25.0<GBps>, 186.2645149231)>]
+    [<TestCase(123.4<GBps>, 919.4016456604)>]
+    let ``Convert known GigaBytes Per Second to Gibibits Per Second`` (input, expectation) = 
+        GBps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBytes Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = GBps.toTebibitsPerSecond (GBps.create value)
+            let convertBack = Tibitps.toGigaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(670.0<GBps>, 4.874891601503)>]
+    [<TestCase(640.0<GBps>, 4.656612873077)>]
+    [<TestCase(1234.0<GBps>, 8.978531695902)>]
+    let ``Convert known GigaBytes Per Second to Tebibits Per Second`` (input, expectation) = 
+        GBps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBytes Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = GBps.toPebibitsPerSecond (GBps.create value)
+            let convertBack = Pibitps.toGigaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(508000.0<GBps>, 3.609557097661)>]
+    [<TestCase(250000.0<GBps>, 1.7763568394)>]
+    [<TestCase(1.1e+6<GBps>, 7.815970093361)>]
+    let ``Convert known GigaBytes Per Second to Pebibits Per Second`` (input, expectation) = 
+        GBps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBytes Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = GBps.toKibibytesPerSecond (GBps.create value)
+            let convertBack = KiBps.toGigaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.67<GBps>, 654296.875)>]
+    [<TestCase(0.9876<GBps>, 964453.125)>]
+    [<TestCase(0.25<GBps>, 244140.625)>]
+    let ``Convert known GigaBytes Per Second to Kibibytes Per Second`` (input, expectation) = 
+        GBps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBytes Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = GBps.toMebibytesPerSecond (GBps.create value)
+            let convertBack = MiBps.toGigaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<GBps>, 67996.97875977)>]
+    [<TestCase(150.0<GBps>, 143051.1474609)>]
+    [<TestCase(4.5<GBps>, 4291.534423828)>]
+    let ``Convert known GigaBytes Per Second to Mebibytes Per Second`` (input, expectation) = 
+        GBps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBytes Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = GBps.toGibibytesPerSecond (GBps.create value)
+            let convertBack = GiBps.toGigaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(150.0<GBps>, 139.6983861923)>]
+    [<TestCase(2.5<GBps>, 2.328306436539)>]
+    [<TestCase(4.5<GBps>, 4.19095158577)>]
+    let ``Convert known GigaBytes Per Second to Gibibytes Per Second`` (input, expectation) = 
+        GBps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBytes Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = GBps.toTebibytesPerSecond (GBps.create value)
+            let convertBack = TiBps.toGigaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4219.5<GBps>, 3.837612894131)>]
+    [<TestCase(2500.0<GBps>, 2.273736754432)>]
+    [<TestCase(1500.0<GBps>, 1.364242052659)>]
+    let ``Convert known GigaBytes Per Second to Tebibytes Per Second`` (input, expectation) = 
+        GBps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From GigaBytes Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = GBps.toPebibytesPerSecond (GBps.create value)
+            let convertBack = PiBps.toGigaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e+6<GBps>, 2.957634137601)>]
+    [<TestCase(1.234e+6<GBps>, 1.09601216991)>]
+    [<TestCase(1.7e+6<GBps>, 1.50990331349)>]
+    let ``Convert known GigaBytes Per Second to Pebibytes Per Second`` (input, expectation) = 
+        GBps.toPebibytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -647,6 +1907,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Kibibits Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Kibitps.toPetaBitsPerSecond (Kibitps.create value)
+            let convertBack = Pbps.toKibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e+12<Kibitps>, 3.40992)>]
+    [<TestCase(1.5e+12<Kibitps>, 1.536)>]
+    [<TestCase(4219500000000.0<Kibitps>, 4.320768)>]
+    let ``Convert known Kibibits Per Second to PetaBits Per Second`` (input, expectation) = 
+        Kibitps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Kibibits Per Second to KiloBytes Per Second and back`` () =
         let property value =
             let convertTo = Kibitps.toKiloBytesPerSecond (Kibitps.create value)
@@ -694,7 +1972,7 @@ module DataTransferRateTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(12345678.0<Kibitps>, 1.580347926)>]
-    [<TestCase(8e12<Kibitps>, 1024000.00)>]
+    [<TestCase(8.0e12<Kibitps>, 1024000.00)>]
     [<TestCase(1.2e5<Kibitps>, 0.01536)>]
     let ``Convert known Kibibits Per Second to GigaBytes Per Second`` (input, expectation) = 
         Kibitps.toGigaBytesPerSecond input
@@ -712,17 +1990,35 @@ module DataTransferRateTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(120000000.0<Kibitps>, 0.01536)>]
-    [<TestCase(88e12<Kibitps>, 11264.0)>]
+    [<TestCase(88.0e12<Kibitps>, 11264.0)>]
     [<TestCase(9000000.0<Kibitps>, 0.001152)>]
     let ``Convert known Kibibits Per Second to TeraBytes Per Second`` (input, expectation) = 
         Kibitps.toTeraBytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Kibibits Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Kibitps.toPetaBytesPerSecond (Kibitps.create value)
+            let convertBack = PBps.toKibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0e+13<Kibitps>, 8.96)>]
+    [<TestCase(1.234e+13<Kibitps>, 1.57952)>]
+    [<TestCase(3.33e+13<Kibitps>, 4.2624)>]
+    let ``Convert known Kibibits Per Second to PetaBytes Per Second`` (input, expectation) = 
+        Kibitps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Kibibits Per Second to Mebibits Per Second and back`` () =
         let property value =
             let convertTo = Kibitps.toMebibitsPerSecond (Kibitps.create value)
-            let convertBack = Mibit.toKibibitsPerSecond convertTo
+            let convertBack = Mibitps.toKibibitsPerSecond convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -734,6 +2030,510 @@ module DataTransferRateTests =
     [<TestCase(101.0<Kibitps>, 0.0986328)>]
     let ``Convert known Kibibits Per Second to Mebibits Per Second`` (input, expectation) = 
         Kibitps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Kibitps.toGibibitsPerSecond (Kibitps.create value)
+            let convertBack = Gibitps.toKibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e+6<Kibitps>, 6.799697875977)>]
+    [<TestCase(1.999e+6<Kibitps>, 1.906394958496)>]
+    [<TestCase(7.89e+6<Kibitps>, 7.524490356445)>]
+    let ``Convert known Kibibits Per Second to Gibibits Per Second`` (input, expectation) = 
+        Kibitps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Kibitps.toTebibitsPerSecond (Kibitps.create value)
+            let convertBack = Tibitps.toKibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+9<Kibitps>, 2.328306436539)>]
+    [<TestCase(7.13e+9<Kibitps>, 6.640329957008)>]
+    [<TestCase(5.08e+9<Kibitps>, 4.731118679047)>]
+    let ``Convert known Kibibits Per Second to Tebibits Per Second`` (input, expectation) = 
+        Kibitps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Kibitps.toPebibitsPerSecond (Kibitps.create value)
+            let convertBack = Pibitps.toKibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+12<Kibitps>, 1.091393642128)>]
+    [<TestCase(3.3e+12<Kibitps>, 3.001332515851)>]
+    [<TestCase(3.66e+12<Kibitps>, 3.328750608489)>]
+    let ``Convert known Kibibits Per Second to Pebibits Per Second`` (input, expectation) = 
+        Kibitps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Kibitps.toKibibytesPerSecond (Kibitps.create value)
+            let convertBack = KiBps.toKibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17.0<Kibitps>, 2.125)>]
+    [<TestCase(98.76<Kibitps>, 12.345)>]
+    [<TestCase(55.55<Kibitps>, 6.94375)>]
+    let ``Convert known Kibibits Per Second to Kibibytes Per Second`` (input, expectation) = 
+        Kibitps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Kibitps.toMebibytesPerSecond (Kibitps.create value)
+            let convertBack = MiBps.toKibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(50800.0<Kibitps>, 6.201171875)>]
+    [<TestCase(25000.0<Kibitps>, 3.0517578125)>]
+    [<TestCase(12000.0<Kibitps>, 1.46484375)>]
+    let ``Convert known Kibibits Per Second to Mebibytes Per Second`` (input, expectation) = 
+        Kibitps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Kibitps.toGibibytesPerSecond (Kibitps.create value)
+            let convertBack = GiBps.toKibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e+7<Kibitps>, 8.499622344971)>]
+    [<TestCase(2.5e+7<Kibitps>, 2.98023223877)>]
+    [<TestCase(8.1e+7<Kibitps>, 9.655952453613)>]
+    let ``Convert known Kibibits Per Second to Gibibytes Per Second`` (input, expectation) = 
+        Kibitps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Kibitps.toTebibytesPerSecond (Kibitps.create value)
+            let convertBack = TiBps.toKibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e+10<Kibitps>, 2.32714228332)>]
+    [<TestCase(7.89e+10<Kibitps>, 9.185168892145)>]
+    [<TestCase(42195000000.0<Kibitps>, 4.912144504488)>]
+    let ``Convert known Kibibits Per Second to Tebibytes Per Second`` (input, expectation) = 
+        Kibitps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Kibitps.toPebibytesPerSecond (Kibitps.create value)
+            let convertBack = PiBps.toKibibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0e+13<Kibitps>, 7.958078640513)>]
+    [<TestCase(6.4e+13<Kibitps>, 7.275957614183)>]
+    [<TestCase(9.876e+12<Kibitps>, 1.122771209339)>]
+    let ``Convert known Kibibits Per Second to Pebibytes Per Second`` (input, expectation) = 
+        Kibitps.toPebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to Bits Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toBitsPerSecond (KiBps.create value)
+            let convertBack = bps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89<KiBps>, 64634.88)>]
+    [<TestCase(64.0<KiBps>, 524288.0)>]
+    [<TestCase(12.0<KiBps>, 98304.0)>]
+    let ``Convert known Kibibytes Per Second to Bits Per Second`` (input, expectation) = 
+        KiBps.toBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to KiloBits Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toKiloBitsPerSecond (KiBps.create value)
+            let convertBack = kbps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812.5<KiBps>, 6656.0)>]
+    [<TestCase(150.0<KiBps>, 1228.8)>]
+    [<TestCase(90.9<KiBps>, 744.6528)>]
+    let ``Convert known Kibibytes Per Second to KiloBits Per Second`` (input, expectation) = 
+        KiBps.toKiloBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to MegaBits Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toMegaBitsPerSecond (KiBps.create value)
+            let convertBack = Mbps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(555.5<KiBps>, 4.550656)>]
+    [<TestCase(150.0<KiBps>, 1.2288)>]
+    [<TestCase(987.6<KiBps>, 8.0904192)>]
+    let ``Convert known Kibibytes Per Second to MegaBits Per Second`` (input, expectation) = 
+        KiBps.toMegaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to GigaBits Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toGigaBitsPerSecond (KiBps.create value)
+            let convertBack = Gbps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(199900.0<KiBps>, 1.6375808)>]
+    [<TestCase(333000.0<KiBps>, 2.727936)>]
+    [<TestCase(640000.0<KiBps>, 5.24288)>]
+    let ``Convert known Kibibytes Per Second to GigaBits Per Second`` (input, expectation) = 
+        KiBps.toGigaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to TeraBits Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toTeraBitsPerSecond (KiBps.create value)
+            let convertBack = Tbps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234e+8<KiBps>, 1.0108928)>]
+    [<TestCase(3.66e+8<KiBps>, 2.998272)>]
+    [<TestCase(6.7e+8<KiBps>, 5.48864)>]
+    let ``Convert known Kibibytes Per Second to TeraBits Per Second`` (input, expectation) = 
+        KiBps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toPetaBitsPerSecond (KiBps.create value)
+            let convertBack = Pbps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3e+11<KiBps>, 2.70336)>]
+    [<TestCase(1.5e+11<KiBps>, 1.2288)>]
+    [<TestCase(421950000000.0<KiBps>, 3.4566144)>]
+    let ``Convert known Kibibytes Per Second to PetaBits Per Second`` (input, expectation) = 
+        KiBps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to KiloBytes Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toKiloBytesPerSecond (KiBps.create value)
+            let convertBack = kBps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123.4<KiBps>, 126.3616)>]
+    [<TestCase(98.76<KiBps>, 101.13024)>]
+    [<TestCase(55.55<KiBps>, 56.8832)>]
+    let ``Convert known Kibibytes Per Second to KiloBytes Per Second`` (input, expectation) = 
+        KiBps.toKiloBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to MegaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toMegaBytesPerSecond (KiBps.create value)
+            let convertBack = MBps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2500.0<KiBps>, 2.56)>]
+    [<TestCase(8125.0<KiBps>, 8.32)>]
+    [<TestCase(4219.5<KiBps>, 4.320768)>]
+    let ``Convert known Kibibytes Per Second to MegaBytes Per Second`` (input, expectation) = 
+        KiBps.toMegaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to GigaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toGigaBytesPerSecond (KiBps.create value)
+            let convertBack = GBps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.555e+6<KiBps>, 5.68832)>]
+    [<TestCase(6.7e+6<KiBps>, 6.8608)>]
+    [<TestCase(1.7e+6<KiBps>, 1.7408)>]
+    let ``Convert known Kibibytes Per Second to GigaBytes Per Second`` (input, expectation) = 
+        KiBps.toGigaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to TeraBytes Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toTeraBytesPerSecond (KiBps.create value)
+            let convertBack = TBps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e+9<KiBps>, 7.30112)>]
+    [<TestCase(1.5e+9<KiBps>, 1.536)>]
+    [<TestCase(9.876e+8<KiBps>, 1.0113024)>]
+    let ``Convert known Kibibytes Per Second to TeraBytes Per Second`` (input, expectation) = 
+        KiBps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toPetaBytesPerSecond (KiBps.create value)
+            let convertBack = PBps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0e+12<KiBps>, 7.168)>]
+    [<TestCase(1.5e+12<KiBps>, 1.536)>]
+    [<TestCase(5.08e+12<KiBps>, 5.20192)>]
+    let ``Convert known Kibibytes Per Second to PetaBytes Per Second`` (input, expectation) = 
+        KiBps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to Kibibits Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toKibibitsPerSecond (KiBps.create value)
+            let convertBack = Kibitps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25.0<KiBps>, 200.0)>]
+    [<TestCase(150.0<KiBps>, 1200.0)>]
+    [<TestCase(90.9<KiBps>, 727.2)>]
+    let ``Convert known Kibibytes Per Second to Kibibits Per Second`` (input, expectation) = 
+        KiBps.toKibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to Mebibits Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toMebibitsPerSecond (KiBps.create value)
+            let convertBack = Mibitps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(330.0<KiBps>, 2.578125)>]
+    [<TestCase(450.0<KiBps>, 3.515625)>]
+    [<TestCase(713.0<KiBps>, 5.5703125)>]
+    let ``Convert known Kibibytes Per Second to Mebibits Per Second`` (input, expectation) = 
+        KiBps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toGibibitsPerSecond (KiBps.create value)
+            let convertBack = Gibitps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(670000.0<KiBps>, 5.111694335938)>]
+    [<TestCase(450000.0<KiBps>, 3.433227539063)>]
+    [<TestCase(366000.0<KiBps>, 2.792358398438)>]
+    let ``Convert known Kibibytes Per Second to Gibibits Per Second`` (input, expectation) = 
+        KiBps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toTebibitsPerSecond (KiBps.create value)
+            let convertBack = Tibitps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e+8<KiBps>, 5.312263965607)>]
+    [<TestCase(3.33e+8<KiBps>, 2.481043338776)>]
+    [<TestCase(1.2e+9<KiBps>, 8.940696716309)>]
+    let ``Convert known Kibibytes Per Second to Tebibits Per Second`` (input, expectation) = 
+        KiBps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toPebibitsPerSecond (KiBps.create value)
+            let convertBack = Pibitps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e+11<KiBps>, 2.422893885523)>]
+    [<TestCase(3.3e+11<KiBps>, 2.401066012681)>]
+    [<TestCase(7.0e+11<KiBps>, 5.093170329928)>]
+    let ``Convert known Kibibytes Per Second to Pebibits Per Second`` (input, expectation) = 
+        KiBps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toMebibytesPerSecond (KiBps.create value)
+            let convertBack = MiBps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3660.0<KiBps>, 3.57421875)>]
+    [<TestCase(7890.0<KiBps>, 7.705078125)>]
+    [<TestCase(6700.0<KiBps>, 6.54296875)>]
+    let ``Convert known Kibibytes Per Second to Mebibytes Per Second`` (input, expectation) = 
+        KiBps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toGibibytesPerSecond (KiBps.create value)
+            let convertBack = GiBps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1e+6<KiBps>, 7.724761962891)>]
+    [<TestCase(6.7e+6<KiBps>, 6.389617919922)>]
+    [<TestCase(3.33e+6<KiBps>, 3.175735473633)>]
+    let ``Convert known Kibibytes Per Second to Gibibytes Per Second`` (input, expectation) = 
+        KiBps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toTebibytesPerSecond (KiBps.create value)
+            let convertBack = TiBps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.66e+9<KiBps>, 3.408640623093)>]
+    [<TestCase(1.7e+9<KiBps>, 1.583248376846)>]
+    [<TestCase(1.234e+9<KiBps>, 1.149252057076)>]
+    let ``Convert known Kibibytes Per Second to Tebibytes Per Second`` (input, expectation) = 
+        KiBps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = KiBps.toPebibytesPerSecond (KiBps.create value)
+            let convertBack = PiBps.toKibibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.66e+12<KiBps>, 3.328750608489)>]
+    [<TestCase(6.4e+12<KiBps>, 5.820766091347)>]
+    [<TestCase(4.5e+12<KiBps>, 4.092726157978)>]
+    let ``Convert known Kibibytes Per Second to Pebibytes Per Second`` (input, expectation) = 
+        KiBps.toPebibytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -809,6 +2609,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From KiloBits Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = kbps.toPetaBitsPerSecond (kbps.create value)
+            let convertBack = Pbps.toKiloBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+12<kbps>, 1.2)>]
+    [<TestCase(6.7e+12<kbps>, 6.7)>]
+    [<TestCase(8.125e+12<kbps>, 8.125)>]
+    let ``Convert known KiloBits Per Second to PetaBits Per Second`` (input, expectation) = 
+        kbps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From KiloBits Per Second to KiloBytes Per Second and back`` () =
         let property value =
             let convertTo = kbps.toKiloBytesPerSecond (kbps.create value)
@@ -881,6 +2699,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From KiloBits Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = kbps.toPetaBytesPerSecond (kbps.create value)
+            let convertBack = PBps.toKiloBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e+13<kbps>, 4.1625)>]
+    [<TestCase(6.7e+13<kbps>, 8.375)>]
+    [<TestCase(6.4e+13<kbps>, 8.0)>]
+    let ``Convert known KiloBits Per Second to PetaBytes Per Second`` (input, expectation) = 
+        kbps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From KiloBits Per Second to Kibibits Per Second and back`` () =
         let property value =
             let convertTo = kbps.toKibibitsPerSecond (kbps.create value)
@@ -902,7 +2738,7 @@ module DataTransferRateTests =
     let ``From KiloBits Per Second to Mebibits Per Second and back`` () =
         let property value =
             let convertTo = kbps.toMebibitsPerSecond (kbps.create value)
-            let convertBack = Mibit.toKiloBitsPerSecond convertTo
+            let convertBack = Mibitps.toKiloBitsPerSecond convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -914,6 +2750,150 @@ module DataTransferRateTests =
     [<TestCase(23972.0<kbps>, 22.861481)>]
     let ``Convert known KiloBits Per Second to Mebibits Per Second`` (input, expectation) = 
         kbps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBits Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = kbps.toGibibitsPerSecond (kbps.create value)
+            let convertBack = Gibitps.toKiloBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4219500.0<kbps>, 3.92971560359)>]
+    [<TestCase(6.7e+6<kbps>, 6.239861249924)>]
+    [<TestCase(7.89e+6<kbps>, 7.348135113716)>]
+    let ``Convert known KiloBits Per Second to Gibibits Per Second`` (input, expectation) = 
+        kbps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBits Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = kbps.toTebibitsPerSecond (kbps.create value)
+            let convertBack = Tibitps.toKiloBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1e+9<kbps>, 1.00044417195)>]
+    [<TestCase(3.3e+9<kbps>, 3.001332515851)>]
+    [<TestCase(7.89e+9<kbps>, 7.175913196988)>]
+    let ``Convert known KiloBits Per Second to Tebibits Per Second`` (input, expectation) = 
+        kbps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBits Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = kbps.toPebibitsPerSecond (kbps.create value)
+            let convertBack = Pibitps.toKiloBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+12<kbps>, 2.22044604925)>]
+    [<TestCase(1.7e+12<kbps>, 1.50990331349)>]
+    [<TestCase(1.2e+12<kbps>, 1.06581410364)>]
+    let ``Convert known KiloBits Per Second to Pebibits Per Second`` (input, expectation) = 
+        kbps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBits Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = kbps.toKibibytesPerSecond (kbps.create value)
+            let convertBack = KiBps.toKiloBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<kbps>, 1.46484375)>]
+    [<TestCase(55.55<kbps>, 6.781005859375)>]
+    [<TestCase(33.0<kbps>, 4.0283203125)>]
+    let ``Convert known KiloBits Per Second to Kibibytes Per Second`` (input, expectation) = 
+        kbps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBits Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = kbps.toMebibytesPerSecond (kbps.create value)
+            let convertBack = MiBps.toKiloBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25000.0<kbps>, 2.98023223877)>]
+    [<TestCase(78900.0<kbps>, 9.405612945557)>]
+    [<TestCase(42195.0<kbps>, 5.030035972595)>]
+    let ``Convert known KiloBits Per Second to Mebibytes Per Second`` (input, expectation) = 
+        kbps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBits Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = kbps.toGibibytesPerSecond (kbps.create value)
+            let convertBack = GiBps.toKiloBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4e+7<kbps>, 7.450580596924)>]
+    [<TestCase(7.89e+7<kbps>, 9.185168892145)>]
+    [<TestCase(8.1e+7<kbps>, 9.429641067982)>]
+    let ``Convert known KiloBits Per Second to Gibibytes Per Second`` (input, expectation) = 
+        kbps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBits Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = kbps.toTebibytesPerSecond (kbps.create value)
+            let convertBack = TiBps.toKiloBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1e+10<kbps>, 9.208633855451)>]
+    [<TestCase(9.09e+9<kbps>, 1.033413354889)>]
+    [<TestCase(1.5e+10<kbps>, 1.705302565824)>]
+    let ``Convert known KiloBits Per Second to Tebibytes Per Second`` (input, expectation) = 
+        kbps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBits Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = kbps.toPebibytesPerSecond (kbps.create value)
+            let convertBack = PiBps.toKiloBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e+13<kbps>, 7.915890165577)>]
+    [<TestCase(3.3e+13<kbps>, 3.663735981263)>]
+    [<TestCase(7.89e+13<kbps>, 8.759659664292)>]
+    let ``Convert known KiloBits Per Second to Pebibytes Per Second`` (input, expectation) = 
+        kbps.toPebibytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1007,6 +2987,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From KiloBytes Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = kBps.toPetaBitsPerSecond (kBps.create value)
+            let convertBack = Pbps.toKiloBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1e+12<kBps>, 8.8)>]
+    [<TestCase(9.876e+11<kBps>, 7.9008)>]
+    [<TestCase(5.08e+11<kBps>, 4.064)>]
+    let ``Convert known KiloBytes Per Second to PetaBits Per Second`` (input, expectation) = 
+        kBps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From KiloBytes Per Second to MegaBytes Per Second and back`` () =
         let property value =
             let convertTo = kBps.toMegaBytesPerSecond (kBps.create value)
@@ -1053,11 +3051,29 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.9<kBps>, 9e-10)>]
+    [<TestCase(0.9<kBps>, 9.0e-10)>]
     [<TestCase(140000000.0<kBps>, 0.14)>]
-    [<TestCase(7.0<kBps>, 7e-9)>]
+    [<TestCase(7.0<kBps>, 7.0e-9)>]
     let ``Convert known KiloBytes Per Second to TeraBytes Per Second`` (input, expectation) = 
         kBps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBytes Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = kBps.toPetaBytesPerSecond (kBps.create value)
+            let convertBack = PBps.toKiloBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e+12<kBps>, 6.7)>]
+    [<TestCase(3.3e+12<kBps>, 3.3)>]
+    [<TestCase(7.89e+12<kBps>, 7.89)>]
+    let ``Convert known KiloBytes Per Second to PetaBytes Per Second`` (input, expectation) = 
+        kBps.toPetaBytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1072,7 +3088,7 @@ module DataTransferRateTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(0.009<kBps>, 0.0703125)>]
-    [<TestCase(6e+3<kBps>, 46875.0)>]
+    [<TestCase(6.0e+3<kBps>, 46875.0)>]
     [<TestCase(1.23<kBps>, 9.609375)>]
     let ``Convert known KiloBytes Per Second to Kibibits Per Second`` (input, expectation) = 
         kBps.toKibibitsPerSecond input
@@ -1082,7 +3098,7 @@ module DataTransferRateTests =
     let ``From KiloBytes Per Second to Mebibits Per Second and back`` () =
         let property value =
             let convertTo = kBps.toMebibitsPerSecond (kBps.create value)
-            let convertBack = Mibit.toKiloBytesPerSecond convertTo
+            let convertBack = Mibitps.toKiloBytesPerSecond convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -1097,9 +3113,153 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From KiloBytes Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = kBps.toGibibitsPerSecond (kBps.create value)
+            let convertBack = Gibitps.toKiloBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(987600.0<kBps>, 7.358193397522)>]
+    [<TestCase(250000.0<kBps>, 1.862645149231)>]
+    [<TestCase(810000.0<kBps>, 6.034970283508)>]
+    let ``Convert known KiloBytes Per Second to Gibibits Per Second`` (input, expectation) = 
+        kBps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBytes Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = kBps.toTebibitsPerSecond (kBps.create value)
+            let convertBack = Tibitps.toKiloBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.876e+8<kBps>, 7.185735739768)>]
+    [<TestCase(1.7e+8<kBps>, 1.236912794411)>]
+    [<TestCase(3.3e+8<kBps>, 2.401066012681)>]
+    let ``Convert known KiloBytes Per Second to Tebibits Per Second`` (input, expectation) = 
+        kBps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBytes Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = kBps.toPebibitsPerSecond (kBps.create value)
+            let convertBack = Pibitps.toKiloBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e+11<kBps>, 2.366107310081)>]
+    [<TestCase(9.876e+11<kBps>, 7.017320058367)>]
+    [<TestCase(7.89e+11<kBps>, 5.606182185147)>]
+    let ``Convert known KiloBytes Per Second to Pebibits Per Second`` (input, expectation) = 
+        kBps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBytes Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = kBps.toKibibytesPerSecond (kBps.create value)
+            let convertBack = KiBps.toKiloBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89<kBps>, 7.705078125)>]
+    [<TestCase(17.0<kBps>, 16.6015625)>]
+    [<TestCase(98.76<kBps>, 96.4453125)>]
+    let ``Convert known KiloBytes Per Second to Kibibytes Per Second`` (input, expectation) = 
+        kBps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBytes Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = kBps.toMebibytesPerSecond (kBps.create value)
+            let convertBack = MiBps.toKiloBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9876.0<kBps>, 9.418487548828)>]
+    [<TestCase(7000.0<kBps>, 6.675720214844)>]
+    [<TestCase(9090.0<kBps>, 8.668899536133)>]
+    let ``Convert known KiloBytes Per Second to Mebibytes Per Second`` (input, expectation) = 
+        kBps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBytes Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = kBps.toGibibytesPerSecond (kBps.create value)
+            let convertBack = GiBps.toKiloBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.125e+6<kBps>, 7.566995918751)>]
+    [<TestCase(5.555e+6<kBps>, 5.173496901989)>]
+    [<TestCase(8.1e+6<kBps>, 7.543712854385)>]
+    let ``Convert known KiloBytes Per Second to Gibibytes Per Second`` (input, expectation) = 
+        kBps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBytes Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = kBps.toTebibytesPerSecond (kBps.create value)
+            let convertBack = TiBps.toKiloBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.876e+9<kBps>, 8.982169674709)>]
+    [<TestCase(2.5e+9<kBps>, 2.273736754432)>]
+    [<TestCase(1.2e+9<kBps>, 1.091393642128)>]
+    let ``Convert known KiloBytes Per Second to Tebibytes Per Second`` (input, expectation) = 
+        kBps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From KiloBytes Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = kBps.toPebibytesPerSecond (kBps.create value)
+            let convertBack = PiBps.toKiloBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.555e+12<kBps>, 4.933831121434)>]
+    [<TestCase(1.7e+12<kBps>, 1.50990331349)>]
+    [<TestCase(1.1e+13<kBps>, 9.769962616701)>]
+    let ``Convert known KiloBytes Per Second to Pebibytes Per Second`` (input, expectation) = 
+        kBps.toPebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Mebibits Per Second to Bits Per Second and back`` () =
         let property value =
-            let convertTo = Mibit.toBitsPerSecond (Mibit.create value)
+            let convertTo = Mibitps.toBitsPerSecond (Mibitps.create value)
             let convertBack = bps.toMebibitsPerSecond convertTo
 
             convertBack
@@ -1107,17 +3267,17 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.9<Mibit>, 943718.4)>]
-    [<TestCase(0.006<Mibit>, 6291.456)>]
-    [<TestCase(2.0<Mibit>, 2097152.0)>]
+    [<TestCase(0.9<Mibitps>, 943718.4)>]
+    [<TestCase(0.006<Mibitps>, 6291.456)>]
+    [<TestCase(2.0<Mibitps>, 2097152.0)>]
     let ``Convert known Mebibits Per Second to Bits Per Second`` (input, expectation) = 
-        Mibit.toBitsPerSecond input
+        Mibitps.toBitsPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits Per Second to KiloBits Per Second and back`` () =
         let property value =
-            let convertTo = Mibit.toKiloBitsPerSecond (Mibit.create value)
+            let convertTo = Mibitps.toKiloBitsPerSecond (Mibitps.create value)
             let convertBack = kbps.toMebibitsPerSecond convertTo
 
             convertBack
@@ -1125,17 +3285,17 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.8<Mibit>, 838.861)>]
-    [<TestCase(2.0<Mibit>, 2097.15)>]
-    [<TestCase(0.23<Mibit>, 241.1725)>]
+    [<TestCase(0.8<Mibitps>, 838.861)>]
+    [<TestCase(2.0<Mibitps>, 2097.15)>]
+    [<TestCase(0.23<Mibitps>, 241.1725)>]
     let ``Convert known Mebibits Per Second to KiloBits Per Second`` (input, expectation) = 
-        Mibit.toKiloBitsPerSecond input
+        Mibitps.toKiloBitsPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits Per Second to MegaBits Per Second and back`` () =
         let property value =
-            let convertTo = Mibit.toMegaBitsPerSecond (Mibit.create value)
+            let convertTo = Mibitps.toMegaBitsPerSecond (Mibitps.create value)
             let convertBack = Mbps.toMebibitsPerSecond convertTo
 
             convertBack
@@ -1143,17 +3303,17 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.9<Mibit>, 0.943718)>]
-    [<TestCase(12.3<Mibit>, 12.89748)>]
-    [<TestCase(8.1<Mibit>, 8.49347)>]
+    [<TestCase(0.9<Mibitps>, 0.943718)>]
+    [<TestCase(12.3<Mibitps>, 12.89748)>]
+    [<TestCase(8.1<Mibitps>, 8.49347)>]
     let ``Convert known Mebibits Per Second to MegaBits Per Second`` (input, expectation) = 
-        Mibit.toMegaBitsPerSecond input
+        Mibitps.toMegaBitsPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits Per Second to GigaBits Per Second and back`` () =
         let property value =
-            let convertTo = Mibit.toGigaBitsPerSecond (Mibit.create value)
+            let convertTo = Mibitps.toGigaBitsPerSecond (Mibitps.create value)
             let convertBack = Gbps.toMebibitsPerSecond convertTo
 
             convertBack
@@ -1161,17 +3321,17 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(12345.0<Mibit>, 12.944671)>]
-    [<TestCase(100.0<Mibit>, 0.104858)>]
-    [<TestCase(999.9<Mibit>, 1.0484711)>]
+    [<TestCase(12345.0<Mibitps>, 12.944671)>]
+    [<TestCase(100.0<Mibitps>, 0.104858)>]
+    [<TestCase(999.9<Mibitps>, 1.0484711)>]
     let ``Convert known Mebibits Per Second to GigaBits Per Second`` (input, expectation) = 
-        Mibit.toGigaBitsPerSecond input
+        Mibitps.toGigaBitsPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits Per Second to TeraBits Per Second and back`` () =
         let property value =
-            let convertTo = Mibit.toTeraBitsPerSecond (Mibit.create value)
+            let convertTo = Mibitps.toTeraBitsPerSecond (Mibitps.create value)
             let convertBack = Tbps.toMebibitsPerSecond convertTo
 
             convertBack
@@ -1179,17 +3339,35 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(100009.0<Mibit>, 0.104867037)>]
-    [<TestCase(9876543.0<Mibit>, 10.35630595)>]
-    [<TestCase(1000900.0<Mibit>, 1.049519718)>]
+    [<TestCase(100009.0<Mibitps>, 0.104867037)>]
+    [<TestCase(9876543.0<Mibitps>, 10.35630595)>]
+    [<TestCase(1000900.0<Mibitps>, 1.049519718)>]
     let ``Convert known Mebibits Per Second to TeraBits Per Second`` (input, expectation) = 
-        Mibit.toTeraBitsPerSecond input
+        Mibitps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Mibitps.toPetaBitsPerSecond (Mibitps.create value)
+            let convertBack = Pbps.toMebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+9<Mibitps>, 1.2582912)>]
+    [<TestCase(3.66e+9<Mibitps>, 3.83778816)>]
+    [<TestCase(1.5e+9<Mibitps>, 1.572864)>]
+    let ``Convert known Mebibits Per Second to PetaBits Per Second`` (input, expectation) = 
+        Mibitps.toPetaBitsPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits Per Second to KiloBytes Per Second and back`` () =
         let property value =
-            let convertTo = Mibit.toKiloBytesPerSecond (Mibit.create value)
+            let convertTo = Mibitps.toKiloBytesPerSecond (Mibitps.create value)
             let convertBack = kBps.toMebibitsPerSecond convertTo
 
             convertBack
@@ -1197,17 +3375,17 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(4.0<Mibit>, 524.288)>]
-    [<TestCase(1.45<Mibit>, 190.0544)>]
-    [<TestCase(88.11<Mibit>, 11548.754)>]
+    [<TestCase(4.0<Mibitps>, 524.288)>]
+    [<TestCase(1.45<Mibitps>, 190.0544)>]
+    [<TestCase(88.11<Mibitps>, 11548.754)>]
     let ``Convert known Mebibits Per Second to KiloBytes Per Second`` (input, expectation) = 
-        Mibit.toKiloBytesPerSecond input
+        Mibitps.toKiloBytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits Per Second to MegaBytes Per Second and back`` () =
         let property value =
-            let convertTo = Mibit.toMegaBytesPerSecond (Mibit.create value)
+            let convertTo = Mibitps.toMegaBytesPerSecond (Mibitps.create value)
             let convertBack = MBps.toMebibitsPerSecond convertTo
 
             convertBack
@@ -1215,17 +3393,17 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(109.0<Mibit>, 14.2868)>]
-    [<TestCase(55.67<Mibit>, 7.2967782)>]
-    [<TestCase(45678.0<Mibit>, 5987.1068)>]
+    [<TestCase(109.0<Mibitps>, 14.2868)>]
+    [<TestCase(55.67<Mibitps>, 7.2967782)>]
+    [<TestCase(45678.0<Mibitps>, 5987.1068)>]
     let ``Convert known Mebibits Per Second to MegaBytes Per Second`` (input, expectation) = 
-        Mibit.toMegaBytesPerSecond input
+        Mibitps.toMegaBytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits Per Second to GigaBytes Per Second and back`` () =
         let property value =
-            let convertTo = Mibit.toGigaBytesPerSecond (Mibit.create value)
+            let convertTo = Mibitps.toGigaBytesPerSecond (Mibitps.create value)
             let convertBack = GBps.toMebibitsPerSecond convertTo
 
             convertBack
@@ -1233,17 +3411,17 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(4000.0<Mibit>, 0.524288311)>]
-    [<TestCase(90100.0<Mibit>, 11.80959421)>]
-    [<TestCase(1009.0<Mibit>, 0.132251727)>]
+    [<TestCase(4000.0<Mibitps>, 0.524288311)>]
+    [<TestCase(90100.0<Mibitps>, 11.80959421)>]
+    [<TestCase(1009.0<Mibitps>, 0.132251727)>]
     let ``Convert known Mebibits Per Second to GigaBytes Per Second`` (input, expectation) = 
-        Mibit.toGigaBytesPerSecond input
+        Mibitps.toGigaBytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits Per Second to TeraBytes Per Second and back`` () =
         let property value =
-            let convertTo = Mibit.toTeraBytesPerSecond (Mibit.create value)
+            let convertTo = Mibitps.toTeraBytesPerSecond (Mibitps.create value)
             let convertBack = TBps.toMebibitsPerSecond convertTo
 
             convertBack
@@ -1251,17 +3429,35 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(1000009.0<Mibit>, 0.1310731796)>]
-    [<TestCase(90808080.0<Mibit>, 11.902396662)>]
-    [<TestCase(5.2e12<Mibit>, 681574.4)>]
+    [<TestCase(1000009.0<Mibitps>, 0.1310731796)>]
+    [<TestCase(90808080.0<Mibitps>, 11.902396662)>]
+    [<TestCase(5.2e12<Mibitps>, 681574.4)>]
     let ``Convert known Mebibits Per Second to TeraBytes Per Second`` (input, expectation) = 
-        Mibit.toTeraBytesPerSecond input
+        Mibitps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mibitps.toPetaBytesPerSecond (Mibitps.create value)
+            let convertBack = PBps.toMebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+10<Mibitps>, 3.2768)>]
+    [<TestCase(9.09e+9<Mibitps>, 1.19144448)>]
+    [<TestCase(9.876e+9<Mibitps>, 1.294467072)>]
+    let ``Convert known Mebibits Per Second to PetaBytes Per Second`` (input, expectation) = 
+        Mibitps.toPetaBytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits Per Second to Kibibits Per Second and back`` () =
         let property value =
-            let convertTo = Mibit.toKibibitsPerSecond (Mibit.create value)
+            let convertTo = Mibitps.toKibibitsPerSecond (Mibitps.create value)
             let convertBack = Kibitps.toMebibitsPerSecond convertTo
 
             convertBack
@@ -1269,11 +3465,515 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(5.0<Mibit>, 5120.0)>]
-    [<TestCase(1234.56<Mibit>, 1264189.44)>]
-    [<TestCase(505.0<Mibit>, 517120.0)>]
+    [<TestCase(5.0<Mibitps>, 5120.0)>]
+    [<TestCase(1234.56<Mibitps>, 1264189.44)>]
+    [<TestCase(505.0<Mibitps>, 517120.0)>]
     let ``Convert known Mebibits Per Second to Kibibits Per Second`` (input, expectation) = 
-        Mibit.toKibibitsPerSecond input
+        Mibitps.toKibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Mibitps.toGibibitsPerSecond (Mibitps.create value)
+            let convertBack = Gibitps.toMebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3300.0<Mibitps>, 3.22265625)>]
+    [<TestCase(7000.0<Mibitps>, 6.8359375)>]
+    [<TestCase(1200.0<Mibitps>, 1.171875)>]
+    let ``Convert known Mebibits Per Second to Gibibits Per Second`` (input, expectation) = 
+        Mibitps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Mibitps.toTebibitsPerSecond (Mibitps.create value)
+            let convertBack = Tibitps.toMebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+6<Mibitps>, 1.144409179688)>]
+    [<TestCase(2.5e+6<Mibitps>, 2.384185791016)>]
+    [<TestCase(1.999e+6<Mibitps>, 1.906394958496)>]
+    let ``Convert known Mebibits Per Second to Tebibits Per Second`` (input, expectation) = 
+        Mibitps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Mibitps.toPebibitsPerSecond (Mibitps.create value)
+            let convertBack = Pibitps.toMebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+9<Mibitps>, 2.328306436539)>]
+    [<TestCase(9.09e+9<Mibitps>, 8.465722203255)>]
+    [<TestCase(1.7e+9<Mibitps>, 1.583248376846)>]
+    let ``Convert known Mebibits Per Second to Pebibits Per Second`` (input, expectation) = 
+        Mibitps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mibitps.toKibibytesPerSecond (Mibitps.create value)
+            let convertBack = KiBps.toMebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<Mibitps>, 422.4)>]
+    [<TestCase(333.0<Mibitps>, 42624.0)>]
+    [<TestCase(55.55<Mibitps>, 7110.4)>]
+    let ``Convert known Mebibits Per Second to Kibibytes Per Second`` (input, expectation) = 
+        Mibitps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mibitps.toMebibytesPerSecond (Mibitps.create value)
+            let convertBack = MiBps.toMebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<Mibitps>, 11.3625)>]
+    [<TestCase(123.4<Mibitps>, 15.425)>]
+    [<TestCase(42.195<Mibitps>, 5.274375)>]
+    let ``Convert known Mebibits Per Second to Mebibytes Per Second`` (input, expectation) = 
+        Mibitps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mibitps.toGibibytesPerSecond (Mibitps.create value)
+            let convertBack = GiBps.toMebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25000.0<Mibitps>, 3.0517578125)>]
+    [<TestCase(42195.0<Mibitps>, 5.150756835938)>]
+    [<TestCase(78900.0<Mibitps>, 9.63134765625)>]
+    let ``Convert known Mebibits Per Second to Gibibytes Per Second`` (input, expectation) = 
+        Mibitps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mibitps.toTebibytesPerSecond (Mibitps.create value)
+            let convertBack = TiBps.toMebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(42195000.0<Mibitps>, 5.030035972595)>]
+    [<TestCase(6.7e+7<Mibitps>, 7.987022399902)>]
+    [<TestCase(5.08e+7<Mibitps>, 6.05583190918)>]
+    let ``Convert known Mebibits Per Second to Tebibytes Per Second`` (input, expectation) = 
+        Mibitps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mibitps.toPebibytesPerSecond (Mibitps.create value)
+            let convertBack = PiBps.toMebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.5e+10<Mibitps>, 1.746229827404)>]
+    [<TestCase(2.5e+10<Mibitps>, 2.910383045673)>]
+    [<TestCase(4.5e+10<Mibitps>, 5.238689482212)>]
+    let ``Convert known Mebibits Per Second to Pebibytes Per Second`` (input, expectation) = 
+        Mibitps.toPebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to Bits Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toBitsPerSecond (MiBps.create value)
+            let convertBack = bps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.081<MiBps>, 679477.248)>]
+    [<TestCase(0.0713<MiBps>, 598107.7504)>]
+    [<TestCase(0.025<MiBps>, 209715.2)>]
+    let ``Convert known Mebibytes Per Second to Bits Per Second`` (input, expectation) = 
+        MiBps.toBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to KiloBits Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toKiloBitsPerSecond (MiBps.create value)
+            let convertBack = kbps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.34<MiBps>, 103515.42272)>]
+    [<TestCase(55.55<MiBps>, 465987.1744)>]
+    [<TestCase(8.1<MiBps>, 67947.7248)>]
+    let ``Convert known Mebibytes Per Second to KiloBits Per Second`` (input, expectation) = 
+        MiBps.toKiloBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to MegaBits Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toMegaBitsPerSecond (MiBps.create value)
+            let convertBack = Mbps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25.0<MiBps>, 209.7152)>]
+    [<TestCase(5.08<MiBps>, 42.61412864)>]
+    [<TestCase(36.6<MiBps>, 307.0230528)>]
+    let ``Convert known Mebibytes Per Second to MegaBits Per Second`` (input, expectation) = 
+        MiBps.toMegaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to GigaBits Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toGigaBitsPerSecond (MiBps.create value)
+            let convertBack = Gbps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<MiBps>, 2.793406464)>]
+    [<TestCase(987.6<MiBps>, 8.2845892608)>]
+    [<TestCase(150.0<MiBps>, 1.2582912)>]
+    let ``Convert known Mebibytes Per Second to GigaBits Per Second`` (input, expectation) = 
+        MiBps.toGigaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to TeraBits Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toTeraBitsPerSecond (MiBps.create value)
+            let convertBack = Tbps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(713000.0<MiBps>, 5.981077504)>]
+    [<TestCase(199900.0<MiBps>, 1.6768827392)>]
+    [<TestCase(450000.0<MiBps>, 3.7748736)>]
+    let ``Convert known Mebibytes Per Second to TeraBits Per Second`` (input, expectation) = 
+        MiBps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toPetaBitsPerSecond (MiBps.create value)
+            let convertBack = Pbps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.125e+8<MiBps>, 6.815744)>]
+    [<TestCase(9.876e+8<MiBps>, 8.2845892608)>]
+    [<TestCase(7.13e+8<MiBps>, 5.981077504)>]
+    let ``Convert known Mebibytes Per Second to PetaBits Per Second`` (input, expectation) = 
+        MiBps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to KiloBytes Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toKiloBytesPerSecond (MiBps.create value)
+            let convertBack = kBps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(98.76<MiBps>, 103557.36576)>]
+    [<TestCase(3.3<MiBps>, 3460.3008)>]
+    [<TestCase(42.195<MiBps>, 44244.66432)>]
+    let ``Convert known Mebibytes Per Second to KiloBytes Per Second`` (input, expectation) = 
+        MiBps.toKiloBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to MegaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toMegaBytesPerSecond (MiBps.create value)
+            let convertBack = MBps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<MiBps>, 95.3155584)>]
+    [<TestCase(36.6<MiBps>, 38.3778816)>]
+    [<TestCase(3.3<MiBps>, 3.4603008)>]
+    let ``Convert known Mebibytes Per Second to MegaBytes Per Second`` (input, expectation) = 
+        MiBps.toMegaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to GigaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toGigaBytesPerSecond (MiBps.create value)
+            let convertBack = GBps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3660.0<MiBps>, 3.83778816)>]
+    [<TestCase(3330.0<MiBps>, 3.49175808)>]
+    [<TestCase(1999.0<MiBps>, 2.096103424)>]
+    let ``Convert known Mebibytes Per Second to GigaBytes Per Second`` (input, expectation) = 
+        MiBps.toGigaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to TeraBytes Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toTeraBytesPerSecond (MiBps.create value)
+            let convertBack = TBps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4e+6<MiBps>, 6.7108864)>]
+    [<TestCase(7.0e+6<MiBps>, 7.340032)>]
+    [<TestCase(2.5e+6<MiBps>, 2.62144)>]
+    let ``Convert known Mebibytes Per Second to TeraBytes Per Second`` (input, expectation) = 
+        MiBps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toPetaBytesPerSecond (MiBps.create value)
+            let convertBack = PBps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e+9<MiBps>, 2.096103424)>]
+    [<TestCase(4219500000.0<MiBps>, 4.424466432)>]
+    [<TestCase(2.5e+9<MiBps>, 2.62144)>]
+    let ``Convert known Mebibytes Per Second to PetaBytes Per Second`` (input, expectation) = 
+        MiBps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to Kibibits Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toKibibitsPerSecond (MiBps.create value)
+            let convertBack = Kibitps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89<MiBps>, 64634.88)>]
+    [<TestCase(15.0<MiBps>, 122880.0)>]
+    [<TestCase(4.5<MiBps>, 36864.0)>]
+    let ``Convert known Mebibytes Per Second to Kibibits Per Second`` (input, expectation) = 
+        MiBps.toKibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to Mebibits Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toMebibitsPerSecond (MiBps.create value)
+            let convertBack = Mibitps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123.4<MiBps>, 987.2)>]
+    [<TestCase(17.0<MiBps>, 136.0)>]
+    [<TestCase(42.195<MiBps>, 337.56)>]
+    let ``Convert known Mebibytes Per Second to Mebibits Per Second`` (input, expectation) = 
+        MiBps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toGibibitsPerSecond (MiBps.create value)
+            let convertBack = Gibitps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(810.0<MiBps>, 6.328125)>]
+    [<TestCase(330.0<MiBps>, 2.578125)>]
+    [<TestCase(789.0<MiBps>, 6.1640625)>]
+    let ``Convert known Mebibytes Per Second to Gibibits Per Second`` (input, expectation) = 
+        MiBps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toTebibitsPerSecond (MiBps.create value)
+            let convertBack = Tibitps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(508000.0<MiBps>, 3.875732421875)>]
+    [<TestCase(789000.0<MiBps>, 6.019592285156)>]
+    [<TestCase(1.234e+6<MiBps>, 9.414672851563)>]
+    let ``Convert known Mebibytes Per Second to Tebibits Per Second`` (input, expectation) = 
+        MiBps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toPebibitsPerSecond (MiBps.create value)
+            let convertBack = Pibitps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+9<MiBps>, 8.940696716309)>]
+    [<TestCase(2.5e+8<MiBps>, 1.862645149231)>]
+    [<TestCase(4.5e+8<MiBps>, 3.352761268616)>]
+    let ``Convert known Mebibytes Per Second to Pebibits Per Second`` (input, expectation) = 
+        MiBps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toKibibytesPerSecond (MiBps.create value)
+            let convertBack = KiBps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08<MiBps>, 5201.92)>]
+    [<TestCase(98.76<MiBps>, 101130.24)>]
+    [<TestCase(6.7<MiBps>, 6860.8)>]
+    let ``Convert known Mebibytes Per Second to Kibibytes Per Second`` (input, expectation) = 
+        MiBps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toGibibytesPerSecond (MiBps.create value)
+            let convertBack = GiBps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1700.0<MiBps>, 1.66015625)>]
+    [<TestCase(4500.0<MiBps>, 4.39453125)>]
+    [<TestCase(4219.5<MiBps>, 4.12060546875)>]
+    let ``Convert known Mebibytes Per Second to Gibibytes Per Second`` (input, expectation) = 
+        MiBps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toTebibytesPerSecond (MiBps.create value)
+            let convertBack = TiBps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e+6<MiBps>, 1.906394958496)>]
+    [<TestCase(7.13e+6<MiBps>, 6.799697875977)>]
+    [<TestCase(6.7e+6<MiBps>, 6.389617919922)>]
+    let ``Convert known Mebibytes Per Second to Tebibytes Per Second`` (input, expectation) = 
+        MiBps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = MiBps.toPebibytesPerSecond (MiBps.create value)
+            let convertBack = PiBps.toMebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234e+9<MiBps>, 1.149252057076)>]
+    [<TestCase(7.0e+9<MiBps>, 6.519258022308)>]
+    [<TestCase(6.7e+9<MiBps>, 6.239861249924)>]
+    let ``Convert known Mebibytes Per Second to Pebibytes Per Second`` (input, expectation) = 
+        MiBps.toPebibytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1349,6 +4049,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From MegaBits Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Mbps.toPetaBitsPerSecond (Mbps.create value)
+            let convertBack = Pbps.toMegaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e+9<Mbps>, 1.999)>]
+    [<TestCase(3.66e+9<Mbps>, 3.66)>]
+    [<TestCase(8.125e+9<Mbps>, 8.125)>]
+    let ``Convert known MegaBits Per Second to PetaBits Per Second`` (input, expectation) = 
+        Mbps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From MegaBits Per Second to KiloBytes Per Second and back`` () =
         let property value =
             let convertTo = Mbps.toKiloBytesPerSecond (Mbps.create value)
@@ -1421,6 +4139,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From MegaBits Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mbps.toPetaBytesPerSecond (Mbps.create value)
+            let convertBack = PBps.toMegaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0e+10<Mbps>, 8.75)>]
+    [<TestCase(1.1e+10<Mbps>, 1.375)>]
+    [<TestCase(9.09e+9<Mbps>, 1.13625)>]
+    let ``Convert known MegaBits Per Second to PetaBytes Per Second`` (input, expectation) = 
+        Mbps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From MegaBits Per Second to Kibibits Per Second and back`` () =
         let property value =
             let convertTo = Mbps.toKibibitsPerSecond (Mbps.create value)
@@ -1431,9 +4167,9 @@ module DataTransferRateTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(12.0<Mbps>, 11718.756)>]
     [<TestCase(0.9<Mbps>, 878.906)>]
     [<TestCase(1.23<Mbps>, 1201.172)>]
+    [<TestCase(25.0<Mbps>, 24414.0625)>]
     let ``Convert known MegaBits Per Second to Kibibits Per Second`` (input, expectation) = 
         Mbps.toKibibitsPerSecond input
         |> should (equalWithin 0.01) expectation
@@ -1442,7 +4178,7 @@ module DataTransferRateTests =
     let ``From MegaBits Per Second to Mebibits Per Second and back`` () =
         let property value =
             let convertTo = Mbps.toMebibitsPerSecond (Mbps.create value)
-            let convertBack = Mibit.toMegaBitsPerSecond convertTo
+            let convertBack = Mibitps.toMegaBitsPerSecond convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -1454,6 +4190,150 @@ module DataTransferRateTests =
     [<TestCase(900.0<Mbps>, 858.307)>]
     let ``Convert known MegaBits Per Second to Mebibits Per Second`` (input, expectation) = 
         Mbps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBits Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Mbps.toGibibitsPerSecond (Mbps.create value)
+            let convertBack = Gibitps.toMegaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7000.0<Mbps>, 6.519258022308)>]
+    [<TestCase(1999.0<Mbps>, 1.861713826656)>]
+    [<TestCase(2500.0<Mbps>, 2.328306436539)>]
+    let ``Convert known MegaBits Per Second to Gibibits Per Second`` (input, expectation) = 
+        Mbps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBits Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Mbps.toTebibitsPerSecond (Mbps.create value)
+            let convertBack = Tibitps.toMegaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3e+6<Mbps>, 3.001332515851)>]
+    [<TestCase(9.876e+6<Mbps>, 8.982169674709)>]
+    [<TestCase(2.5e+6<Mbps>, 2.273736754432)>]
+    let ``Convert known MegaBits Per Second to Tebibits Per Second`` (input, expectation) = 
+        Mbps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBits Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Mbps.toPebibitsPerSecond (Mbps.create value)
+            let convertBack = Pibitps.toMegaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+9<Mbps>, 2.22044604925)>]
+    [<TestCase(5.555e+9<Mbps>, 4.933831121434)>]
+    [<TestCase(1.7e+9<Mbps>, 1.50990331349)>]
+    let ``Convert known MegaBits Per Second to Pebibits Per Second`` (input, expectation) = 
+        Mbps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBits Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mbps.toKibibytesPerSecond (Mbps.create value)
+            let convertBack = KiBps.toMegaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812.5<Mbps>, 99182.12890625)>]
+    [<TestCase(5.08<Mbps>, 620.1171875)>]
+    [<TestCase(7.89<Mbps>, 963.134765625)>]
+    let ``Convert known MegaBits Per Second to Kibibytes Per Second`` (input, expectation) = 
+        Mbps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBits Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mbps.toMebibytesPerSecond (Mbps.create value)
+            let convertBack = MiBps.toMegaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(64.0<Mbps>, 7.62939453125)>]
+    [<TestCase(42.195<Mbps>, 5.030035972595)>]
+    [<TestCase(25.0<Mbps>, 2.98023223877)>]
+    let ``Convert known MegaBits Per Second to Mebibytes Per Second`` (input, expectation) = 
+        Mbps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBits Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mbps.toGibibytesPerSecond (Mbps.create value)
+            let convertBack = GiBps.toMegaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(67000.0<Mbps>, 7.799826562405)>]
+    [<TestCase(9090.0<Mbps>, 1.058215275407)>]
+    [<TestCase(81250.0<Mbps>, 9.458744898438)>]
+    let ``Convert known MegaBits Per Second to Gibibytes Per Second`` (input, expectation) = 
+        Mbps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBits Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mbps.toTebibytesPerSecond (Mbps.create value)
+            let convertBack = TiBps.toMegaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e+7<Mbps>, 7.617018127348)>]
+    [<TestCase(9.09e+6<Mbps>, 1.033413354889)>]
+    [<TestCase(3.66e+7<Mbps>, 4.160938260611)>]
+    let ``Convert known MegaBits Per Second to Tebibytes Per Second`` (input, expectation) = 
+        Mbps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBits Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Mbps.toPebibytesPerSecond (Mbps.create value)
+            let convertBack = PiBps.toMegaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1e+10<Mbps>, 1.221245327088)>]
+    [<TestCase(4.5e+10<Mbps>, 4.996003610813)>]
+    [<TestCase(2.5e+10<Mbps>, 2.775557561563)>]
+    let ``Convert known MegaBits Per Second to Pebibytes Per Second`` (input, expectation) = 
+        Mbps.toPebibytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1469,7 +4349,7 @@ module DataTransferRateTests =
 
     [<TestCase(0.04<MBps>, 320000.0)>]
     [<TestCase(0.0091<MBps>, 72800.0)>]
-    [<TestCase(3e-5<MBps>, 240.0)>]
+    [<TestCase(3.0e-5<MBps>, 240.0)>]
     let ``Convert known MegaBytes Per Second to Bits Per Second`` (input, expectation) = 
         MBps.toBitsPerSecond input
         |> should (equalWithin 0.01) expectation
@@ -1541,9 +4421,27 @@ module DataTransferRateTests =
 
     [<TestCase(18000.0<MBps>, 0.144)>]
     [<TestCase(9718290.0<MBps>, 77.74632)>]
-    [<TestCase(9e12<MBps>, 72000000.0)>]
+    [<TestCase(9.0e12<MBps>, 72000000.0)>]
     let ``Convert known MegaBytes Per Second to TeraBits Per Second`` (input, expectation) = 
         MBps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBytes Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = MBps.toPetaBitsPerSecond (MBps.create value)
+            let convertBack = Pbps.toMegaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e+8<MBps>, 5.36)>]
+    [<TestCase(1.1e+9<MBps>, 8.8)>]
+    [<TestCase(3.3e+8<MBps>, 2.64)>]
+    let ``Convert known MegaBytes Per Second to PetaBits Per Second`` (input, expectation) = 
+        MBps.toPetaBitsPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1577,7 +4475,7 @@ module DataTransferRateTests =
 
     [<TestCase(123.4<MBps>, 0.1234)>]
     [<TestCase(900.0<MBps>, 0.9)>]
-    [<TestCase(8e6<MBps>, 8000.0)>]
+    [<TestCase(8.0e6<MBps>, 8000.0)>]
     let ``Convert known MegaBytes Per Second to GigaBytes Per Second`` (input, expectation) = 
         MBps.toGigaBytesPerSecond input
         |> should (equalWithin 0.01) expectation
@@ -1598,6 +4496,24 @@ module DataTransferRateTests =
     [<TestCase(900800.0<MBps>, 0.9008)>]
     let ``Convert known MegaBytes Per Second to TeraBytes Per Second`` (input, expectation) = 
         MBps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBytes Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = MBps.toPetaBytesPerSecond (MBps.create value)
+            let convertBack = PBps.toMegaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3e+9<MBps>, 3.3)>]
+    [<TestCase(7.0e+9<MBps>, 7.0)>]
+    [<TestCase(1.1e+9<MBps>, 1.1)>]
+    let ``Convert known MegaBytes Per Second to PetaBytes Per Second`` (input, expectation) = 
+        MBps.toPetaBytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1622,7 +4538,7 @@ module DataTransferRateTests =
     let ``From MegaBytes Per Second to Mebibits Per Second and back`` () =
         let property value =
             let convertTo = MBps.toMebibitsPerSecond (MBps.create value)
-            let convertBack = Mibit.toMegaBytesPerSecond convertTo
+            let convertBack = Mibitps.toMegaBytesPerSecond convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -1634,6 +4550,2310 @@ module DataTransferRateTests =
     [<TestCase(80.1<MBps>, 611.1145)>]
     let ``Convert known MegaBytes Per Second to Mebibits Per Second`` (input, expectation) = 
         MBps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBytes Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = MBps.toGibibitsPerSecond (MBps.create value)
+            let convertBack = Gibitps.toMegaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(508.0<MBps>, 3.784894943237)>]
+    [<TestCase(150.0<MBps>, 1.117587089539)>]
+    [<TestCase(713.0<MBps>, 5.312263965607)>]
+    let ``Convert known MegaBytes Per Second to Gibibits Per Second`` (input, expectation) = 
+        MBps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBytes Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = MBps.toTebibitsPerSecond (MBps.create value)
+            let convertBack = Tibitps.toMegaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(508000.0<MBps>, 3.696186468005)>]
+    [<TestCase(1.1e+6<MBps>, 8.003553375602)>]
+    [<TestCase(713000.0<MBps>, 5.187757778913)>]
+    let ``Convert known MegaBytes Per Second to Tebibits Per Second`` (input, expectation) = 
+        MBps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBytes Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = MBps.toPebibitsPerSecond (MBps.create value)
+            let convertBack = Pibitps.toMegaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5e+8<MBps>, 3.19744231092)>]
+    [<TestCase(6.4e+8<MBps>, 4.547473508865)>]
+    [<TestCase(2.5e+8<MBps>, 1.7763568394)>]
+    let ``Convert known MegaBytes Per Second to Pebibits Per Second`` (input, expectation) = 
+        MBps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBytes Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = MBps.toKibibytesPerSecond (MBps.create value)
+            let convertBack = KiBps.toMegaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08<MBps>, 4960.9375)>]
+    [<TestCase(150.0<MBps>, 146484.375)>]
+    [<TestCase(36.6<MBps>, 35742.1875)>]
+    let ``Convert known MegaBytes Per Second to Kibibytes Per Second`` (input, expectation) = 
+        MBps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBytes Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = MBps.toMebibytesPerSecond (MBps.create value)
+            let convertBack = MiBps.toMegaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1<MBps>, 1.049041748047)>]
+    [<TestCase(7.0<MBps>, 6.675720214844)>]
+    [<TestCase(98.76<MBps>, 94.18487548828)>]
+    let ``Convert known MegaBytes Per Second to Mebibytes Per Second`` (input, expectation) = 
+        MBps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBytes Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = MBps.toGibibytesPerSecond (MBps.create value)
+            let convertBack = GiBps.toMegaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1999.0<MBps>, 1.861713826656)>]
+    [<TestCase(3330.0<MBps>, 3.10130417347)>]
+    [<TestCase(3300.0<MBps>, 3.073364496231)>]
+    let ``Convert known MegaBytes Per Second to Gibibytes Per Second`` (input, expectation) = 
+        MBps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBytes Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = MBps.toTebibytesPerSecond (MBps.create value)
+            let convertBack = TiBps.toMegaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e+6<MBps>, 6.484697223641)>]
+    [<TestCase(5.555e+6<MBps>, 5.052243068349)>]
+    [<TestCase(5.08e+6<MBps>, 4.620233085006)>]
+    let ``Convert known MegaBytes Per Second to Tebibytes Per Second`` (input, expectation) = 
+        MBps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From MegaBytes Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = MBps.toPebibytesPerSecond (MBps.create value)
+            let convertBack = PiBps.toMegaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+9<MBps>, 1.06581410364)>]
+    [<TestCase(1.999e+9<MBps>, 1.775468660981)>]
+    [<TestCase(8.1e+9<MBps>, 7.194245199571)>]
+    let ``Convert known MegaBytes Per Second to Pebibytes Per Second`` (input, expectation) = 
+        MBps.toPebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to Bits Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toBitsPerSecond (Pibitps.create value)
+            let convertBack = bps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.125e-10<Pibitps>, 914793.6743096)>]
+    [<TestCase(2.5e-10<Pibitps>, 281474.9767107)>]
+    [<TestCase(1.1e-10<Pibitps>, 123848.9897527)>]
+    let ``Convert known Pebibits Per Second to Bits Per Second`` (input, expectation) = 
+        Pibitps.toBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to KiloBits Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toKiloBitsPerSecond (Pibitps.create value)
+            let convertBack = kbps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1e-7<Pibitps>, 911978.9245425)>]
+    [<TestCase(1.1e-7<Pibitps>, 123848.9897527)>]
+    [<TestCase(7.0e-7<Pibitps>, 788129.9347898)>]
+    let ``Convert known Pebibits Per Second to KiloBits Per Second`` (input, expectation) = 
+        Pibitps.toKiloBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to MegaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toMegaBitsPerSecond (Pibitps.create value)
+            let convertBack = Mbps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00042195<Pibitps>, 475073.4656922)>]
+    [<TestCase(0.000366<Pibitps>, 412079.3659044)>]
+    [<TestCase(0.00025<Pibitps>, 281474.9767107)>]
+    let ``Convert known Pebibits Per Second to MegaBits Per Second`` (input, expectation) = 
+        Pibitps.toMegaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to GigaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toGigaBitsPerSecond (Pibitps.create value)
+            let convertBack = Gbps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.25<Pibitps>, 281474.9767107)>]
+    [<TestCase(0.42195<Pibitps>, 475073.4656922)>]
+    [<TestCase(0.5555<Pibitps>, 625437.3982511)>]
+    let ``Convert known Pebibits Per Second to GigaBits Per Second`` (input, expectation) = 
+        Pibitps.toGigaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to TeraBits Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toTeraBitsPerSecond (Pibitps.create value)
+            let convertBack = Tbps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<Pibitps>, 374924.6689786)>]
+    [<TestCase(64.0<Pibitps>, 72057.59403793)>]
+    [<TestCase(812.5<Pibitps>, 914793.6743096)>]
+    let ``Convert known Pebibits Per Second to TeraBits Per Second`` (input, expectation) = 
+        Pibitps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toPetaBitsPerSecond (Pibitps.create value)
+            let convertBack = Pbps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<Pibitps>, 3.715469692581)>]
+    [<TestCase(6.7<Pibitps>, 7.543529375846)>]
+    [<TestCase(36.6<Pibitps>, 41.20793659044)>]
+    let ``Convert known Pebibits Per Second to PetaBits Per Second`` (input, expectation) = 
+        Pibitps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to KiloBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toKiloBytesPerSecond (Pibitps.create value)
+            let convertBack = kBps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0000064<Pibitps>, 900719.9254741)>]
+    [<TestCase(0.0000017<Pibitps>, 239253.7302041)>]
+    [<TestCase(8.125e-7<Pibitps>, 114349.2092887)>]
+    let ``Convert known Pebibits Per Second to KiloBytes Per Second`` (input, expectation) = 
+        Pibitps.toKiloBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to MegaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toMegaBytesPerSecond (Pibitps.create value)
+            let convertBack = MBps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00366<Pibitps>, 515099.2073805)>]
+    [<TestCase(0.001234<Pibitps>, 173670.0606305)>]
+    [<TestCase(0.007<Pibitps>, 985162.4184873)>]
+    let ``Convert known Pebibits Per Second to MegaBytes Per Second`` (input, expectation) = 
+        Pibitps.toMegaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to GigaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toGigaBytesPerSecond (Pibitps.create value)
+            let convertBack = GBps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.9876<Pibitps>, 138992.3434997)>]
+    [<TestCase(6.4<Pibitps>, 900719.9254741)>]
+    [<TestCase(4.5<Pibitps>, 633318.697599)>]
+    let ``Convert known Pebibits Per Second to GigaBytes Per Second`` (input, expectation) = 
+        Pibitps.toGigaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to TeraBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toTeraBytesPerSecond (Pibitps.create value)
+            let convertBack = TBps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<Pibitps>, 464.4337115726)>]
+    [<TestCase(333.0<Pibitps>, 46865.58362232)>]
+    [<TestCase(812.5<Pibitps>, 114349.2092887)>]
+    let ``Convert known Pebibits Per Second to TeraBytes Per Second`` (input, expectation) = 
+        Pibitps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toPetaBytesPerSecond (Pibitps.create value)
+            let convertBack = PBps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<Pibitps>, 46.86558362232)>]
+    [<TestCase(17.0<Pibitps>, 2.392537302041)>]
+    [<TestCase(11.0<Pibitps>, 1.548112371909)>]
+    let ``Convert known Pebibits Per Second to PetaBytes Per Second`` (input, expectation) = 
+        Pibitps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to Kibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toKibibitsPerSecond (Pibitps.create value)
+            let convertBack = Kibitps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1e-7<Pibitps>, 890604.4184986)>]
+    [<TestCase(7.0e-7<Pibitps>, 769658.1394432)>]
+    [<TestCase(3.66e-7<Pibitps>, 402421.255766)>]
+    let ``Convert known Pebibits Per Second to Kibibits Per Second`` (input, expectation) = 
+        Pibitps.toKibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to Mebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toMebibitsPerSecond (Pibitps.create value)
+            let convertBack = Mibitps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00012<Pibitps>, 128849.01888)>]
+    [<TestCase(0.00009876<Pibitps>, 106042.7425382)>]
+    [<TestCase(0.000333<Pibitps>, 357556.027392)>]
+    let ``Convert known Pebibits Per Second to Mebibits Per Second`` (input, expectation) = 
+        Pibitps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toGibibitsPerSecond (Pibitps.create value)
+            let convertBack = Gibitps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.366<Pibitps>, 383778.816)>]
+    [<TestCase(0.508<Pibitps>, 532676.608)>]
+    [<TestCase(0.64<Pibitps>, 671088.64)>]
+    let ``Convert known Pebibits Per Second to Gibibits Per Second`` (input, expectation) = 
+        Pibitps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toTebibitsPerSecond (Pibitps.create value)
+            let convertBack = Tibitps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<Pibitps>, 6860.8)>]
+    [<TestCase(8.1<Pibitps>, 8294.4)>]
+    [<TestCase(98.76<Pibitps>, 101130.24)>]
+    let ``Convert known Pebibits Per Second to Tebibits Per Second`` (input, expectation) = 
+        Pibitps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toKibibytesPerSecond (Pibitps.create value)
+            let convertBack = KiBps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0000015<Pibitps>, 206158.430208)>]
+    [<TestCase(0.000005555<Pibitps>, 763473.386537)>]
+    [<TestCase(0.00000508<Pibitps>, 698189.8836378)>]
+    let ``Convert known Pebibits Per Second to Kibibytes Per Second`` (input, expectation) = 
+        Pibitps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toMebibytesPerSecond (Pibitps.create value)
+            let convertBack = MiBps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0045<Pibitps>, 603979.776)>]
+    [<TestCase(0.0067<Pibitps>, 899258.7776)>]
+    [<TestCase(0.0015<Pibitps>, 201326.592)>]
+    let ``Convert known Pebibits Per Second to Mebibytes Per Second`` (input, expectation) = 
+        Pibitps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toGibibytesPerSecond (Pibitps.create value)
+            let convertBack = GiBps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.66<Pibitps>, 479723.52)>]
+    [<TestCase(2.5<Pibitps>, 327680.0)>]
+    [<TestCase(6.4<Pibitps>, 838860.8)>]
+    let ``Convert known Pebibits Per Second to Gibibytes Per Second`` (input, expectation) = 
+        Pibitps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toTebibytesPerSecond (Pibitps.create value)
+            let convertBack = TiBps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25.0<Pibitps>, 3200.0)>]
+    [<TestCase(1.1<Pibitps>, 140.8)>]
+    [<TestCase(42.195<Pibitps>, 5400.96)>]
+    let ``Convert known Pebibits Per Second to Tebibytes Per Second`` (input, expectation) = 
+        Pibitps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pibitps.toPebibytesPerSecond (Pibitps.create value)
+            let convertBack = PiBps.toPebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(42.195<Pibitps>, 5.274375)>]
+    [<TestCase(67.0<Pibitps>, 8.375)>]
+    [<TestCase(812.5<Pibitps>, 101.5625)>]
+    let ``Convert known Pebibits Per Second to Pebibytes Per Second`` (input, expectation) = 
+        Pibitps.toPebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to Bits Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toBitsPerSecond (PiBps.create value)
+            let convertBack = bps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.5e-11<PiBps>, 135107.9888211)>]
+    [<TestCase(1.1e-10<PiBps>, 990791.9180215)>]
+    [<TestCase(1.999e-11<PiBps>, 180053.9131023)>]
+    let ``Convert known Pebibytes Per Second to Bits Per Second`` (input, expectation) = 
+        PiBps.toBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to KiloBits Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toKiloBitsPerSecond (PiBps.create value)
+            let convertBack = kbps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e-8<PiBps>, 603482.3500676)>]
+    [<TestCase(1.1e-7<PiBps>, 990791.9180215)>]
+    [<TestCase(5.555e-8<PiBps>, 500349.9186009)>]
+    let ``Convert known Pebibytes Per Second to KiloBits Per Second`` (input, expectation) = 
+        PiBps.toKiloBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to MegaBits Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toMegaBitsPerSecond (PiBps.create value)
+            let convertBack = Mbps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00001999<PiBps>, 180053.9131023)>]
+    [<TestCase(0.0000333<PiBps>, 299939.7351829)>]
+    [<TestCase(0.000067<PiBps>, 603482.3500676)>]
+    let ``Convert known Pebibytes Per Second to MegaBits Per Second`` (input, expectation) = 
+        PiBps.toMegaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to GigaBits Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toGigaBitsPerSecond (PiBps.create value)
+            let convertBack = Gbps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.015<PiBps>, 135107.9888211)>]
+    [<TestCase(0.025<PiBps>, 225179.9813685)>]
+    [<TestCase(0.08125<PiBps>, 731834.9394477)>]
+    let ``Convert known Pebibytes Per Second to GigaBits Per Second`` (input, expectation) = 
+        PiBps.toGigaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to TeraBits Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toTeraBitsPerSecond (PiBps.create value)
+            let convertBack = Tbps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<PiBps>, 108086.3910569)>]
+    [<TestCase(36.6<PiBps>, 329663.4927235)>]
+    [<TestCase(15.0<PiBps>, 135107.9888211)>]
+    let ``Convert known Pebibytes Per Second to TeraBits Per Second`` (input, expectation) = 
+        PiBps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toPetaBitsPerSecond (PiBps.create value)
+            let convertBack = Pbps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123.4<PiBps>, 1111.488388035)>]
+    [<TestCase(0.7<PiBps>, 6.305039478319)>]
+    [<TestCase(90.9<PiBps>, 818.754412256)>]
+    let ``Convert known Pebibytes Per Second to PetaBits Per Second`` (input, expectation) = 
+        PiBps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to KiloBytes Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toKiloBytesPerSecond (PiBps.create value)
+            let convertBack = kBps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.2195e-7<PiBps>, 475073.4656922)>]
+    [<TestCase(8.1e-7<PiBps>, 911978.9245425)>]
+    [<TestCase(2.5e-7<PiBps>, 281474.9767107)>]
+    let ``Convert known Pebibytes Per Second to KiloBytes Per Second`` (input, expectation) = 
+        PiBps.toKiloBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to MegaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toMegaBytesPerSecond (PiBps.create value)
+            let convertBack = MBps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00045<PiBps>, 506654.9580792)>]
+    [<TestCase(0.000789<PiBps>, 888335.0264988)>]
+    [<TestCase(0.00025<PiBps>, 281474.9767107)>]
+    let ``Convert known Pebibytes Per Second to MegaBytes Per Second`` (input, expectation) = 
+        PiBps.toMegaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to GigaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toGigaBytesPerSecond (PiBps.create value)
+            let convertBack = GBps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.5555<PiBps>, 625437.3982511)>]
+    [<TestCase(0.12<PiBps>, 135107.9888211)>]
+    [<TestCase(0.81<PiBps>, 911978.9245425)>]
+    let ``Convert known Pebibytes Per Second to GigaBytes Per Second`` (input, expectation) = 
+        PiBps.toGigaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to TeraBytes Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toTeraBytesPerSecond (PiBps.create value)
+            let convertBack = TBps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25.0<PiBps>, 28147.49767107)>]
+    [<TestCase(2.5<PiBps>, 2814.749767107)>]
+    [<TestCase(150.0<PiBps>, 168884.9860264)>]
+    let ``Convert known Pebibytes Per Second to TeraBytes Per Second`` (input, expectation) = 
+        PiBps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toPetaBytesPerSecond (PiBps.create value)
+            let convertBack = PBps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0<PiBps>, 7.881299347898)>]
+    [<TestCase(5.08<PiBps>, 5.719571526761)>]
+    [<TestCase(7.89<PiBps>, 8.883350264988)>]
+    let ``Convert known Pebibytes Per Second to PetaBytes Per Second`` (input, expectation) = 
+        PiBps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to Kibibits Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toKibibitsPerSecond (PiBps.create value)
+            let convertBack = Kibitps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1e-8<PiBps>, 712483.5347988)>]
+    [<TestCase(1.999e-8<PiBps>, 175833.8995139)>]
+    [<TestCase(1.7e-8<PiBps>, 149533.5813775)>]
+    let ``Convert known Pebibytes Per Second to Kibibits Per Second`` (input, expectation) = 
+        PiBps.toKibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to Mebibits Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toMebibitsPerSecond (PiBps.create value)
+            let convertBack = Mibitps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.000025<PiBps>, 214748.3648)>]
+    [<TestCase(0.00011<PiBps>, 944892.80512)>]
+    [<TestCase(0.000081<PiBps>, 695784.701952)>]
+    let ``Convert known Pebibytes Per Second to Mebibits Per Second`` (input, expectation) = 
+        PiBps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toGibibitsPerSecond (PiBps.create value)
+            let convertBack = Gibitps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.11<PiBps>, 922746.88)>]
+    [<TestCase(0.08125<PiBps>, 681574.4)>]
+    [<TestCase(0.07<PiBps>, 587202.56)>]
+    let ``Convert known Pebibytes Per Second to Gibibits Per Second`` (input, expectation) = 
+        PiBps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toTebibitsPerSecond (PiBps.create value)
+            let convertBack = Tibitps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<PiBps>, 27033.6)>]
+    [<TestCase(2.5<PiBps>, 20480.0)>]
+    [<TestCase(25.0<PiBps>, 204800.0)>]
+    let ``Convert known Pebibytes Per Second to Tebibits Per Second`` (input, expectation) = 
+        PiBps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toPebibitsPerSecond (PiBps.create value)
+            let convertBack = Pibitps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55.55<PiBps>, 444.4)>]
+    [<TestCase(90.9<PiBps>, 727.2)>]
+    [<TestCase(7.89<PiBps>, 63.12)>]
+    let ``Convert known Pebibytes Per Second to Pebibits Per Second`` (input, expectation) = 
+        PiBps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toKibibytesPerSecond (PiBps.create value)
+            let convertBack = KiBps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e-7<PiBps>, 131941.3953331)>]
+    [<TestCase(5.08e-7<PiBps>, 558551.9069102)>]
+    [<TestCase(1.999e-7<PiBps>, 219792.3743924)>]
+    let ``Convert known Pebibytes Per Second to Kibibytes Per Second`` (input, expectation) = 
+        PiBps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toMebibytesPerSecond (PiBps.create value)
+            let convertBack = MiBps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00067<PiBps>, 719407.02208)>]
+    [<TestCase(0.00009876<PiBps>, 106042.7425382)>]
+    [<TestCase(0.0001999<PiBps>, 214640.9906176)>]
+    let ``Convert known Pebibytes Per Second to Mebibytes Per Second`` (input, expectation) = 
+        PiBps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toGibibytesPerSecond (PiBps.create value)
+            let convertBack = GiBps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.909<PiBps>, 953155.584)>]
+    [<TestCase(0.67<PiBps>, 702545.92)>]
+    [<TestCase(0.11<PiBps>, 115343.36)>]
+    let ``Convert known Pebibytes Per Second to Gibibytes Per Second`` (input, expectation) = 
+        PiBps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = PiBps.toTebibytesPerSecond (PiBps.create value)
+            let convertBack = TiBps.toPebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<PiBps>, 2560.0)>]
+    [<TestCase(150.0<PiBps>, 153600.0)>]
+    [<TestCase(6.7<PiBps>, 6860.8)>]
+    let ``Convert known Pebibytes Per Second to Tebibytes Per Second`` (input, expectation) = 
+        PiBps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to Bits Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toBitsPerSecond (Pbps.create value)
+            let convertBack = bps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89e-10<Pbps>, 789000.0)>]
+    [<TestCase(4.2195e-10<Pbps>, 421950.0)>]
+    [<TestCase(3.66e-10<Pbps>, 366000.0)>]
+    let ``Convert known PetaBits Per Second to Bits Per Second`` (input, expectation) = 
+        Pbps.toBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to KiloBits Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toKiloBitsPerSecond (Pbps.create value)
+            let convertBack = kbps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234e-7<Pbps>, 123400.0)>]
+    [<TestCase(2.5e-7<Pbps>, 250000.0)>]
+    [<TestCase(8.1e-7<Pbps>, 810000.0)>]
+    let ``Convert known PetaBits Per Second to KiloBits Per Second`` (input, expectation) = 
+        Pbps.toKiloBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to MegaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toMegaBitsPerSecond (Pbps.create value)
+            let convertBack = Mbps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00045<Pbps>, 450000.0)>]
+    [<TestCase(0.000713<Pbps>, 713000.0)>]
+    [<TestCase(0.0009876<Pbps>, 987600.0)>]
+    let ``Convert known PetaBits Per Second to MegaBits Per Second`` (input, expectation) = 
+        Pbps.toMegaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to GigaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toGigaBitsPerSecond (Pbps.create value)
+            let convertBack = Gbps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.12<Pbps>, 120000.0)>]
+    [<TestCase(0.25<Pbps>, 250000.0)>]
+    [<TestCase(0.8125<Pbps>, 812500.0)>]
+    let ``Convert known PetaBits Per Second to GigaBits Per Second`` (input, expectation) = 
+        Pbps.toGigaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to TeraBits Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toTeraBitsPerSecond (Pbps.create value)
+            let convertBack = Tbps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<Pbps>, 4500.0)>]
+    [<TestCase(98.76<Pbps>, 98760.0)>]
+    [<TestCase(25.0<Pbps>, 25000.0)>]
+    let ``Convert known PetaBits Per Second to TeraBits Per Second`` (input, expectation) = 
+        Pbps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to KiloBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toKiloBytesPerSecond (Pbps.create value)
+            let convertBack = kBps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0000017<Pbps>, 212500.0)>]
+    [<TestCase(0.0000067<Pbps>, 837500.0)>]
+    [<TestCase(0.0000012<Pbps>, 150000.0)>]
+    let ``Convert known PetaBits Per Second to KiloBytes Per Second`` (input, expectation) = 
+        Pbps.toKiloBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to MegaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toMegaBytesPerSecond (Pbps.create value)
+            let convertBack = MBps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0017<Pbps>, 212500.0)>]
+    [<TestCase(0.00081<Pbps>, 101250.0)>]
+    [<TestCase(0.001234<Pbps>, 154250.0)>]
+    let ``Convert known PetaBits Per Second to MegaBytes Per Second`` (input, expectation) = 
+        Pbps.toMegaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to GigaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toGigaBytesPerSecond (Pbps.create value)
+            let convertBack = GBps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89<Pbps>, 986250.0)>]
+    [<TestCase(0.909<Pbps>, 113625.0)>]
+    [<TestCase(0.7<Pbps>, 87500.0)>]
+    let ``Convert known PetaBits Per Second to GigaBytes Per Second`` (input, expectation) = 
+        Pbps.toGigaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to TeraBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toTeraBytesPerSecond (Pbps.create value)
+            let convertBack = TBps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<Pbps>, 837.5)>]
+    [<TestCase(812.5<Pbps>, 101562.5)>]
+    [<TestCase(150.0<Pbps>, 18750.0)>]
+    let ``Convert known PetaBits Per Second to TeraBytes Per Second`` (input, expectation) = 
+        Pbps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toPetaBytesPerSecond (Pbps.create value)
+            let convertBack = PBps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(36.6<Pbps>, 4.575)>]
+    [<TestCase(45.0<Pbps>, 5.625)>]
+    [<TestCase(70.0<Pbps>, 8.75)>]
+    let ``Convert known PetaBits Per Second to PetaBytes Per Second`` (input, expectation) = 
+        Pbps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to Kibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toKibibitsPerSecond (Pbps.create value)
+            let convertBack = Kibitps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e-7<Pbps>, 195214.84375)>]
+    [<TestCase(3.3e-7<Pbps>, 322265.625)>]
+    [<TestCase(5.555e-7<Pbps>, 542480.46875)>]
+    let ``Convert known PetaBits Per Second to Kibibits Per Second`` (input, expectation) = 
+        Pbps.toKibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to Mebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toMebibitsPerSecond (Pbps.create value)
+            let convertBack = Mibitps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00025<Pbps>, 238418.5791016)>]
+    [<TestCase(0.000789<Pbps>, 752449.0356445)>]
+    [<TestCase(0.0008125<Pbps>, 774860.3820801)>]
+    let ``Convert known PetaBits Per Second to Mebibits Per Second`` (input, expectation) = 
+        Pbps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toGibibitsPerSecond (Pbps.create value)
+            let convertBack = Gibitps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.1999<Pbps>, 186171.3826656)>]
+    [<TestCase(0.333<Pbps>, 310130.417347)>]
+    [<TestCase(0.713<Pbps>, 664032.9957008)>]
+    let ``Convert known PetaBits Per Second to Gibibits Per Second`` (input, expectation) = 
+        Pbps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toTebibitsPerSecond (Pbps.create value)
+            let convertBack = Tibitps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1<Pbps>, 7366.907084361)>]
+    [<TestCase(5.08<Pbps>, 4620.233085006)>]
+    [<TestCase(0.7<Pbps>, 636.646291241)>]
+    let ``Convert known PetaBits Per Second to Tebibits Per Second`` (input, expectation) = 
+        Pbps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toPebibitsPerSecond (Pbps.create value)
+            let convertBack = Pibitps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08<Pbps>, 4.511946372077)>]
+    [<TestCase(150.0<Pbps>, 133.226762955)>]
+    [<TestCase(7.89<Pbps>, 7.007727731434)>]
+    let ``Convert known PetaBits Per Second to Pebibits Per Second`` (input, expectation) = 
+        Pbps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toKibibytesPerSecond (Pbps.create value)
+            let convertBack = KiBps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.876e-7<Pbps>, 120556.640625)>]
+    [<TestCase(0.000008125<Pbps>, 991821.2890625)>]
+    [<TestCase(0.0000015<Pbps>, 183105.46875)>]
+    let ``Convert known PetaBits Per Second to Kibibytes Per Second`` (input, expectation) = 
+        Pbps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toMebibytesPerSecond (Pbps.create value)
+            let convertBack = MiBps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0009876<Pbps>, 117731.0943604)>]
+    [<TestCase(0.0045<Pbps>, 536441.8029785)>]
+    [<TestCase(0.0042195<Pbps>, 503003.5972595)>]
+    let ``Convert known PetaBits Per Second to Mebibytes Per Second`` (input, expectation) = 
+        Pbps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toGibibytesPerSecond (Pbps.create value)
+            let convertBack = GiBps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<Pbps>, 779982.6562405)>]
+    [<TestCase(4.2195<Pbps>, 491214.4504488)>]
+    [<TestCase(3.33<Pbps>, 387663.0216837)>]
+    let ``Convert known PetaBits Per Second to Gibibytes Per Second`` (input, expectation) = 
+        Pbps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toTebibytesPerSecond (Pbps.create value)
+            let convertBack = TiBps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08<Pbps>, 577.5291356258)>]
+    [<TestCase(1.1<Pbps>, 125.0555214938)>]
+    [<TestCase(812.5<Pbps>, 92370.55564881)>]
+    let ``Convert known PetaBits Per Second to Tebibytes Per Second`` (input, expectation) = 
+        Pbps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBits Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Pbps.toPebibytesPerSecond (Pbps.create value)
+            let convertBack = PiBps.toPetaBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<Pbps>, 10.09192729384)>]
+    [<TestCase(81.0<Pbps>, 8.992806499464)>]
+    [<TestCase(11.0<Pbps>, 1.221245327088)>]
+    let ``Convert known PetaBits Per Second to Pebibytes Per Second`` (input, expectation) = 
+        Pbps.toPebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to Bits Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toBitsPerSecond (PBps.create value)
+            let convertBack = bps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e-11<PBps>, 266400.0)>]
+    [<TestCase(4.2195e-11<PBps>, 337560.0)>]
+    [<TestCase(2.5e-11<PBps>, 200000.0)>]
+    let ``Convert known PetaBytes Per Second to Bits Per Second`` (input, expectation) = 
+        PBps.toBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to KiloBits Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toKiloBitsPerSecond (PBps.create value)
+            let convertBack = kbps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e-8<PBps>, 266400.0)>]
+    [<TestCase(7.0e-8<PBps>, 560000.0)>]
+    [<TestCase(1.234e-7<PBps>, 987200.0)>]
+    let ``Convert known PetaBytes Per Second to KiloBits Per Second`` (input, expectation) = 
+        PBps.toKiloBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to MegaBits Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toMegaBitsPerSecond (PBps.create value)
+            let convertBack = Mbps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0000333<PBps>, 266400.0)>]
+    [<TestCase(0.00008125<PBps>, 650000.0)>]
+    [<TestCase(0.000025<PBps>, 200000.0)>]
+    let ``Convert known PetaBytes Per Second to MegaBits Per Second`` (input, expectation) = 
+        PBps.toMegaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to GigaBits Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toGigaBitsPerSecond (PBps.create value)
+            let convertBack = Gbps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.067<PBps>, 536000.0)>]
+    [<TestCase(0.01999<PBps>, 159920.0)>]
+    [<TestCase(0.025<PBps>, 200000.0)>]
+    let ``Convert known PetaBytes Per Second to GigaBits Per Second`` (input, expectation) = 
+        PBps.toGigaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to TeraBits Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toTeraBitsPerSecond (PBps.create value)
+            let convertBack = Tbps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(64.0<PBps>, 512000.0)>]
+    [<TestCase(5.08<PBps>, 40640.0)>]
+    [<TestCase(6.7<PBps>, 53600.0)>]
+    let ``Convert known PetaBytes Per Second to TeraBits Per Second`` (input, expectation) = 
+        PBps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toPetaBitsPerSecond (PBps.create value)
+            let convertBack = Pbps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(150.0<PBps>, 1200.0)>]
+    [<TestCase(333.0<PBps>, 2664.0)>]
+    [<TestCase(0.7<PBps>, 5.6)>]
+    let ``Convert known PetaBytes Per Second to PetaBits Per Second`` (input, expectation) = 
+        PBps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to KiloBytes Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toKiloBytesPerSecond (PBps.create value)
+            let convertBack = kBps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e-7<PBps>, 713000.0)>]
+    [<TestCase(5.08e-7<PBps>, 508000.0)>]
+    [<TestCase(7.89e-7<PBps>, 789000.0)>]
+    let ``Convert known PetaBytes Per Second to KiloBytes Per Second`` (input, expectation) = 
+        PBps.toKiloBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to MegaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toMegaBytesPerSecond (PBps.create value)
+            let convertBack = MBps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00064<PBps>, 640000.0)>]
+    [<TestCase(0.00067<PBps>, 670000.0)>]
+    [<TestCase(0.000713<PBps>, 713000.0)>]
+    let ``Convert known PetaBytes Per Second to MegaBytes Per Second`` (input, expectation) = 
+        PBps.toMegaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to GigaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toGigaBytesPerSecond (PBps.create value)
+            let convertBack = GBps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.333<PBps>, 333000.0)>]
+    [<TestCase(0.9876<PBps>, 987600.0)>]
+    [<TestCase(0.45<PBps>, 450000.0)>]
+    let ``Convert known PetaBytes Per Second to GigaBytes Per Second`` (input, expectation) = 
+        PBps.toGigaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to TeraBytes Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toTeraBytesPerSecond (PBps.create value)
+            let convertBack = TBps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<PBps>, 2500.0)>]
+    [<TestCase(25.0<PBps>, 25000.0)>]
+    [<TestCase(4.5<PBps>, 4500.0)>]
+    let ``Convert known PetaBytes Per Second to TeraBytes Per Second`` (input, expectation) = 
+        PBps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to Kibibits Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toKibibitsPerSecond (PBps.create value)
+            let convertBack = Kibitps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4e-8<PBps>, 500000.0)>]
+    [<TestCase(8.1e-8<PBps>, 632812.5)>]
+    [<TestCase(2.5e-8<PBps>, 195312.5)>]
+    let ``Convert known PetaBytes Per Second to Kibibits Per Second`` (input, expectation) = 
+        PBps.toKibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to Mebibits Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toMebibitsPerSecond (PBps.create value)
+            let convertBack = Mibitps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0001234<PBps>, 941467.2851563)>]
+    [<TestCase(0.000017<PBps>, 129699.7070313)>]
+    [<TestCase(0.000015<PBps>, 114440.9179688)>]
+    let ``Convert known PetaBytes Per Second to Mebibits Per Second`` (input, expectation) = 
+        PBps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toGibibitsPerSecond (PBps.create value)
+            let convertBack = Gibitps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.064<PBps>, 476837.1582031)>]
+    [<TestCase(0.01999<PBps>, 148937.1061325)>]
+    [<TestCase(0.1234<PBps>, 919401.6456604)>]
+    let ``Convert known PetaBytes Per Second to Gibibits Per Second`` (input, expectation) = 
+        PBps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toTebibitsPerSecond (PBps.create value)
+            let convertBack = Tibitps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<PBps>, 32741.80926383)>]
+    [<TestCase(25.0<PBps>, 181898.9403546)>]
+    [<TestCase(1.1<PBps>, 8003.553375602)>]
+    let ``Convert known PetaBytes Per Second to Tebibits Per Second`` (input, expectation) = 
+        PBps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toPebibitsPerSecond (PBps.create value)
+            let convertBack = Pibitps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812.5<PBps>, 5773.159728051)>]
+    [<TestCase(2.5<PBps>, 17.763568394)>]
+    [<TestCase(150.0<PBps>, 1065.81410364)>]
+    let ``Convert known PetaBytes Per Second to Pebibits Per Second`` (input, expectation) = 
+        PBps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toKibibytesPerSecond (PBps.create value)
+            let convertBack = KiBps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.5e-7<PBps>, 146484.375)>]
+    [<TestCase(6.7e-7<PBps>, 654296.875)>]
+    [<TestCase(2.5e-7<PBps>, 244140.625)>]
+    let ``Convert known PetaBytes Per Second to Kibibytes Per Second`` (input, expectation) = 
+        PBps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toMebibytesPerSecond (PBps.create value)
+            let convertBack = MiBps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00064<PBps>, 610351.5625)>]
+    [<TestCase(0.000909<PBps>, 866889.9536133)>]
+    [<TestCase(0.00011<PBps>, 104904.1748047)>]
+    let ``Convert known PetaBytes Per Second to Mebibytes Per Second`` (input, expectation) = 
+        PBps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toGibibytesPerSecond (PBps.create value)
+            let convertBack = GiBps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.81<PBps>, 754371.2854385)>]
+    [<TestCase(0.5555<PBps>, 517349.6901989)>]
+    [<TestCase(0.17<PBps>, 158324.8376846)>]
+    let ``Convert known PetaBytes Per Second to Gibibytes Per Second`` (input, expectation) = 
+        PBps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toTebibytesPerSecond (PBps.create value)
+            let convertBack = TiBps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<PBps>, 6093.614501879)>]
+    [<TestCase(8.1<PBps>, 7366.907084361)>]
+    [<TestCase(2.5<PBps>, 2273.736754432)>]
+    let ``Convert known PetaBytes Per Second to Tebibytes Per Second`` (input, expectation) = 
+        PBps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From PetaBytes Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = PBps.toPebibytesPerSecond (PBps.create value)
+            let convertBack = PiBps.toPetaBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<PBps>, 10.6581410364)>]
+    [<TestCase(90.9<PBps>, 80.73541835074)>]
+    [<TestCase(8.1<PBps>, 7.194245199571)>]
+    let ``Convert known PetaBytes Per Second to Pebibytes Per Second`` (input, expectation) = 
+        PBps.toPebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to Bits Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toBitsPerSecond (Tibitps.create value)
+            let convertBack = bps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.555e-7<Tibitps>, 610778.7092296)>]
+    [<TestCase(2.5e-7<Tibitps>, 274877.906944)>]
+    [<TestCase(3.66e-7<Tibitps>, 402421.255766)>]
+    let ``Convert known Tebibits Per Second to Bits Per Second`` (input, expectation) = 
+        Tibitps.toBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to KiloBits Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toKiloBitsPerSecond (Tibitps.create value)
+            let convertBack = kbps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0008125<Tibitps>, 893353.197568)>]
+    [<TestCase(0.00067<Tibitps>, 736672.7906099)>]
+    [<TestCase(0.0007<Tibitps>, 769658.1394432)>]
+    let ``Convert known Tebibits Per Second to KiloBits Per Second`` (input, expectation) = 
+        Tibitps.toKiloBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to MegaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toMegaBitsPerSecond (Tibitps.create value)
+            let convertBack = Mbps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.909<Tibitps>, 999456.0696484)>]
+    [<TestCase(0.42195<Tibitps>, 463938.9313401)>]
+    [<TestCase(0.1234<Tibitps>, 135679.7348676)>]
+    let ``Convert known Tebibits Per Second to MegaBits Per Second`` (input, expectation) = 
+        Tibitps.toMegaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to GigaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toGigaBitsPerSecond (Tibitps.create value)
+            let convertBack = Gbps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1<Tibitps>, 8906.044184986)>]
+    [<TestCase(55.55<Tibitps>, 61077.87092296)>]
+    [<TestCase(64.0<Tibitps>, 70368.74417766)>]
+    let ``Convert known Tebibits Per Second to GigaBits Per Second`` (input, expectation) = 
+        Tibitps.toGigaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to TeraBits Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toTeraBitsPerSecond (Tibitps.create value)
+            let convertBack = Tbps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<Tibitps>, 4.947802324992)>]
+    [<TestCase(3.3<Tibitps>, 3.628388371661)>]
+    [<TestCase(123.4<Tibitps>, 135.6797348676)>]
+    let ``Convert known Tebibits Per Second to TeraBits Per Second`` (input, expectation) = 
+        Tibitps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toPetaBitsPerSecond (Tibitps.create value)
+            let convertBack = Pbps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8100.0<Tibitps>, 8.906044184986)>]
+    [<TestCase(9090.0<Tibitps>, 9.994560696484)>]
+    [<TestCase(5555.0<Tibitps>, 6.107787092296)>]
+    let ``Convert known Tebibits Per Second to PetaBits Per Second`` (input, expectation) = 
+        Tibitps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to KiloBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toKiloBytesPerSecond (Tibitps.create value)
+            let convertBack = kBps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0064<Tibitps>, 879609.3022208)>]
+    [<TestCase(0.0011<Tibitps>, 151182.8488192)>]
+    [<TestCase(0.0025<Tibitps>, 343597.38368)>]
+    let ``Convert known Tebibits Per Second to KiloBytes Per Second`` (input, expectation) = 
+        Tibitps.toKiloBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to MegaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toMegaBytesPerSecond (Tibitps.create value)
+            let convertBack = MBps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33<Tibitps>, 457671.7150618)>]
+    [<TestCase(0.9876<Tibitps>, 135734.7104489)>]
+    [<TestCase(1.5<Tibitps>, 206158.430208)>]
+    let ``Convert known Tebibits Per Second to MegaBytes Per Second`` (input, expectation) = 
+        Tibitps.toMegaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to GigaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toGigaBytesPerSecond (Tibitps.create value)
+            let convertBack = GBps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<Tibitps>, 2747.404679905)>]
+    [<TestCase(42.195<Tibitps>, 5799.236641751)>]
+    [<TestCase(2.5<Tibitps>, 343.59738368)>]
+    let ``Convert known Tebibits Per Second to GigaBytes Per Second`` (input, expectation) = 
+        Tibitps.toGigaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to TeraBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toTeraBytesPerSecond (Tibitps.create value)
+            let convertBack = TBps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1<Tibitps>, 1.113255523123)>]
+    [<TestCase(12.0<Tibitps>, 1.649267441664)>]
+    [<TestCase(812.5<Tibitps>, 111.669149696)>]
+    let ``Convert known Tebibits Per Second to TeraBytes Per Second`` (input, expectation) = 
+        Tibitps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toPetaBytesPerSecond (Tibitps.create value)
+            let convertBack = PBps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55550.0<Tibitps>, 7.63473386537)>]
+    [<TestCase(33000.0<Tibitps>, 4.535485464576)>]
+    [<TestCase(42195.0<Tibitps>, 5.799236641751)>]
+    let ``Convert known Tebibits Per Second to PetaBytes Per Second`` (input, expectation) = 
+        Tibitps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to Kibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toKibibitsPerSecond (Tibitps.create value)
+            let convertBack = Kibitps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0001234<Tibitps>, 132499.7410816)>]
+    [<TestCase(0.00015<Tibitps>, 161061.2736)>]
+    [<TestCase(0.00025<Tibitps>, 268435.456)>]
+    let ``Convert known Tebibits Per Second to Kibibits Per Second`` (input, expectation) = 
+        Tibitps.toKibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to Mebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toMebibitsPerSecond (Tibitps.create value)
+            let convertBack = Mibitps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.11<Tibitps>, 115343.36)>]
+    [<TestCase(0.45<Tibitps>, 471859.2)>]
+    [<TestCase(0.67<Tibitps>, 702545.92)>]
+    let ``Convert known Tebibits Per Second to Mebibits Per Second`` (input, expectation) = 
+        Tibitps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toGibibitsPerSecond (Tibitps.create value)
+            let convertBack = Gibitps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<Tibitps>, 6860.8)>]
+    [<TestCase(333.0<Tibitps>, 340992.0)>]
+    [<TestCase(0.7<Tibitps>, 716.8)>]
+    let ``Convert known Tebibits Per Second to Gibibits Per Second`` (input, expectation) = 
+        Tibitps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toPebibitsPerSecond (Tibitps.create value)
+            let convertBack = Pibitps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2500.0<Tibitps>, 2.44140625)>]
+    [<TestCase(8125.0<Tibitps>, 7.9345703125)>]
+    [<TestCase(7000.0<Tibitps>, 6.8359375)>]
+    let ``Convert known Tebibits Per Second to Pebibits Per Second`` (input, expectation) = 
+        Tibitps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toKibibytesPerSecond (Tibitps.create value)
+            let convertBack = KiBps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0033<Tibitps>, 442918.5024)>]
+    [<TestCase(0.007<Tibitps>, 939524.096)>]
+    [<TestCase(0.0067<Tibitps>, 899258.7776)>]
+    let ``Convert known Tebibits Per Second to Kibibytes Per Second`` (input, expectation) = 
+        Tibitps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toMebibytesPerSecond (Tibitps.create value)
+            let convertBack = MiBps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234<Tibitps>, 161742.848)>]
+    [<TestCase(1.999<Tibitps>, 262012.928)>]
+    [<TestCase(1.2<Tibitps>, 157286.4)>]
+    let ``Convert known Tebibits Per Second to Mebibytes Per Second`` (input, expectation) = 
+        Tibitps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toGibibytesPerSecond (Tibitps.create value)
+            let convertBack = GiBps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1<Tibitps>, 140.8)>]
+    [<TestCase(90.9<Tibitps>, 11635.2)>]
+    [<TestCase(71.3<Tibitps>, 9126.4)>]
+    let ``Convert known Tebibits Per Second to Gibibytes Per Second`` (input, expectation) = 
+        Tibitps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toTebibytesPerSecond (Tibitps.create value)
+            let convertBack = TiBps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17.0<Tibitps>, 2.125)>]
+    [<TestCase(36.6<Tibitps>, 4.575)>]
+    [<TestCase(90.9<Tibitps>, 11.3625)>]
+    let ``Convert known Tebibits Per Second to Tebibytes Per Second`` (input, expectation) = 
+        Tibitps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tibitps.toPebibytesPerSecond (Tibitps.create value)
+            let convertBack = PiBps.toTebibitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55550.0<Tibitps>, 6.781005859375)>]
+    [<TestCase(67000.0<Tibitps>, 8.1787109375)>]
+    [<TestCase(81000.0<Tibitps>, 9.8876953125)>]
+    let ``Convert known Tebibits Per Second to Pebibytes Per Second`` (input, expectation) = 
+        Tibitps.toPebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to Bits Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toBitsPerSecond (TiBps.create value)
+            let convertBack = bps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e-8<TiBps>, 589338.2324879)>]
+    [<TestCase(1.7e-8<TiBps>, 149533.5813775)>]
+    [<TestCase(5.555e-8<TiBps>, 488622.9673837)>]
+    let ``Convert known Tebibytes Per Second to Bits Per Second`` (input, expectation) = 
+        TiBps.toBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to KiloBits Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toKiloBitsPerSecond (TiBps.create value)
+            let convertBack = kbps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.000033<TiBps>, 290271.0697329)>]
+    [<TestCase(0.000081<TiBps>, 712483.5347988)>]
+    [<TestCase(0.000012<TiBps>, 105553.1162665)>]
+    let ``Convert known Tebibytes Per Second to KiloBits Per Second`` (input, expectation) = 
+        TiBps.toKiloBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to MegaBits Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toMegaBitsPerSecond (TiBps.create value)
+            let convertBack = Mbps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.025<TiBps>, 219902.3255552)>]
+    [<TestCase(0.067<TiBps>, 589338.2324879)>]
+    [<TestCase(0.09876<TiBps>, 868702.1468733)>]
+    let ``Convert known Tebibytes Per Second to MegaBits Per Second`` (input, expectation) = 
+        TiBps.toMegaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to GigaBits Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toGigaBitsPerSecond (TiBps.create value)
+            let convertBack = Gbps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(15.0<TiBps>, 131941.3953331)>]
+    [<TestCase(19.99<TiBps>, 175833.8995139)>]
+    [<TestCase(4.5<TiBps>, 39582.41859994)>]
+    let ``Convert known Tebibytes Per Second to GigaBits Per Second`` (input, expectation) = 
+        TiBps.toGigaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to TeraBits Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toTeraBitsPerSecond (TiBps.create value)
+            let convertBack = Tbps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08<TiBps>, 44.68415255282)>]
+    [<TestCase(25.0<TiBps>, 219.9023255552)>]
+    [<TestCase(7.89<TiBps>, 69.40117394522)>]
+    let ``Convert known Tebibytes Per Second to TeraBits Per Second`` (input, expectation) = 
+        TiBps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toPetaBitsPerSecond (TiBps.create value)
+            let convertBack = Pbps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(987.6<TiBps>, 8.687021468733)>]
+    [<TestCase(670.0<TiBps>, 5.893382324879)>]
+    [<TestCase(120.0<TiBps>, 1.055531162665)>]
+    let ``Convert known Tebibytes Per Second to PetaBits Per Second`` (input, expectation) = 
+        TiBps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to KiloBytes Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toKiloBytesPerSecond (TiBps.create value)
+            let convertBack = kBps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00045<TiBps>, 494780.2324992)>]
+    [<TestCase(0.00011<TiBps>, 120946.2790554)>]
+    [<TestCase(0.00081<TiBps>, 890604.4184986)>]
+    let ``Convert known Tebibytes Per Second to KiloBytes Per Second`` (input, expectation) = 
+        TiBps.toKiloBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to MegaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toMegaBytesPerSecond (TiBps.create value)
+            let convertBack = MBps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.366<TiBps>, 402421.255766)>]
+    [<TestCase(0.81<TiBps>, 890604.4184986)>]
+    [<TestCase(0.45<TiBps>, 494780.2324992)>]
+    let ``Convert known Tebibytes Per Second to MegaBytes Per Second`` (input, expectation) = 
+        TiBps.toMegaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to GigaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toGigaBytesPerSecond (TiBps.create value)
+            let convertBack = GBps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<TiBps>, 99945.60696484)>]
+    [<TestCase(8.1<TiBps>, 8906.044184986)>]
+    [<TestCase(150.0<TiBps>, 164926.7441664)>]
+    let ``Convert known Tebibytes Per Second to GigaBytes Per Second`` (input, expectation) = 
+        TiBps.toGigaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to TeraBytes Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toTeraBytesPerSecond (TiBps.create value)
+            let convertBack = TBps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<TiBps>, 2.74877906944)>]
+    [<TestCase(71.3<TiBps>, 78.39517906043)>]
+    [<TestCase(7.0<TiBps>, 7.696581394432)>]
+    let ``Convert known Tebibytes Per Second to TeraBytes Per Second`` (input, expectation) = 
+        TiBps.toTeraBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toPetaBytesPerSecond (TiBps.create value)
+            let convertBack = PBps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1500.0<TiBps>, 1.649267441664)>]
+    [<TestCase(8100.0<TiBps>, 8.906044184986)>]
+    [<TestCase(2500.0<TiBps>, 2.74877906944)>]
+    let ``Convert known Tebibytes Per Second to PetaBytes Per Second`` (input, expectation) = 
+        TiBps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to Kibibits Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toKibibitsPerSecond (TiBps.create value)
+            let convertBack = Kibitps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0000713<TiBps>, 612462.3364096)>]
+    [<TestCase(0.000045<TiBps>, 386547.05664)>]
+    [<TestCase(0.000025<TiBps>, 214748.3648)>]
+    let ``Convert known Tebibytes Per Second to Kibibits Per Second`` (input, expectation) = 
+        TiBps.toKibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to Mebibits Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toMebibitsPerSecond (TiBps.create value)
+            let convertBack = Mibitps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0333<TiBps>, 279340.6464)>]
+    [<TestCase(0.042195<TiBps>, 353957.31456)>]
+    [<TestCase(0.05555<TiBps>, 465987.1744)>]
+    let ``Convert known Tebibytes Per Second to Mebibits Per Second`` (input, expectation) = 
+        TiBps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toGibibitsPerSecond (TiBps.create value)
+            let convertBack = Gibitps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<TiBps>, 584089.6)>]
+    [<TestCase(12.34<TiBps>, 101089.28)>]
+    [<TestCase(6.7<TiBps>, 54886.4)>]
+    let ``Convert known Tebibytes Per Second to Gibibits Per Second`` (input, expectation) = 
+        TiBps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toTebibitsPerSecond (TiBps.create value)
+            let convertBack = Tibitps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<TiBps>, 2664.0)>]
+    [<TestCase(7.89<TiBps>, 63.12)>]
+    [<TestCase(0.7<TiBps>, 5.6)>]
+    let ``Convert known Tebibytes Per Second to Tebibits Per Second`` (input, expectation) = 
+        TiBps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toPebibitsPerSecond (TiBps.create value)
+            let convertBack = Pibitps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(250.0<TiBps>, 1.953125)>]
+    [<TestCase(330.0<TiBps>, 2.578125)>]
+    [<TestCase(199.9<TiBps>, 1.56171875)>]
+    let ``Convert known Tebibytes Per Second to Pebibits Per Second`` (input, expectation) = 
+        TiBps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toKibibytesPerSecond (TiBps.create value)
+            let convertBack = KiBps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00067<TiBps>, 719407.02208)>]
+    [<TestCase(0.00015<TiBps>, 161061.2736)>]
+    [<TestCase(0.0007<TiBps>, 751619.2768)>]
+    let ``Convert known Tebibytes Per Second to Kibibytes Per Second`` (input, expectation) = 
+        TiBps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toMebibytesPerSecond (TiBps.create value)
+            let convertBack = MiBps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.45<TiBps>, 471859.2)>]
+    [<TestCase(0.1999<TiBps>, 209610.3424)>]
+    [<TestCase(0.42195<TiBps>, 442446.6432)>]
+    let ``Convert known Tebibytes Per Second to Mebibytes Per Second`` (input, expectation) = 
+        TiBps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toGibibytesPerSecond (TiBps.create value)
+            let convertBack = GiBps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17.0<TiBps>, 17408.0)>]
+    [<TestCase(64.0<TiBps>, 65536.0)>]
+    [<TestCase(2.5<TiBps>, 2560.0)>]
+    let ``Convert known Tebibytes Per Second to Gibibytes Per Second`` (input, expectation) = 
+        TiBps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = TiBps.toPebibytesPerSecond (TiBps.create value)
+            let convertBack = PiBps.toTebibytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1999.0<TiBps>, 1.9521484375)>]
+    [<TestCase(1100.0<TiBps>, 1.07421875)>]
+    [<TestCase(3660.0<TiBps>, 3.57421875)>]
+    let ``Convert known Tebibytes Per Second to Pebibytes Per Second`` (input, expectation) = 
+        TiBps.toPebibytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1709,6 +6929,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From TeraBits Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = Tbps.toPetaBitsPerSecond (Tbps.create value)
+            let convertBack = Pbps.toTeraBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1999.0<Tbps>, 1.999)>]
+    [<TestCase(7890.0<Tbps>, 7.89)>]
+    [<TestCase(9876.0<Tbps>, 9.876)>]
+    let ``Convert known TeraBits Per Second to PetaBits Per Second`` (input, expectation) = 
+        Tbps.toPetaBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From TeraBits Per Second to KiloBytes Per Second and back`` () =
         let property value =
             let convertTo = Tbps.toKiloBytesPerSecond (Tbps.create value)
@@ -1781,6 +7019,24 @@ module DataTransferRateTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From TeraBits Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tbps.toPetaBytesPerSecond (Tbps.create value)
+            let convertBack = PBps.toTeraBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(15000.0<Tbps>, 1.875)>]
+    [<TestCase(17000.0<Tbps>, 2.125)>]
+    [<TestCase(64000.0<Tbps>, 8.0)>]
+    let ``Convert known TeraBits Per Second to PetaBytes Per Second`` (input, expectation) = 
+        Tbps.toPetaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From TeraBits Per Second to Kibibits Per Second and back`` () =
         let property value =
             let convertTo = Tbps.toKibibitsPerSecond (Tbps.create value)
@@ -1793,7 +7049,7 @@ module DataTransferRateTests =
 
     [<TestCase(0.0009<Tbps>, 878906.25)>]
     [<TestCase(6.1e-6<Tbps>, 5957.031)>]
-    [<TestCase(12e-9<Tbps>, 11.71875)>]
+    [<TestCase(12.0e-9<Tbps>, 11.71875)>]
     let ``Convert known TeraBits Per Second to Kibibits Per Second`` (input, expectation) = 
         Tbps.toKibibitsPerSecond input
         |> should (equalWithin 0.01) expectation
@@ -1802,18 +7058,162 @@ module DataTransferRateTests =
     let ``From TeraBits Per Second to Mebibits Per Second and back`` () =
         let property value =
             let convertTo = Tbps.toMebibitsPerSecond (Tbps.create value)
-            let convertBack = Mibit.toTeraBitsPerSecond convertTo
+            let convertBack = Mibitps.toTeraBitsPerSecond convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.9<Tbps>, 858306.59999)>]
     [<TestCase(4.6e-3<Tbps>, 4386.9)>]
     [<TestCase(0.00123<Tbps>, 1173.0194092)>]
+    [<TestCase(0.7<Tbps>, 667572.0214844)>]
     let ``Convert known TeraBits Per Second to Mebibits Per Second`` (input, expectation) = 
         Tbps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBits Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = Tbps.toGibibitsPerSecond (Tbps.create value)
+            let convertBack = Gibitps.toTeraBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<Tbps>, 66403.29957008)>]
+    [<TestCase(55.55<Tbps>, 51734.96901989)>]
+    [<TestCase(333.0<Tbps>, 310130.417347)>]
+    let ``Convert known TeraBits Per Second to Gibibits Per Second`` (input, expectation) = 
+        Tbps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBits Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Tbps.toTebibitsPerSecond (Tbps.create value)
+            let convertBack = Tibitps.toTeraBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89<Tbps>, 7.175913196988)>]
+    [<TestCase(25.0<Tbps>, 22.73736754432)>]
+    [<TestCase(333.0<Tbps>, 302.8617356904)>]
+    let ``Convert known TeraBits Per Second to Tebibits Per Second`` (input, expectation) = 
+        Tbps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBits Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = Tbps.toPebibitsPerSecond (Tbps.create value)
+            let convertBack = Pibitps.toTeraBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5080.0<Tbps>, 4.511946372077)>]
+    [<TestCase(9876.0<Tbps>, 8.771650072958)>]
+    [<TestCase(1200.0<Tbps>, 1.06581410364)>]
+    let ``Convert known TeraBits Per Second to Pebibits Per Second`` (input, expectation) = 
+        Tbps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBits Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tbps.toKibibytesPerSecond (Tbps.create value)
+            let convertBack = KiBps.toTeraBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0081<Tbps>, 988769.53125)>]
+    [<TestCase(0.007<Tbps>, 854492.1875)>]
+    [<TestCase(0.0017<Tbps>, 207519.53125)>]
+    let ``Convert known TeraBits Per Second to Kibibytes Per Second`` (input, expectation) = 
+        Tbps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBits Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tbps.toMebibytesPerSecond (Tbps.create value)
+            let convertBack = MiBps.toTeraBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.9876<Tbps>, 117731.0943604)>]
+    [<TestCase(1.999<Tbps>, 238299.369812)>]
+    [<TestCase(0.7<Tbps>, 83446.50268555)>]
+    let ``Convert known TeraBits Per Second to Mebibytes Per Second`` (input, expectation) = 
+        Tbps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBits Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tbps.toGibibytesPerSecond (Tbps.create value)
+            let convertBack = GiBps.toTeraBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<Tbps>, 10582.15275407)>]
+    [<TestCase(150.0<Tbps>, 17462.29827404)>]
+    [<TestCase(7.89<Tbps>, 918.5168892145)>]
+    let ``Convert known TeraBits Per Second to Gibibytes Per Second`` (input, expectation) = 
+        Tbps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBits Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tbps.toTebibytesPerSecond (Tbps.create value)
+            let convertBack = TiBps.toTeraBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(33.0<Tbps>, 3.751665644813)>]
+    [<TestCase(98.76<Tbps>, 11.22771209339)>]
+    [<TestCase(17.0<Tbps>, 1.932676241267)>]
+    let ``Convert known TeraBits Per Second to Tebibytes Per Second`` (input, expectation) = 
+        Tbps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBits Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = Tbps.toPebibytesPerSecond (Tbps.create value)
+            let convertBack = PiBps.toTeraBitsPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(81250.0<Tbps>, 9.020562075079)>]
+    [<TestCase(33000.0<Tbps>, 3.663735981263)>]
+    [<TestCase(17000.0<Tbps>, 1.887379141863)>]
+    let ``Convert known TeraBits Per Second to Pebibytes Per Second`` (input, expectation) = 
+        Tbps.toPebibytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1882,7 +7282,7 @@ module DataTransferRateTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(0.008<TBps>, 64.0)>]
-    [<TestCase(3e-7<TBps>, 0.0024)>]
+    [<TestCase(3.0e-7<TBps>, 0.0024)>]
     [<TestCase(0.00023<TBps>, 1.84)>]
     let ``Convert known TeraBytes Per Second to GigaBits Per Second`` (input, expectation) = 
         TBps.toGigaBitsPerSecond input
@@ -1904,6 +7304,24 @@ module DataTransferRateTests =
     [<TestCase(800.0<TBps>, 6400.0)>]
     let ``Convert known TeraBytes Per Second to TeraBits Per Second`` (input, expectation) = 
         TBps.toTeraBitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBytes Per Second to PetaBits Per Second and back`` () =
+        let property value =
+            let convertTo = TBps.toPetaBitsPerSecond (TBps.create value)
+            let convertBack = Pbps.toTeraBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(700.0<TBps>, 5.6)>]
+    [<TestCase(1234.0<TBps>, 9.872)>]
+    [<TestCase(199.9<TBps>, 1.5992)>]
+    let ``Convert known TeraBytes Per Second to PetaBits Per Second`` (input, expectation) = 
+        TBps.toPetaBitsPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1937,7 +7355,7 @@ module DataTransferRateTests =
 
     [<TestCase(0.009<TBps>, 9000.0)>]
     [<TestCase(0.234<TBps>, 234000.0)>]
-    [<TestCase(2.0<TBps>, 2e+6)>]
+    [<TestCase(2.0<TBps>, 2.0e+6)>]
     let ``Convert known TeraBytes Per Second to MegaBytes Per Second`` (input, expectation) = 
         TBps.toMegaBytesPerSecond input
         |> should (equalWithin 0.01) expectation
@@ -1958,6 +7376,24 @@ module DataTransferRateTests =
     [<TestCase(0.0123<TBps>, 12.3)>]
     let ``Convert known TeraBytes Per Second to GigaBytes Per Second`` (input, expectation) = 
         TBps.toGigaBytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBytes Per Second to PetaBytes Per Second and back`` () =
+        let property value =
+            let convertTo = TBps.toPetaBytesPerSecond (TBps.create value)
+            let convertBack = PBps.toTeraBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4500.0<TBps>, 4.5)>]
+    [<TestCase(1700.0<TBps>, 1.7)>]
+    [<TestCase(8125.0<TBps>, 8.125)>]
+    let ``Convert known TeraBytes Per Second to PetaBytes Per Second`` (input, expectation) = 
+        TBps.toPetaBytesPerSecond input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1982,17 +7418,161 @@ module DataTransferRateTests =
     let ``From TeraBytes Per Second to Mebibits Per Second and back`` () =
         let property value =
             let convertTo = TBps.toMebibitsPerSecond (TBps.create value)
-            let convertBack = Mibit.toTeraBytesPerSecond convertTo
+            let convertBack = Mibitps.toTeraBytesPerSecond convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.01<TBps>, 76293.95)>]
     [<TestCase(0.008<TBps>, 61035.156)>]
     [<TestCase(2.0<TBps>, 15258789.0625)>]
+    [<TestCase(0.0508<TBps>, 387573.2421875)>]
     let ``Convert known TeraBytes Per Second to Mebibits Per Second`` (input, expectation) = 
         TBps.toMebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBytes Per Second to Gibibits Per Second and back`` () =
+        let property value =
+            let convertTo = TBps.toGibibitsPerSecond (TBps.create value)
+            let convertBack = Gibitps.toTeraBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<TBps>, 148937.1061325)>]
+    [<TestCase(3.3<TBps>, 24586.91596985)>]
+    [<TestCase(90.9<TBps>, 677257.7762604)>]
+    let ``Convert known TeraBytes Per Second to Gibibits Per Second`` (input, expectation) = 
+        TBps.toGibibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBytes Per Second to Tebibits Per Second and back`` () =
+        let property value =
+            let convertTo = TBps.toTebibitsPerSecond (TBps.create value)
+            let convertBack = Tibitps.toTeraBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812.5<TBps>, 5911.715561524)>]
+    [<TestCase(3.3<TBps>, 24.01066012681)>]
+    [<TestCase(4.5<TBps>, 32.74180926383)>]
+    let ``Convert known TeraBytes Per Second to Tebibits Per Second`` (input, expectation) = 
+        TBps.toTebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBytes Per Second to Pebibits Per Second and back`` () =
+        let property value =
+            let convertTo = TBps.toPebibitsPerSecond (TBps.create value)
+            let convertBack = Pibitps.toTeraBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(508.0<TBps>, 3.609557097661)>]
+    [<TestCase(199.9<TBps>, 1.420374928784)>]
+    [<TestCase(250.0<TBps>, 1.7763568394)>]
+    let ``Convert known TeraBytes Per Second to Pebibits Per Second`` (input, expectation) = 
+        TBps.toPebibitsPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBytes Per Second to Kibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = TBps.toKibibytesPerSecond (TBps.create value)
+            let convertBack = KiBps.toTeraBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00064<TBps>, 625000.0)>]
+    [<TestCase(0.000366<TBps>, 357421.875)>]
+    [<TestCase(0.00025<TBps>, 244140.625)>]
+    let ``Convert known TeraBytes Per Second to Kibibytes Per Second`` (input, expectation) = 
+        TBps.toKibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBytes Per Second to Mebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = TBps.toMebibytesPerSecond (TBps.create value)
+            let convertBack = MiBps.toTeraBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.15<TBps>, 143051.1474609)>]
+    [<TestCase(0.8125<TBps>, 774860.3820801)>]
+    [<TestCase(0.25<TBps>, 238418.5791016)>]
+    let ``Convert known TeraBytes Per Second to Mebibytes Per Second`` (input, expectation) = 
+        TBps.toMebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBytes Per Second to Gibibytes Per Second and back`` () =
+        let property value =
+            let convertTo = TBps.toGibibytesPerSecond (TBps.create value)
+            let convertBack = GiBps.toTeraBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89<TBps>, 7348.135113716)>]
+    [<TestCase(25.0<TBps>, 23283.06436539)>]
+    [<TestCase(0.7<TBps>, 651.9258022308)>]
+    let ``Convert known TeraBytes Per Second to Gibibytes Per Second`` (input, expectation) = 
+        TBps.toGibibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBytes Per Second to Tebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = TBps.toTebibytesPerSecond (TBps.create value)
+            let convertBack = TiBps.toTeraBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<TBps>, 18.18079908844)>]
+    [<TestCase(55.55<TBps>, 50.52243068349)>]
+    [<TestCase(25.0<TBps>, 22.73736754432)>]
+    let ``Convert known TeraBytes Per Second to Tebibytes Per Second`` (input, expectation) = 
+        TBps.toTebibytesPerSecond input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From TeraBytes Per Second to Pebibytes Per Second and back`` () =
+        let property value =
+            let convertTo = TBps.toPebibytesPerSecond (TBps.create value)
+            let convertBack = PiBps.toTeraBytesPerSecond convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3300.0<TBps>, 2.93098878501)>]
+    [<TestCase(5555.0<TBps>, 4.933831121434)>]
+    [<TestCase(8125.0<TBps>, 7.216449660064)>]
+    let ``Convert known TeraBytes Per Second to Pebibytes Per Second`` (input, expectation) = 
+        TBps.toPebibytesPerSecond input
         |> should (equalWithin 0.01) expectation
 

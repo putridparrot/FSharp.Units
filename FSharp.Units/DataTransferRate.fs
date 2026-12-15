@@ -17,34 +17,142 @@ module DataTransferRate =
         /// Converts the supplied Bits Per Second value to KiloBits Per Second
         static member toKiloBitsPerSecond(value : float<bps>) = kbps.create(float value / 1000.0)
         /// Converts the supplied Bits Per Second value to MegaBits Per Second
-        static member toMegaBitsPerSecond(value : float<bps>) = Mbps.create(float value / 1e+6)
+        static member toMegaBitsPerSecond(value : float<bps>) = Mbps.create(float value / 1.0e+6)
         /// Converts the supplied Bits Per Second value to GigaBits Per Second
-        static member toGigaBitsPerSecond(value : float<bps>) = Gbps.create(float value / 1e+9)
+        static member toGigaBitsPerSecond(value : float<bps>) = Gbps.create(float value / 1.0e+9)
         /// Converts the supplied Bits Per Second value to TeraBits Per Second
-        static member toTeraBitsPerSecond(value : float<bps>) = Tbps.create(float value / 1e+12)
+        static member toTeraBitsPerSecond(value : float<bps>) = Tbps.create(float value / 1.0e+12)
+        /// Converts the supplied Bits Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<bps>) = Pbps.create(float value / 1.0e+15)
         /// Converts the supplied Bits Per Second value to KiloBytes Per Second
         static member toKiloBytesPerSecond(value : float<bps>) = kBps.create(float value / 8000.0)
         /// Converts the supplied Bits Per Second value to MegaBytes Per Second
-        static member toMegaBytesPerSecond(value : float<bps>) = MBps.create(float value / 8e+6)
+        static member toMegaBytesPerSecond(value : float<bps>) = MBps.create(float value / 8.0e+6)
         /// Converts the supplied Bits Per Second value to GigaBytes Per Second
-        static member toGigaBytesPerSecond(value : float<bps>) = GBps.create(float value / 8e+9)
+        static member toGigaBytesPerSecond(value : float<bps>) = GBps.create(float value / 8.0e+9)
         /// Converts the supplied Bits Per Second value to TeraBytes Per Second
-        static member toTeraBytesPerSecond(value : float<bps>) = TBps.create(float value / 8e+12)
+        static member toTeraBytesPerSecond(value : float<bps>) = TBps.create(float value / 8.0e+12)
+        /// Converts the supplied Bits Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<bps>) = PBps.create(float value / 8.0e+15)
         /// Converts the supplied Bits Per Second value to Kibibits Per Second
         static member toKibibitsPerSecond(value : float<bps>) = Kibitps.create(float value / 1024.0)
         /// Converts the supplied Bits Per Second value to Mebibits Per Second
-        static member toMebibitsPerSecond(value : float<bps>) = Mibit.create(float value / 1048576.0)
+        static member toMebibitsPerSecond(value : float<bps>) = Mibitps.create(float value / 1048576.0)
+        /// Converts the supplied Bits Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<bps>) = Gibitps.create(float value / 1073741824.0)
+        /// Converts the supplied Bits Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<bps>) = Tibitps.create(float value / 1099511627776.0)
+        /// Converts the supplied Bits Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<bps>) = Pibitps.create(float value / 1125899906842624.0)
+        /// Converts the supplied Bits Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<bps>) = KiBps.create(float value / 8192.0)
+        /// Converts the supplied Bits Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<bps>) = MiBps.create(float value / 8388608.0)
+        /// Converts the supplied Bits Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<bps>) = GiBps.create(float value / 8589934592.0)
+        /// Converts the supplied Bits Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<bps>) = TiBps.create(float value / 8796093022208.0)
+        /// Converts the supplied Bits Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<bps>) = PiBps.create(float value / 9007199254740992.0)
+    and /// Gibibits Per Second (Gibitps) units
+        [<Measure>] Gibitps =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Gibitps> value
+        /// Converts the supplied Gibibits Per Second value to Bits Per Second
+        static member toBitsPerSecond(value : float<Gibitps>) = bps.create(float value * 1073741824.0)
+        /// Converts the supplied Gibibits Per Second value to KiloBits Per Second
+        static member toKiloBitsPerSecond(value : float<Gibitps>) = kbps.create(float value * 1073741.824)
+        /// Converts the supplied Gibibits Per Second value to MegaBits Per Second
+        static member toMegaBitsPerSecond(value : float<Gibitps>) = Mbps.create(float value * 1073.741824)
+        /// Converts the supplied Gibibits Per Second value to GigaBits Per Second
+        static member toGigaBitsPerSecond(value : float<Gibitps>) = Gbps.create(float value * 1.073741824)
+        /// Converts the supplied Gibibits Per Second value to TeraBits Per Second
+        static member toTeraBitsPerSecond(value : float<Gibitps>) = Tbps.create(float value * 0.001073741824)
+        /// Converts the supplied Gibibits Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<Gibitps>) = Pbps.create(float value * 0.000001073741824)
+        /// Converts the supplied Gibibits Per Second value to KiloBytes Per Second
+        static member toKiloBytesPerSecond(value : float<Gibitps>) = kBps.create(float value * 134217.728)
+        /// Converts the supplied Gibibits Per Second value to MegaBytes Per Second
+        static member toMegaBytesPerSecond(value : float<Gibitps>) = MBps.create(float value * 134.217728)
+        /// Converts the supplied Gibibits Per Second value to GigaBytes Per Second
+        static member toGigaBytesPerSecond(value : float<Gibitps>) = GBps.create(float value * 0.134217728)
+        /// Converts the supplied Gibibits Per Second value to TeraBytes Per Second
+        static member toTeraBytesPerSecond(value : float<Gibitps>) = TBps.create(float value * 0.000134217728)
+        /// Converts the supplied Gibibits Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<Gibitps>) = PBps.create(float value * 1.34217728e-7)
+        /// Converts the supplied Gibibits Per Second value to Kibibits Per Second
+        static member toKibibitsPerSecond(value : float<Gibitps>) = Kibitps.create(float value * 1048576.0)
+        /// Converts the supplied Gibibits Per Second value to Mebibits Per Second
+        static member toMebibitsPerSecond(value : float<Gibitps>) = Mibitps.create(float value * 1024.0)
+        /// Converts the supplied Gibibits Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<Gibitps>) = Tibitps.create(float value / 1024.0)
+        /// Converts the supplied Gibibits Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<Gibitps>) = Pibitps.create(float value / 1048576.0)
+        /// Converts the supplied Gibibits Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<Gibitps>) = KiBps.create(float value * 131072.0)
+        /// Converts the supplied Gibibits Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<Gibitps>) = MiBps.create(float value * 128.0)
+        /// Converts the supplied Gibibits Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<Gibitps>) = GiBps.create(float value / 8.0)
+        /// Converts the supplied Gibibits Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<Gibitps>) = TiBps.create(float value / 8192.0)
+        /// Converts the supplied Gibibits Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<Gibitps>) = PiBps.create(float value / 8388608.0)
+    and /// Gibibytes Per Second (GiBps) units
+        [<Measure>] GiBps =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<GiBps> value
+        /// Converts the supplied Gibibytes Per Second value to Bits Per Second
+        static member toBitsPerSecond(value : float<GiBps>) = bps.create(float value * 8589934592.0)
+        /// Converts the supplied Gibibytes Per Second value to KiloBits Per Second
+        static member toKiloBitsPerSecond(value : float<GiBps>) = kbps.create(float value * 8589934.592)
+        /// Converts the supplied Gibibytes Per Second value to MegaBits Per Second
+        static member toMegaBitsPerSecond(value : float<GiBps>) = Mbps.create(float value * 8589.934592)
+        /// Converts the supplied Gibibytes Per Second value to GigaBits Per Second
+        static member toGigaBitsPerSecond(value : float<GiBps>) = Gbps.create(float value * 8.589934592)
+        /// Converts the supplied Gibibytes Per Second value to TeraBits Per Second
+        static member toTeraBitsPerSecond(value : float<GiBps>) = Tbps.create(float value * 0.008589934592)
+        /// Converts the supplied Gibibytes Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<GiBps>) = Pbps.create(float value * 0.000008589934592)
+        /// Converts the supplied Gibibytes Per Second value to KiloBytes Per Second
+        static member toKiloBytesPerSecond(value : float<GiBps>) = kBps.create(float value * 1073741.824)
+        /// Converts the supplied Gibibytes Per Second value to MegaBytes Per Second
+        static member toMegaBytesPerSecond(value : float<GiBps>) = MBps.create(float value * 1073.741824)
+        /// Converts the supplied Gibibytes Per Second value to GigaBytes Per Second
+        static member toGigaBytesPerSecond(value : float<GiBps>) = GBps.create(float value * 1.073741824)
+        /// Converts the supplied Gibibytes Per Second value to TeraBytes Per Second
+        static member toTeraBytesPerSecond(value : float<GiBps>) = TBps.create(float value * 0.001073741824)
+        /// Converts the supplied Gibibytes Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<GiBps>) = PBps.create(float value * 0.000001073741824)
+        /// Converts the supplied Gibibytes Per Second value to Kibibits Per Second
+        static member toKibibitsPerSecond(value : float<GiBps>) = Kibitps.create(float value * 8388608.0)
+        /// Converts the supplied Gibibytes Per Second value to Mebibits Per Second
+        static member toMebibitsPerSecond(value : float<GiBps>) = Mibitps.create(float value * 8192.0)
+        /// Converts the supplied Gibibytes Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<GiBps>) = Gibitps.create(float value * 8.0)
+        /// Converts the supplied Gibibytes Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<GiBps>) = Tibitps.create(float value / 128.0)
+        /// Converts the supplied Gibibytes Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<GiBps>) = Pibitps.create(float value / 131072.0)
+        /// Converts the supplied Gibibytes Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<GiBps>) = KiBps.create(float value * 1048576.0)
+        /// Converts the supplied Gibibytes Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<GiBps>) = MiBps.create(float value * 1024.0)
+        /// Converts the supplied Gibibytes Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<GiBps>) = TiBps.create(float value / 1024.0)
+        /// Converts the supplied Gibibytes Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<GiBps>) = PiBps.create(float value / 1048576.0)
     and /// GigaBits Per Second (Gbps) units
         [<Measure>] Gbps =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Gbps> value
         /// Converts the supplied GigaBits Per Second value to Bits Per Second
-        static member toBitsPerSecond(value : float<Gbps>) = bps.create(float value * 1e+9)
+        static member toBitsPerSecond(value : float<Gbps>) = bps.create(float value * 1.0e+9)
         /// Converts the supplied GigaBits Per Second value to KiloBits Per Second
-        static member toKiloBitsPerSecond(value : float<Gbps>) = kbps.create(float value * 1e+6)
+        static member toKiloBitsPerSecond(value : float<Gbps>) = kbps.create(float value * 1.0e+6)
         /// Converts the supplied GigaBits Per Second value to MegaBits Per Second
         static member toMegaBitsPerSecond(value : float<Gbps>) = Mbps.create(float value * 1000.0)
         /// Converts the supplied GigaBits Per Second value to TeraBits Per Second
         static member toTeraBitsPerSecond(value : float<Gbps>) = Tbps.create(float value / 1000.0)
+        /// Converts the supplied GigaBits Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<Gbps>) = Pbps.create(float value / 1.0e+6)
         /// Converts the supplied GigaBits Per Second value to KiloBytes Per Second
         static member toKiloBytesPerSecond(value : float<Gbps>) = kBps.create(float value * 125000.0)
         /// Converts the supplied GigaBits Per Second value to MegaBytes Per Second
@@ -53,33 +161,71 @@ module DataTransferRate =
         static member toGigaBytesPerSecond(value : float<Gbps>) = GBps.create(float value / 8.0)
         /// Converts the supplied GigaBits Per Second value to TeraBytes Per Second
         static member toTeraBytesPerSecond(value : float<Gbps>) = TBps.create(float value / 8000.0)
+        /// Converts the supplied GigaBits Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<Gbps>) = PBps.create(float value / 8.0e+6)
         /// Converts the supplied GigaBits Per Second value to Kibibits Per Second
         static member toKibibitsPerSecond(value : float<Gbps>) = Kibitps.create(float value * 976562.5)
         /// Converts the supplied GigaBits Per Second value to Mebibits Per Second
-        static member toMebibitsPerSecond(value : float<Gbps>) = Mibit.create(float value * 953.67431640625)
+        static member toMebibitsPerSecond(value : float<Gbps>) = Mibitps.create(float value / 0.001048576)
+        /// Converts the supplied GigaBits Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<Gbps>) = Gibitps.create(float value / 1.073741824)
+        /// Converts the supplied GigaBits Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<Gbps>) = Tibitps.create(float value / 1099.511627776)
+        /// Converts the supplied GigaBits Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<Gbps>) = Pibitps.create(float value / 1125899.906842624)
+        /// Converts the supplied GigaBits Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<Gbps>) = KiBps.create(float value / 0.000008192)
+        /// Converts the supplied GigaBits Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<Gbps>) = MiBps.create(float value / 0.008388608)
+        /// Converts the supplied GigaBits Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<Gbps>) = GiBps.create(float value / 8.589934592)
+        /// Converts the supplied GigaBits Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<Gbps>) = TiBps.create(float value / 8796.093022208)
+        /// Converts the supplied GigaBits Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<Gbps>) = PiBps.create(float value / 9007199.254740992)
     and /// GigaBytes Per Second (GBps) units
         [<Measure>] GBps =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<GBps> value
         /// Converts the supplied GigaBytes Per Second value to Bits Per Second
-        static member toBitsPerSecond(value : float<GBps>) = bps.create(float value * 8e+9)
+        static member toBitsPerSecond(value : float<GBps>) = bps.create(float value * 8.0e+9)
         /// Converts the supplied GigaBytes Per Second value to KiloBits Per Second
-        static member toKiloBitsPerSecond(value : float<GBps>) = kbps.create(float value * 8e+6)
+        static member toKiloBitsPerSecond(value : float<GBps>) = kbps.create(float value * 8.0e+6)
         /// Converts the supplied GigaBytes Per Second value to MegaBits Per Second
         static member toMegaBitsPerSecond(value : float<GBps>) = Mbps.create(float value * 8000.0)
         /// Converts the supplied GigaBytes Per Second value to GigaBits Per Second
         static member toGigaBitsPerSecond(value : float<GBps>) = Gbps.create(float value * 8.0)
         /// Converts the supplied GigaBytes Per Second value to TeraBits Per Second
         static member toTeraBitsPerSecond(value : float<GBps>) = Tbps.create(float value / 125.0)
+        /// Converts the supplied GigaBytes Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<GBps>) = Pbps.create(float value / 125000.0)
         /// Converts the supplied GigaBytes Per Second value to KiloBytes Per Second
-        static member toKiloBytesPerSecond(value : float<GBps>) = kBps.create(float value * 1e+6)
+        static member toKiloBytesPerSecond(value : float<GBps>) = kBps.create(float value * 1.0e+6)
         /// Converts the supplied GigaBytes Per Second value to MegaBytes Per Second
         static member toMegaBytesPerSecond(value : float<GBps>) = MBps.create(float value * 1000.0)
         /// Converts the supplied GigaBytes Per Second value to TeraBytes Per Second
         static member toTeraBytesPerSecond(value : float<GBps>) = TBps.create(float value / 1000.0)
+        /// Converts the supplied GigaBytes Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<GBps>) = PBps.create(float value / 1.0e+6)
         /// Converts the supplied GigaBytes Per Second value to Kibibits Per Second
         static member toKibibitsPerSecond(value : float<GBps>) = Kibitps.create(float value * 7812500.0)
         /// Converts the supplied GigaBytes Per Second value to Mebibits Per Second
-        static member toMebibitsPerSecond(value : float<GBps>) = Mibit.create(float value * 7629.39)
+        static member toMebibitsPerSecond(value : float<GBps>) = Mibitps.create(float value / 0.000131072)
+        /// Converts the supplied GigaBytes Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<GBps>) = Gibitps.create(float value / 0.134217728)
+        /// Converts the supplied GigaBytes Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<GBps>) = Tibitps.create(float value / 137.438953472)
+        /// Converts the supplied GigaBytes Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<GBps>) = Pibitps.create(float value / 140737.488355328)
+        /// Converts the supplied GigaBytes Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<GBps>) = KiBps.create(float value / 0.000001024)
+        /// Converts the supplied GigaBytes Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<GBps>) = MiBps.create(float value / 0.001048576)
+        /// Converts the supplied GigaBytes Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<GBps>) = GiBps.create(float value / 1.073741824)
+        /// Converts the supplied GigaBytes Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<GBps>) = TiBps.create(float value / 1099.511627776)
+        /// Converts the supplied GigaBytes Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<GBps>) = PiBps.create(float value / 1125899.906842624)
     and /// Kibibits Per Second (Kibitps) units
         [<Measure>] Kibitps =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Kibitps> value
@@ -88,11 +234,13 @@ module DataTransferRate =
         /// Converts the supplied Kibibits Per Second value to KiloBits Per Second
         static member toKiloBitsPerSecond(value : float<Kibitps>) = kbps.create(float value * 1.024)
         /// Converts the supplied Kibibits Per Second value to MegaBits Per Second
-        static member toMegaBitsPerSecond(value : float<Kibitps>) = Mbps.create(float value / 976.563)
+        static member toMegaBitsPerSecond(value : float<Kibitps>) = Mbps.create(float value * 0.001024)
         /// Converts the supplied Kibibits Per Second value to GigaBits Per Second
         static member toGigaBitsPerSecond(value : float<Kibitps>) = Gbps.create(float value / 976562.5)
         /// Converts the supplied Kibibits Per Second value to TeraBits Per Second
         static member toTeraBitsPerSecond(value : float<Kibitps>) = Tbps.create(float value / 976562500.0)
+        /// Converts the supplied Kibibits Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<Kibitps>) = Pbps.create(float value / 976562500000.0)
         /// Converts the supplied Kibibits Per Second value to KiloBytes Per Second
         static member toKiloBytesPerSecond(value : float<Kibitps>) = kBps.create(float value / 7.8125)
         /// Converts the supplied Kibibits Per Second value to MegaBytes Per Second
@@ -101,8 +249,69 @@ module DataTransferRate =
         static member toGigaBytesPerSecond(value : float<Kibitps>) = GBps.create(float value / 7812500.0)
         /// Converts the supplied Kibibits Per Second value to TeraBytes Per Second
         static member toTeraBytesPerSecond(value : float<Kibitps>) = TBps.create(float value / 7812500000.0)
+        /// Converts the supplied Kibibits Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<Kibitps>) = PBps.create(float value / 7812500000000.0)
         /// Converts the supplied Kibibits Per Second value to Mebibits Per Second
-        static member toMebibitsPerSecond(value : float<Kibitps>) = Mibit.create(float value / 1024.0)
+        static member toMebibitsPerSecond(value : float<Kibitps>) = Mibitps.create(float value / 1024.0)
+        /// Converts the supplied Kibibits Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<Kibitps>) = Gibitps.create(float value / 1048576.0)
+        /// Converts the supplied Kibibits Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<Kibitps>) = Tibitps.create(float value / 1073741824.0)
+        /// Converts the supplied Kibibits Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<Kibitps>) = Pibitps.create(float value / 1099511627776.0)
+        /// Converts the supplied Kibibits Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<Kibitps>) = KiBps.create(float value / 8.0)
+        /// Converts the supplied Kibibits Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<Kibitps>) = MiBps.create(float value / 8192.0)
+        /// Converts the supplied Kibibits Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<Kibitps>) = GiBps.create(float value / 8388608.0)
+        /// Converts the supplied Kibibits Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<Kibitps>) = TiBps.create(float value / 8589934592.0)
+        /// Converts the supplied Kibibits Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<Kibitps>) = PiBps.create(float value / 8796093022208.0)
+    and /// Kibibytes Per Second (KiBps) units
+        [<Measure>] KiBps =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<KiBps> value
+        /// Converts the supplied Kibibytes Per Second value to Bits Per Second
+        static member toBitsPerSecond(value : float<KiBps>) = bps.create(float value * 8192.0)
+        /// Converts the supplied Kibibytes Per Second value to KiloBits Per Second
+        static member toKiloBitsPerSecond(value : float<KiBps>) = kbps.create(float value * 8.192)
+        /// Converts the supplied Kibibytes Per Second value to MegaBits Per Second
+        static member toMegaBitsPerSecond(value : float<KiBps>) = Mbps.create(float value * 0.008192)
+        /// Converts the supplied Kibibytes Per Second value to GigaBits Per Second
+        static member toGigaBitsPerSecond(value : float<KiBps>) = Gbps.create(float value * 0.000008192)
+        /// Converts the supplied Kibibytes Per Second value to TeraBits Per Second
+        static member toTeraBitsPerSecond(value : float<KiBps>) = Tbps.create(float value * 8.192e-9)
+        /// Converts the supplied Kibibytes Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<KiBps>) = Pbps.create(float value / 122070312500.0)
+        /// Converts the supplied Kibibytes Per Second value to KiloBytes Per Second
+        static member toKiloBytesPerSecond(value : float<KiBps>) = kBps.create(float value * 1.024)
+        /// Converts the supplied Kibibytes Per Second value to MegaBytes Per Second
+        static member toMegaBytesPerSecond(value : float<KiBps>) = MBps.create(float value * 0.001024)
+        /// Converts the supplied Kibibytes Per Second value to GigaBytes Per Second
+        static member toGigaBytesPerSecond(value : float<KiBps>) = GBps.create(float value * 0.000001024)
+        /// Converts the supplied Kibibytes Per Second value to TeraBytes Per Second
+        static member toTeraBytesPerSecond(value : float<KiBps>) = TBps.create(float value / 976562500.0)
+        /// Converts the supplied Kibibytes Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<KiBps>) = PBps.create(float value / 976562500000.0)
+        /// Converts the supplied Kibibytes Per Second value to Kibibits Per Second
+        static member toKibibitsPerSecond(value : float<KiBps>) = Kibitps.create(float value * 8.0)
+        /// Converts the supplied Kibibytes Per Second value to Mebibits Per Second
+        static member toMebibitsPerSecond(value : float<KiBps>) = Mibitps.create(float value / 128.0)
+        /// Converts the supplied Kibibytes Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<KiBps>) = Gibitps.create(float value / 131072.0)
+        /// Converts the supplied Kibibytes Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<KiBps>) = Tibitps.create(float value / 134217728.0)
+        /// Converts the supplied Kibibytes Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<KiBps>) = Pibitps.create(float value / 137438953472.0)
+        /// Converts the supplied Kibibytes Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<KiBps>) = MiBps.create(float value / 1024.0)
+        /// Converts the supplied Kibibytes Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<KiBps>) = GiBps.create(float value / 1048576.0)
+        /// Converts the supplied Kibibytes Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<KiBps>) = TiBps.create(float value / 1073741824.0)
+        /// Converts the supplied Kibibytes Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<KiBps>) = PiBps.create(float value / 1099511627776.0)
     and /// KiloBits Per Second (kbps) units
         [<Measure>] kbps =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<kbps> value
@@ -111,21 +320,41 @@ module DataTransferRate =
         /// Converts the supplied KiloBits Per Second value to MegaBits Per Second
         static member toMegaBitsPerSecond(value : float<kbps>) = Mbps.create(float value / 1000.0)
         /// Converts the supplied KiloBits Per Second value to GigaBits Per Second
-        static member toGigaBitsPerSecond(value : float<kbps>) = Gbps.create(float value / 1e+6)
+        static member toGigaBitsPerSecond(value : float<kbps>) = Gbps.create(float value / 1.0e+6)
         /// Converts the supplied KiloBits Per Second value to TeraBits Per Second
-        static member toTeraBitsPerSecond(value : float<kbps>) = Tbps.create(float value / 1e+9)
+        static member toTeraBitsPerSecond(value : float<kbps>) = Tbps.create(float value / 1.0e+9)
+        /// Converts the supplied KiloBits Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<kbps>) = Pbps.create(float value / 1.0e+12)
         /// Converts the supplied KiloBits Per Second value to KiloBytes Per Second
         static member toKiloBytesPerSecond(value : float<kbps>) = kBps.create(float value / 8.0)
         /// Converts the supplied KiloBits Per Second value to MegaBytes Per Second
         static member toMegaBytesPerSecond(value : float<kbps>) = MBps.create(float value / 8000.0)
         /// Converts the supplied KiloBits Per Second value to GigaBytes Per Second
-        static member toGigaBytesPerSecond(value : float<kbps>) = GBps.create(float value / 8e+6)
+        static member toGigaBytesPerSecond(value : float<kbps>) = GBps.create(float value / 8.0e+6)
         /// Converts the supplied KiloBits Per Second value to TeraBytes Per Second
-        static member toTeraBytesPerSecond(value : float<kbps>) = TBps.create(float value / 8e+9)
+        static member toTeraBytesPerSecond(value : float<kbps>) = TBps.create(float value / 8.0e+9)
+        /// Converts the supplied KiloBits Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<kbps>) = PBps.create(float value / 8.0e+12)
         /// Converts the supplied KiloBits Per Second value to Kibibits Per Second
         static member toKibibitsPerSecond(value : float<kbps>) = Kibitps.create(float value / 1.024)
         /// Converts the supplied KiloBits Per Second value to Mebibits Per Second
-        static member toMebibitsPerSecond(value : float<kbps>) = Mibit.create(float value / 1048.58)
+        static member toMebibitsPerSecond(value : float<kbps>) = Mibitps.create(float value / 1048.576)
+        /// Converts the supplied KiloBits Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<kbps>) = Gibitps.create(float value / 1073741.824)
+        /// Converts the supplied KiloBits Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<kbps>) = Tibitps.create(float value / 1099511627.776)
+        /// Converts the supplied KiloBits Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<kbps>) = Pibitps.create(float value / 1125899906842.624)
+        /// Converts the supplied KiloBits Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<kbps>) = KiBps.create(float value / 8.192)
+        /// Converts the supplied KiloBits Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<kbps>) = MiBps.create(float value / 8388.608)
+        /// Converts the supplied KiloBits Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<kbps>) = GiBps.create(float value / 8589934.592)
+        /// Converts the supplied KiloBits Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<kbps>) = TiBps.create(float value / 8796093022.208)
+        /// Converts the supplied KiloBits Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<kbps>) = PiBps.create(float value / 9007199254740.992)
     and /// KiloBytes Per Second (kBps) units
         [<Measure>] kBps =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<kBps> value
@@ -139,50 +368,135 @@ module DataTransferRate =
         static member toGigaBitsPerSecond(value : float<kBps>) = Gbps.create(float value / 125000.0)
         /// Converts the supplied KiloBytes Per Second value to TeraBits Per Second
         static member toTeraBitsPerSecond(value : float<kBps>) = Tbps.create(float value / 1.25e+8)
+        /// Converts the supplied KiloBytes Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<kBps>) = Pbps.create(float value / 1.25e+11)
         /// Converts the supplied KiloBytes Per Second value to MegaBytes Per Second
         static member toMegaBytesPerSecond(value : float<kBps>) = MBps.create(float value / 1000.0)
         /// Converts the supplied KiloBytes Per Second value to GigaBytes Per Second
-        static member toGigaBytesPerSecond(value : float<kBps>) = GBps.create(float value / 1e+6)
+        static member toGigaBytesPerSecond(value : float<kBps>) = GBps.create(float value / 1.0e+6)
         /// Converts the supplied KiloBytes Per Second value to TeraBytes Per Second
-        static member toTeraBytesPerSecond(value : float<kBps>) = TBps.create(float value / 1e+9)
+        static member toTeraBytesPerSecond(value : float<kBps>) = TBps.create(float value / 1.0e+9)
+        /// Converts the supplied KiloBytes Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<kBps>) = PBps.create(float value / 1.0e+12)
         /// Converts the supplied KiloBytes Per Second value to Kibibits Per Second
         static member toKibibitsPerSecond(value : float<kBps>) = Kibitps.create(float value * 7.8125)
         /// Converts the supplied KiloBytes Per Second value to Mebibits Per Second
-        static member toMebibitsPerSecond(value : float<kBps>) = Mibit.create(float value * 0.00762939)
-    and /// Mebibits Per Second (Mibit) units
-        [<Measure>] Mibit =
-        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Mibit> value
+        static member toMebibitsPerSecond(value : float<kBps>) = Mibitps.create(float value / 131.072)
+        /// Converts the supplied KiloBytes Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<kBps>) = Gibitps.create(float value / 134217.728)
+        /// Converts the supplied KiloBytes Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<kBps>) = Tibitps.create(float value / 137438953.472)
+        /// Converts the supplied KiloBytes Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<kBps>) = Pibitps.create(float value / 140737488355.328)
+        /// Converts the supplied KiloBytes Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<kBps>) = KiBps.create(float value / 1.024)
+        /// Converts the supplied KiloBytes Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<kBps>) = MiBps.create(float value / 1048.576)
+        /// Converts the supplied KiloBytes Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<kBps>) = GiBps.create(float value / 1073741.824)
+        /// Converts the supplied KiloBytes Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<kBps>) = TiBps.create(float value / 1099511627.776)
+        /// Converts the supplied KiloBytes Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<kBps>) = PiBps.create(float value / 1125899906842.624)
+    and /// Mebibits Per Second (Mibitps) units
+        [<Measure>] Mibitps =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Mibitps> value
         /// Converts the supplied Mebibits Per Second value to Bits Per Second
-        static member toBitsPerSecond(value : float<Mibit>) = bps.create(float value * 1048576.0)
+        static member toBitsPerSecond(value : float<Mibitps>) = bps.create(float value * 1048576.0)
         /// Converts the supplied Mebibits Per Second value to KiloBits Per Second
-        static member toKiloBitsPerSecond(value : float<Mibit>) = kbps.create(float value * 1048.58)
+        static member toKiloBitsPerSecond(value : float<Mibitps>) = kbps.create(float value * 1048.576)
         /// Converts the supplied Mebibits Per Second value to MegaBits Per Second
-        static member toMegaBitsPerSecond(value : float<Mibit>) = Mbps.create(float value * 1.04858)
+        static member toMegaBitsPerSecond(value : float<Mibitps>) = Mbps.create(float value * 1.048576)
         /// Converts the supplied Mebibits Per Second value to GigaBits Per Second
-        static member toGigaBitsPerSecond(value : float<Mibit>) = Gbps.create(float value / 953.67431640625)
+        static member toGigaBitsPerSecond(value : float<Mibitps>) = Gbps.create(float value * 0.001048576)
         /// Converts the supplied Mebibits Per Second value to TeraBits Per Second
-        static member toTeraBitsPerSecond(value : float<Mibit>) = Tbps.create(float value / 953674.0)
+        static member toTeraBitsPerSecond(value : float<Mibitps>) = Tbps.create(float value * 0.000001048576)
+        /// Converts the supplied Mebibits Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<Mibitps>) = Pbps.create(float value * 1.048576e-9)
         /// Converts the supplied Mebibits Per Second value to KiloBytes Per Second
-        static member toKiloBytesPerSecond(value : float<Mibit>) = kBps.create(float value / 0.00762939)
+        static member toKiloBytesPerSecond(value : float<Mibitps>) = kBps.create(float value * 131.072)
         /// Converts the supplied Mebibits Per Second value to MegaBytes Per Second
-        static member toMegaBytesPerSecond(value : float<Mibit>) = MBps.create(float value / 7.62939)
+        static member toMegaBytesPerSecond(value : float<Mibitps>) = MBps.create(float value * 0.131072)
         /// Converts the supplied Mebibits Per Second value to GigaBytes Per Second
-        static member toGigaBytesPerSecond(value : float<Mibit>) = GBps.create(float value / 7629.39)
+        static member toGigaBytesPerSecond(value : float<Mibitps>) = GBps.create(float value * 0.000131072)
         /// Converts the supplied Mebibits Per Second value to TeraBytes Per Second
-        static member toTeraBytesPerSecond(value : float<Mibit>) = TBps.create(float value * 0.000000131072)
+        static member toTeraBytesPerSecond(value : float<Mibitps>) = TBps.create(float value * 1.31072e-7)
+        /// Converts the supplied Mebibits Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<Mibitps>) = PBps.create(float value * 1.31072e-10)
         /// Converts the supplied Mebibits Per Second value to Kibibits Per Second
-        static member toKibibitsPerSecond(value : float<Mibit>) = Kibitps.create(float value * 1024.0)
+        static member toKibibitsPerSecond(value : float<Mibitps>) = Kibitps.create(float value * 1024.0)
+        /// Converts the supplied Mebibits Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<Mibitps>) = Gibitps.create(float value / 1024.0)
+        /// Converts the supplied Mebibits Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<Mibitps>) = Tibitps.create(float value / 1048576.0)
+        /// Converts the supplied Mebibits Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<Mibitps>) = Pibitps.create(float value / 1073741824.0)
+        /// Converts the supplied Mebibits Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<Mibitps>) = KiBps.create(float value * 128.0)
+        /// Converts the supplied Mebibits Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<Mibitps>) = MiBps.create(float value / 8.0)
+        /// Converts the supplied Mebibits Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<Mibitps>) = GiBps.create(float value / 8192.0)
+        /// Converts the supplied Mebibits Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<Mibitps>) = TiBps.create(float value / 8388608.0)
+        /// Converts the supplied Mebibits Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<Mibitps>) = PiBps.create(float value / 8589934592.0)
+    and /// Mebibytes Per Second (MiBps) units
+        [<Measure>] MiBps =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<MiBps> value
+        /// Converts the supplied Mebibytes Per Second value to Bits Per Second
+        static member toBitsPerSecond(value : float<MiBps>) = bps.create(float value * 8388608.0)
+        /// Converts the supplied Mebibytes Per Second value to KiloBits Per Second
+        static member toKiloBitsPerSecond(value : float<MiBps>) = kbps.create(float value * 8388.608)
+        /// Converts the supplied Mebibytes Per Second value to MegaBits Per Second
+        static member toMegaBitsPerSecond(value : float<MiBps>) = Mbps.create(float value * 8.388608)
+        /// Converts the supplied Mebibytes Per Second value to GigaBits Per Second
+        static member toGigaBitsPerSecond(value : float<MiBps>) = Gbps.create(float value * 0.008388608)
+        /// Converts the supplied Mebibytes Per Second value to TeraBits Per Second
+        static member toTeraBitsPerSecond(value : float<MiBps>) = Tbps.create(float value * 0.000008388608)
+        /// Converts the supplied Mebibytes Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<MiBps>) = Pbps.create(float value * 8.388608e-9)
+        /// Converts the supplied Mebibytes Per Second value to KiloBytes Per Second
+        static member toKiloBytesPerSecond(value : float<MiBps>) = kBps.create(float value * 1048.576)
+        /// Converts the supplied Mebibytes Per Second value to MegaBytes Per Second
+        static member toMegaBytesPerSecond(value : float<MiBps>) = MBps.create(float value * 1.048576)
+        /// Converts the supplied Mebibytes Per Second value to GigaBytes Per Second
+        static member toGigaBytesPerSecond(value : float<MiBps>) = GBps.create(float value * 0.001048576)
+        /// Converts the supplied Mebibytes Per Second value to TeraBytes Per Second
+        static member toTeraBytesPerSecond(value : float<MiBps>) = TBps.create(float value * 0.000001048576)
+        /// Converts the supplied Mebibytes Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<MiBps>) = PBps.create(float value * 1.048576e-9)
+        /// Converts the supplied Mebibytes Per Second value to Kibibits Per Second
+        static member toKibibitsPerSecond(value : float<MiBps>) = Kibitps.create(float value * 8192.0)
+        /// Converts the supplied Mebibytes Per Second value to Mebibits Per Second
+        static member toMebibitsPerSecond(value : float<MiBps>) = Mibitps.create(float value * 8.0)
+        /// Converts the supplied Mebibytes Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<MiBps>) = Gibitps.create(float value / 128.0)
+        /// Converts the supplied Mebibytes Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<MiBps>) = Tibitps.create(float value / 131072.0)
+        /// Converts the supplied Mebibytes Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<MiBps>) = Pibitps.create(float value / 134217728.0)
+        /// Converts the supplied Mebibytes Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<MiBps>) = KiBps.create(float value * 1024.0)
+        /// Converts the supplied Mebibytes Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<MiBps>) = GiBps.create(float value / 1024.0)
+        /// Converts the supplied Mebibytes Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<MiBps>) = TiBps.create(float value / 1048576.0)
+        /// Converts the supplied Mebibytes Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<MiBps>) = PiBps.create(float value / 1073741824.0)
     and /// MegaBits Per Second (Mbps) units
         [<Measure>] Mbps =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Mbps> value
         /// Converts the supplied MegaBits Per Second value to Bits Per Second
-        static member toBitsPerSecond(value : float<Mbps>) = bps.create(float value * 1e+6)
+        static member toBitsPerSecond(value : float<Mbps>) = bps.create(float value * 1.0e+6)
         /// Converts the supplied MegaBits Per Second value to KiloBits Per Second
         static member toKiloBitsPerSecond(value : float<Mbps>) = kbps.create(float value * 1000.0)
         /// Converts the supplied MegaBits Per Second value to GigaBits Per Second
         static member toGigaBitsPerSecond(value : float<Mbps>) = Gbps.create(float value / 1000.0)
         /// Converts the supplied MegaBits Per Second value to TeraBits Per Second
-        static member toTeraBitsPerSecond(value : float<Mbps>) = Tbps.create(float value / 1e+6)
+        static member toTeraBitsPerSecond(value : float<Mbps>) = Tbps.create(float value / 1.0e+6)
+        /// Converts the supplied MegaBits Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<Mbps>) = Pbps.create(float value / 1.0e+9)
         /// Converts the supplied MegaBits Per Second value to KiloBytes Per Second
         static member toKiloBytesPerSecond(value : float<Mbps>) = kBps.create(float value * 125.0)
         /// Converts the supplied MegaBits Per Second value to MegaBytes Per Second
@@ -190,16 +504,34 @@ module DataTransferRate =
         /// Converts the supplied MegaBits Per Second value to GigaBytes Per Second
         static member toGigaBytesPerSecond(value : float<Mbps>) = GBps.create(float value / 8000.0)
         /// Converts the supplied MegaBits Per Second value to TeraBytes Per Second
-        static member toTeraBytesPerSecond(value : float<Mbps>) = TBps.create(float value / 8e+6)
+        static member toTeraBytesPerSecond(value : float<Mbps>) = TBps.create(float value / 8.0e+6)
+        /// Converts the supplied MegaBits Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<Mbps>) = PBps.create(float value / 8.0e+9)
         /// Converts the supplied MegaBits Per Second value to Kibibits Per Second
-        static member toKibibitsPerSecond(value : float<Mbps>) = Kibitps.create(float value * 976.563)
+        static member toKibibitsPerSecond(value : float<Mbps>) = Kibitps.create(float value / 0.001024)
         /// Converts the supplied MegaBits Per Second value to Mebibits Per Second
-        static member toMebibitsPerSecond(value : float<Mbps>) = Mibit.create(float value / 1.04858)
+        static member toMebibitsPerSecond(value : float<Mbps>) = Mibitps.create(float value / 1.048576)
+        /// Converts the supplied MegaBits Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<Mbps>) = Gibitps.create(float value / 1073.741824)
+        /// Converts the supplied MegaBits Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<Mbps>) = Tibitps.create(float value / 1099511.627776)
+        /// Converts the supplied MegaBits Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<Mbps>) = Pibitps.create(float value / 1125899906.842624)
+        /// Converts the supplied MegaBits Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<Mbps>) = KiBps.create(float value / 0.008192)
+        /// Converts the supplied MegaBits Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<Mbps>) = MiBps.create(float value / 8.388608)
+        /// Converts the supplied MegaBits Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<Mbps>) = GiBps.create(float value / 8589.934592)
+        /// Converts the supplied MegaBits Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<Mbps>) = TiBps.create(float value / 8796093.022208)
+        /// Converts the supplied MegaBits Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<Mbps>) = PiBps.create(float value / 9007199254.740992)
     and /// MegaBytes Per Second (MBps) units
         [<Measure>] MBps =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<MBps> value
         /// Converts the supplied MegaBytes Per Second value to Bits Per Second
-        static member toBitsPerSecond(value : float<MBps>) = bps.create(float value * 8e+6)
+        static member toBitsPerSecond(value : float<MBps>) = bps.create(float value * 8.0e+6)
         /// Converts the supplied MegaBytes Per Second value to KiloBits Per Second
         static member toKiloBitsPerSecond(value : float<MBps>) = kbps.create(float value * 8000.0)
         /// Converts the supplied MegaBytes Per Second value to MegaBits Per Second
@@ -208,27 +540,307 @@ module DataTransferRate =
         static member toGigaBitsPerSecond(value : float<MBps>) = Gbps.create(float value / 125.0)
         /// Converts the supplied MegaBytes Per Second value to TeraBits Per Second
         static member toTeraBitsPerSecond(value : float<MBps>) = Tbps.create(float value / 125000.0)
+        /// Converts the supplied MegaBytes Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<MBps>) = Pbps.create(float value / 1.25e+8)
         /// Converts the supplied MegaBytes Per Second value to KiloBytes Per Second
         static member toKiloBytesPerSecond(value : float<MBps>) = kBps.create(float value * 1000.0)
         /// Converts the supplied MegaBytes Per Second value to GigaBytes Per Second
         static member toGigaBytesPerSecond(value : float<MBps>) = GBps.create(float value / 1000.0)
         /// Converts the supplied MegaBytes Per Second value to TeraBytes Per Second
-        static member toTeraBytesPerSecond(value : float<MBps>) = TBps.create(float value / 1e+6)
+        static member toTeraBytesPerSecond(value : float<MBps>) = TBps.create(float value / 1.0e+6)
+        /// Converts the supplied MegaBytes Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<MBps>) = PBps.create(float value / 1.0e+9)
         /// Converts the supplied MegaBytes Per Second value to Kibibits Per Second
         static member toKibibitsPerSecond(value : float<MBps>) = Kibitps.create(float value * 7812.5)
         /// Converts the supplied MegaBytes Per Second value to Mebibits Per Second
-        static member toMebibitsPerSecond(value : float<MBps>) = Mibit.create(float value * 7.62939)
+        static member toMebibitsPerSecond(value : float<MBps>) = Mibitps.create(float value / 0.131072)
+        /// Converts the supplied MegaBytes Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<MBps>) = Gibitps.create(float value / 134.217728)
+        /// Converts the supplied MegaBytes Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<MBps>) = Tibitps.create(float value / 137438.953472)
+        /// Converts the supplied MegaBytes Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<MBps>) = Pibitps.create(float value / 140737488.355328)
+        /// Converts the supplied MegaBytes Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<MBps>) = KiBps.create(float value / 0.001024)
+        /// Converts the supplied MegaBytes Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<MBps>) = MiBps.create(float value / 1.048576)
+        /// Converts the supplied MegaBytes Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<MBps>) = GiBps.create(float value / 1073.741824)
+        /// Converts the supplied MegaBytes Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<MBps>) = TiBps.create(float value / 1099511.627776)
+        /// Converts the supplied MegaBytes Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<MBps>) = PiBps.create(float value / 1125899906.842624)
+    and /// Pebibits Per Second (Pibitps) units
+        [<Measure>] Pibitps =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Pibitps> value
+        /// Converts the supplied Pebibits Per Second value to Bits Per Second
+        static member toBitsPerSecond(value : float<Pibitps>) = bps.create(float value * 1125899906842624.0)
+        /// Converts the supplied Pebibits Per Second value to KiloBits Per Second
+        static member toKiloBitsPerSecond(value : float<Pibitps>) = kbps.create(float value * 1125899906842.624)
+        /// Converts the supplied Pebibits Per Second value to MegaBits Per Second
+        static member toMegaBitsPerSecond(value : float<Pibitps>) = Mbps.create(float value * 1125899906.842624)
+        /// Converts the supplied Pebibits Per Second value to GigaBits Per Second
+        static member toGigaBitsPerSecond(value : float<Pibitps>) = Gbps.create(float value * 1125899.906842624)
+        /// Converts the supplied Pebibits Per Second value to TeraBits Per Second
+        static member toTeraBitsPerSecond(value : float<Pibitps>) = Tbps.create(float value * 1125.899906842624)
+        /// Converts the supplied Pebibits Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<Pibitps>) = Pbps.create(float value * 1.125899906842624)
+        /// Converts the supplied Pebibits Per Second value to KiloBytes Per Second
+        static member toKiloBytesPerSecond(value : float<Pibitps>) = kBps.create(float value * 140737488355.328)
+        /// Converts the supplied Pebibits Per Second value to MegaBytes Per Second
+        static member toMegaBytesPerSecond(value : float<Pibitps>) = MBps.create(float value * 140737488.355328)
+        /// Converts the supplied Pebibits Per Second value to GigaBytes Per Second
+        static member toGigaBytesPerSecond(value : float<Pibitps>) = GBps.create(float value * 140737.488355328)
+        /// Converts the supplied Pebibits Per Second value to TeraBytes Per Second
+        static member toTeraBytesPerSecond(value : float<Pibitps>) = TBps.create(float value * 140.737488355328)
+        /// Converts the supplied Pebibits Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<Pibitps>) = PBps.create(float value * 0.140737488355328)
+        /// Converts the supplied Pebibits Per Second value to Kibibits Per Second
+        static member toKibibitsPerSecond(value : float<Pibitps>) = Kibitps.create(float value * 1099511627776.0)
+        /// Converts the supplied Pebibits Per Second value to Mebibits Per Second
+        static member toMebibitsPerSecond(value : float<Pibitps>) = Mibitps.create(float value * 1073741824.0)
+        /// Converts the supplied Pebibits Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<Pibitps>) = Gibitps.create(float value * 1048576.0)
+        /// Converts the supplied Pebibits Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<Pibitps>) = Tibitps.create(float value * 1024.0)
+        /// Converts the supplied Pebibits Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<Pibitps>) = KiBps.create(float value * 137438953472.0)
+        /// Converts the supplied Pebibits Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<Pibitps>) = MiBps.create(float value * 134217728.0)
+        /// Converts the supplied Pebibits Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<Pibitps>) = GiBps.create(float value * 131072.0)
+        /// Converts the supplied Pebibits Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<Pibitps>) = TiBps.create(float value * 128.0)
+        /// Converts the supplied Pebibits Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<Pibitps>) = PiBps.create(float value / 8.0)
+    and /// Pebibytes Per Second (PiBps) units
+        [<Measure>] PiBps =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<PiBps> value
+        /// Converts the supplied Pebibytes Per Second value to Bits Per Second
+        static member toBitsPerSecond(value : float<PiBps>) = bps.create(float value * 9007199254740992.0)
+        /// Converts the supplied Pebibytes Per Second value to KiloBits Per Second
+        static member toKiloBitsPerSecond(value : float<PiBps>) = kbps.create(float value * 9007199254740.992)
+        /// Converts the supplied Pebibytes Per Second value to MegaBits Per Second
+        static member toMegaBitsPerSecond(value : float<PiBps>) = Mbps.create(float value * 9007199254.740992)
+        /// Converts the supplied Pebibytes Per Second value to GigaBits Per Second
+        static member toGigaBitsPerSecond(value : float<PiBps>) = Gbps.create(float value * 9007199.254740992)
+        /// Converts the supplied Pebibytes Per Second value to TeraBits Per Second
+        static member toTeraBitsPerSecond(value : float<PiBps>) = Tbps.create(float value * 9007.199254740992)
+        /// Converts the supplied Pebibytes Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<PiBps>) = Pbps.create(float value * 9.007199254740992)
+        /// Converts the supplied Pebibytes Per Second value to KiloBytes Per Second
+        static member toKiloBytesPerSecond(value : float<PiBps>) = kBps.create(float value * 1125899906842.624)
+        /// Converts the supplied Pebibytes Per Second value to MegaBytes Per Second
+        static member toMegaBytesPerSecond(value : float<PiBps>) = MBps.create(float value * 1125899906.842624)
+        /// Converts the supplied Pebibytes Per Second value to GigaBytes Per Second
+        static member toGigaBytesPerSecond(value : float<PiBps>) = GBps.create(float value * 1125899.906842624)
+        /// Converts the supplied Pebibytes Per Second value to TeraBytes Per Second
+        static member toTeraBytesPerSecond(value : float<PiBps>) = TBps.create(float value * 1125.899906842624)
+        /// Converts the supplied Pebibytes Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<PiBps>) = PBps.create(float value * 1.125899906842624)
+        /// Converts the supplied Pebibytes Per Second value to Kibibits Per Second
+        static member toKibibitsPerSecond(value : float<PiBps>) = Kibitps.create(float value * 8796093022208.0)
+        /// Converts the supplied Pebibytes Per Second value to Mebibits Per Second
+        static member toMebibitsPerSecond(value : float<PiBps>) = Mibitps.create(float value * 8589934592.0)
+        /// Converts the supplied Pebibytes Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<PiBps>) = Gibitps.create(float value * 8388608.0)
+        /// Converts the supplied Pebibytes Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<PiBps>) = Tibitps.create(float value * 8192.0)
+        /// Converts the supplied Pebibytes Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<PiBps>) = Pibitps.create(float value * 8.0)
+        /// Converts the supplied Pebibytes Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<PiBps>) = KiBps.create(float value * 1099511627776.0)
+        /// Converts the supplied Pebibytes Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<PiBps>) = MiBps.create(float value * 1073741824.0)
+        /// Converts the supplied Pebibytes Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<PiBps>) = GiBps.create(float value * 1048576.0)
+        /// Converts the supplied Pebibytes Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<PiBps>) = TiBps.create(float value * 1024.0)
+    and /// PetaBits Per Second (Pbps) units
+        [<Measure>] Pbps =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Pbps> value
+        /// Converts the supplied PetaBits Per Second value to Bits Per Second
+        static member toBitsPerSecond(value : float<Pbps>) = bps.create(float value * 1.0e+15)
+        /// Converts the supplied PetaBits Per Second value to KiloBits Per Second
+        static member toKiloBitsPerSecond(value : float<Pbps>) = kbps.create(float value * 1.0e+12)
+        /// Converts the supplied PetaBits Per Second value to MegaBits Per Second
+        static member toMegaBitsPerSecond(value : float<Pbps>) = Mbps.create(float value * 1.0e+9)
+        /// Converts the supplied PetaBits Per Second value to GigaBits Per Second
+        static member toGigaBitsPerSecond(value : float<Pbps>) = Gbps.create(float value * 1.0e+6)
+        /// Converts the supplied PetaBits Per Second value to TeraBits Per Second
+        static member toTeraBitsPerSecond(value : float<Pbps>) = Tbps.create(float value * 1000.0)
+        /// Converts the supplied PetaBits Per Second value to KiloBytes Per Second
+        static member toKiloBytesPerSecond(value : float<Pbps>) = kBps.create(float value * 1.25e+11)
+        /// Converts the supplied PetaBits Per Second value to MegaBytes Per Second
+        static member toMegaBytesPerSecond(value : float<Pbps>) = MBps.create(float value * 1.25e+8)
+        /// Converts the supplied PetaBits Per Second value to GigaBytes Per Second
+        static member toGigaBytesPerSecond(value : float<Pbps>) = GBps.create(float value * 125000.0)
+        /// Converts the supplied PetaBits Per Second value to TeraBytes Per Second
+        static member toTeraBytesPerSecond(value : float<Pbps>) = TBps.create(float value * 125.0)
+        /// Converts the supplied PetaBits Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<Pbps>) = PBps.create(float value / 8.0)
+        /// Converts the supplied PetaBits Per Second value to Kibibits Per Second
+        static member toKibibitsPerSecond(value : float<Pbps>) = Kibitps.create(float value * 976562500000.0)
+        /// Converts the supplied PetaBits Per Second value to Mebibits Per Second
+        static member toMebibitsPerSecond(value : float<Pbps>) = Mibitps.create(float value / 1.048576e-9)
+        /// Converts the supplied PetaBits Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<Pbps>) = Gibitps.create(float value / 0.000001073741824)
+        /// Converts the supplied PetaBits Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<Pbps>) = Tibitps.create(float value / 0.001099511627776)
+        /// Converts the supplied PetaBits Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<Pbps>) = Pibitps.create(float value / 1.125899906842624)
+        /// Converts the supplied PetaBits Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<Pbps>) = KiBps.create(float value * 122070312500.0)
+        /// Converts the supplied PetaBits Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<Pbps>) = MiBps.create(float value / 8.388608e-9)
+        /// Converts the supplied PetaBits Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<Pbps>) = GiBps.create(float value / 0.000008589934592)
+        /// Converts the supplied PetaBits Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<Pbps>) = TiBps.create(float value / 0.008796093022208)
+        /// Converts the supplied PetaBits Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<Pbps>) = PiBps.create(float value / 9.007199254740992)
+    and /// PetaBytes Per Second (PBps) units
+        [<Measure>] PBps =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<PBps> value
+        /// Converts the supplied PetaBytes Per Second value to Bits Per Second
+        static member toBitsPerSecond(value : float<PBps>) = bps.create(float value * 8.0e+15)
+        /// Converts the supplied PetaBytes Per Second value to KiloBits Per Second
+        static member toKiloBitsPerSecond(value : float<PBps>) = kbps.create(float value * 8.0e+12)
+        /// Converts the supplied PetaBytes Per Second value to MegaBits Per Second
+        static member toMegaBitsPerSecond(value : float<PBps>) = Mbps.create(float value * 8.0e+9)
+        /// Converts the supplied PetaBytes Per Second value to GigaBits Per Second
+        static member toGigaBitsPerSecond(value : float<PBps>) = Gbps.create(float value * 8.0e+6)
+        /// Converts the supplied PetaBytes Per Second value to TeraBits Per Second
+        static member toTeraBitsPerSecond(value : float<PBps>) = Tbps.create(float value * 8000.0)
+        /// Converts the supplied PetaBytes Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<PBps>) = Pbps.create(float value * 8.0)
+        /// Converts the supplied PetaBytes Per Second value to KiloBytes Per Second
+        static member toKiloBytesPerSecond(value : float<PBps>) = kBps.create(float value * 1.0e+12)
+        /// Converts the supplied PetaBytes Per Second value to MegaBytes Per Second
+        static member toMegaBytesPerSecond(value : float<PBps>) = MBps.create(float value * 1.0e+9)
+        /// Converts the supplied PetaBytes Per Second value to GigaBytes Per Second
+        static member toGigaBytesPerSecond(value : float<PBps>) = GBps.create(float value * 1.0e+6)
+        /// Converts the supplied PetaBytes Per Second value to TeraBytes Per Second
+        static member toTeraBytesPerSecond(value : float<PBps>) = TBps.create(float value * 1000.0)
+        /// Converts the supplied PetaBytes Per Second value to Kibibits Per Second
+        static member toKibibitsPerSecond(value : float<PBps>) = Kibitps.create(float value * 7812500000000.0)
+        /// Converts the supplied PetaBytes Per Second value to Mebibits Per Second
+        static member toMebibitsPerSecond(value : float<PBps>) = Mibitps.create(float value / 1.31072e-10)
+        /// Converts the supplied PetaBytes Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<PBps>) = Gibitps.create(float value / 1.34217728e-7)
+        /// Converts the supplied PetaBytes Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<PBps>) = Tibitps.create(float value / 0.000137438953472)
+        /// Converts the supplied PetaBytes Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<PBps>) = Pibitps.create(float value / 0.140737488355328)
+        /// Converts the supplied PetaBytes Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<PBps>) = KiBps.create(float value * 976562500000.0)
+        /// Converts the supplied PetaBytes Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<PBps>) = MiBps.create(float value / 1.048576e-9)
+        /// Converts the supplied PetaBytes Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<PBps>) = GiBps.create(float value / 0.000001073741824)
+        /// Converts the supplied PetaBytes Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<PBps>) = TiBps.create(float value / 0.001099511627776)
+        /// Converts the supplied PetaBytes Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<PBps>) = PiBps.create(float value / 1.125899906842624)
+    and /// Tebibits Per Second (Tibitps) units
+        [<Measure>] Tibitps =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Tibitps> value
+        /// Converts the supplied Tebibits Per Second value to Bits Per Second
+        static member toBitsPerSecond(value : float<Tibitps>) = bps.create(float value * 1099511627776.0)
+        /// Converts the supplied Tebibits Per Second value to KiloBits Per Second
+        static member toKiloBitsPerSecond(value : float<Tibitps>) = kbps.create(float value * 1099511627.776)
+        /// Converts the supplied Tebibits Per Second value to MegaBits Per Second
+        static member toMegaBitsPerSecond(value : float<Tibitps>) = Mbps.create(float value * 1099511.627776)
+        /// Converts the supplied Tebibits Per Second value to GigaBits Per Second
+        static member toGigaBitsPerSecond(value : float<Tibitps>) = Gbps.create(float value * 1099.511627776)
+        /// Converts the supplied Tebibits Per Second value to TeraBits Per Second
+        static member toTeraBitsPerSecond(value : float<Tibitps>) = Tbps.create(float value * 1.099511627776)
+        /// Converts the supplied Tebibits Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<Tibitps>) = Pbps.create(float value * 0.001099511627776)
+        /// Converts the supplied Tebibits Per Second value to KiloBytes Per Second
+        static member toKiloBytesPerSecond(value : float<Tibitps>) = kBps.create(float value * 137438953.472)
+        /// Converts the supplied Tebibits Per Second value to MegaBytes Per Second
+        static member toMegaBytesPerSecond(value : float<Tibitps>) = MBps.create(float value * 137438.953472)
+        /// Converts the supplied Tebibits Per Second value to GigaBytes Per Second
+        static member toGigaBytesPerSecond(value : float<Tibitps>) = GBps.create(float value * 137.438953472)
+        /// Converts the supplied Tebibits Per Second value to TeraBytes Per Second
+        static member toTeraBytesPerSecond(value : float<Tibitps>) = TBps.create(float value * 0.137438953472)
+        /// Converts the supplied Tebibits Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<Tibitps>) = PBps.create(float value * 0.000137438953472)
+        /// Converts the supplied Tebibits Per Second value to Kibibits Per Second
+        static member toKibibitsPerSecond(value : float<Tibitps>) = Kibitps.create(float value * 1073741824.0)
+        /// Converts the supplied Tebibits Per Second value to Mebibits Per Second
+        static member toMebibitsPerSecond(value : float<Tibitps>) = Mibitps.create(float value * 1048576.0)
+        /// Converts the supplied Tebibits Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<Tibitps>) = Gibitps.create(float value * 1024.0)
+        /// Converts the supplied Tebibits Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<Tibitps>) = Pibitps.create(float value / 1024.0)
+        /// Converts the supplied Tebibits Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<Tibitps>) = KiBps.create(float value * 134217728.0)
+        /// Converts the supplied Tebibits Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<Tibitps>) = MiBps.create(float value * 131072.0)
+        /// Converts the supplied Tebibits Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<Tibitps>) = GiBps.create(float value * 128.0)
+        /// Converts the supplied Tebibits Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<Tibitps>) = TiBps.create(float value / 8.0)
+        /// Converts the supplied Tebibits Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<Tibitps>) = PiBps.create(float value / 8192.0)
+    and /// Tebibytes Per Second (TiBps) units
+        [<Measure>] TiBps =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<TiBps> value
+        /// Converts the supplied Tebibytes Per Second value to Bits Per Second
+        static member toBitsPerSecond(value : float<TiBps>) = bps.create(float value * 8796093022208.0)
+        /// Converts the supplied Tebibytes Per Second value to KiloBits Per Second
+        static member toKiloBitsPerSecond(value : float<TiBps>) = kbps.create(float value * 8796093022.208)
+        /// Converts the supplied Tebibytes Per Second value to MegaBits Per Second
+        static member toMegaBitsPerSecond(value : float<TiBps>) = Mbps.create(float value * 8796093.022208)
+        /// Converts the supplied Tebibytes Per Second value to GigaBits Per Second
+        static member toGigaBitsPerSecond(value : float<TiBps>) = Gbps.create(float value * 8796.093022208)
+        /// Converts the supplied Tebibytes Per Second value to TeraBits Per Second
+        static member toTeraBitsPerSecond(value : float<TiBps>) = Tbps.create(float value * 8.796093022208)
+        /// Converts the supplied Tebibytes Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<TiBps>) = Pbps.create(float value * 0.008796093022208)
+        /// Converts the supplied Tebibytes Per Second value to KiloBytes Per Second
+        static member toKiloBytesPerSecond(value : float<TiBps>) = kBps.create(float value * 1099511627.776)
+        /// Converts the supplied Tebibytes Per Second value to MegaBytes Per Second
+        static member toMegaBytesPerSecond(value : float<TiBps>) = MBps.create(float value * 1099511.627776)
+        /// Converts the supplied Tebibytes Per Second value to GigaBytes Per Second
+        static member toGigaBytesPerSecond(value : float<TiBps>) = GBps.create(float value * 1099.511627776)
+        /// Converts the supplied Tebibytes Per Second value to TeraBytes Per Second
+        static member toTeraBytesPerSecond(value : float<TiBps>) = TBps.create(float value * 1.099511627776)
+        /// Converts the supplied Tebibytes Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<TiBps>) = PBps.create(float value * 0.001099511627776)
+        /// Converts the supplied Tebibytes Per Second value to Kibibits Per Second
+        static member toKibibitsPerSecond(value : float<TiBps>) = Kibitps.create(float value * 8589934592.0)
+        /// Converts the supplied Tebibytes Per Second value to Mebibits Per Second
+        static member toMebibitsPerSecond(value : float<TiBps>) = Mibitps.create(float value * 8388608.0)
+        /// Converts the supplied Tebibytes Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<TiBps>) = Gibitps.create(float value * 8192.0)
+        /// Converts the supplied Tebibytes Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<TiBps>) = Tibitps.create(float value * 8.0)
+        /// Converts the supplied Tebibytes Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<TiBps>) = Pibitps.create(float value / 128.0)
+        /// Converts the supplied Tebibytes Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<TiBps>) = KiBps.create(float value * 1073741824.0)
+        /// Converts the supplied Tebibytes Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<TiBps>) = MiBps.create(float value * 1048576.0)
+        /// Converts the supplied Tebibytes Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<TiBps>) = GiBps.create(float value * 1024.0)
+        /// Converts the supplied Tebibytes Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<TiBps>) = PiBps.create(float value / 1024.0)
     and /// TeraBits Per Second (Tbps) units
         [<Measure>] Tbps =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Tbps> value
         /// Converts the supplied TeraBits Per Second value to Bits Per Second
-        static member toBitsPerSecond(value : float<Tbps>) = bps.create(float value * 1e+12)
+        static member toBitsPerSecond(value : float<Tbps>) = bps.create(float value * 1.0e+12)
         /// Converts the supplied TeraBits Per Second value to KiloBits Per Second
-        static member toKiloBitsPerSecond(value : float<Tbps>) = kbps.create(float value * 1e+9)
+        static member toKiloBitsPerSecond(value : float<Tbps>) = kbps.create(float value * 1.0e+9)
         /// Converts the supplied TeraBits Per Second value to MegaBits Per Second
-        static member toMegaBitsPerSecond(value : float<Tbps>) = Mbps.create(float value * 1e+6)
+        static member toMegaBitsPerSecond(value : float<Tbps>) = Mbps.create(float value * 1.0e+6)
         /// Converts the supplied TeraBits Per Second value to GigaBits Per Second
         static member toGigaBitsPerSecond(value : float<Tbps>) = Gbps.create(float value * 1000.0)
+        /// Converts the supplied TeraBits Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<Tbps>) = Pbps.create(float value / 1000.0)
         /// Converts the supplied TeraBits Per Second value to KiloBytes Per Second
         static member toKiloBytesPerSecond(value : float<Tbps>) = kBps.create(float value * 1.25e+8)
         /// Converts the supplied TeraBits Per Second value to MegaBytes Per Second
@@ -237,30 +849,68 @@ module DataTransferRate =
         static member toGigaBytesPerSecond(value : float<Tbps>) = GBps.create(float value * 125.0)
         /// Converts the supplied TeraBits Per Second value to TeraBytes Per Second
         static member toTeraBytesPerSecond(value : float<Tbps>) = TBps.create(float value / 8.0)
+        /// Converts the supplied TeraBits Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<Tbps>) = PBps.create(float value / 8000.0)
         /// Converts the supplied TeraBits Per Second value to Kibibits Per Second
         static member toKibibitsPerSecond(value : float<Tbps>) = Kibitps.create(float value * 976562500.0)
         /// Converts the supplied TeraBits Per Second value to Mebibits Per Second
-        static member toMebibitsPerSecond(value : float<Tbps>) = Mibit.create(float value * 953674.0)
+        static member toMebibitsPerSecond(value : float<Tbps>) = Mibitps.create(float value / 0.000001048576)
+        /// Converts the supplied TeraBits Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<Tbps>) = Gibitps.create(float value / 0.001073741824)
+        /// Converts the supplied TeraBits Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<Tbps>) = Tibitps.create(float value / 1.099511627776)
+        /// Converts the supplied TeraBits Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<Tbps>) = Pibitps.create(float value / 1125.899906842624)
+        /// Converts the supplied TeraBits Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<Tbps>) = KiBps.create(float value / 8.192e-9)
+        /// Converts the supplied TeraBits Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<Tbps>) = MiBps.create(float value / 0.000008388608)
+        /// Converts the supplied TeraBits Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<Tbps>) = GiBps.create(float value / 0.008589934592)
+        /// Converts the supplied TeraBits Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<Tbps>) = TiBps.create(float value / 8.796093022208)
+        /// Converts the supplied TeraBits Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<Tbps>) = PiBps.create(float value / 9007.199254740992)
     and /// TeraBytes Per Second (TBps) units
         [<Measure>] TBps =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<TBps> value
         /// Converts the supplied TeraBytes Per Second value to Bits Per Second
-        static member toBitsPerSecond(value : float<TBps>) = bps.create(float value * 8e+12)
+        static member toBitsPerSecond(value : float<TBps>) = bps.create(float value * 8.0e+12)
         /// Converts the supplied TeraBytes Per Second value to KiloBits Per Second
-        static member toKiloBitsPerSecond(value : float<TBps>) = kbps.create(float value * 8e+9)
+        static member toKiloBitsPerSecond(value : float<TBps>) = kbps.create(float value * 8.0e+9)
         /// Converts the supplied TeraBytes Per Second value to MegaBits Per Second
-        static member toMegaBitsPerSecond(value : float<TBps>) = Mbps.create(float value * 8e+6)
+        static member toMegaBitsPerSecond(value : float<TBps>) = Mbps.create(float value * 8.0e+6)
         /// Converts the supplied TeraBytes Per Second value to GigaBits Per Second
         static member toGigaBitsPerSecond(value : float<TBps>) = Gbps.create(float value * 8000.0)
         /// Converts the supplied TeraBytes Per Second value to TeraBits Per Second
         static member toTeraBitsPerSecond(value : float<TBps>) = Tbps.create(float value * 8.0)
+        /// Converts the supplied TeraBytes Per Second value to PetaBits Per Second
+        static member toPetaBitsPerSecond(value : float<TBps>) = Pbps.create(float value / 125.0)
         /// Converts the supplied TeraBytes Per Second value to KiloBytes Per Second
-        static member toKiloBytesPerSecond(value : float<TBps>) = kBps.create(float value * 1e+9)
+        static member toKiloBytesPerSecond(value : float<TBps>) = kBps.create(float value * 1.0e+9)
         /// Converts the supplied TeraBytes Per Second value to MegaBytes Per Second
-        static member toMegaBytesPerSecond(value : float<TBps>) = MBps.create(float value * 1e+6)
+        static member toMegaBytesPerSecond(value : float<TBps>) = MBps.create(float value * 1.0e+6)
         /// Converts the supplied TeraBytes Per Second value to GigaBytes Per Second
         static member toGigaBytesPerSecond(value : float<TBps>) = GBps.create(float value * 1000.0)
+        /// Converts the supplied TeraBytes Per Second value to PetaBytes Per Second
+        static member toPetaBytesPerSecond(value : float<TBps>) = PBps.create(float value / 1000.0)
         /// Converts the supplied TeraBytes Per Second value to Kibibits Per Second
         static member toKibibitsPerSecond(value : float<TBps>) = Kibitps.create(float value * 7812500000.0)
         /// Converts the supplied TeraBytes Per Second value to Mebibits Per Second
-        static member toMebibitsPerSecond(value : float<TBps>) = Mibit.create(float value / 0.000000131072)
+        static member toMebibitsPerSecond(value : float<TBps>) = Mibitps.create(float value / 1.31072e-7)
+        /// Converts the supplied TeraBytes Per Second value to Gibibits Per Second
+        static member toGibibitsPerSecond(value : float<TBps>) = Gibitps.create(float value / 0.000134217728)
+        /// Converts the supplied TeraBytes Per Second value to Tebibits Per Second
+        static member toTebibitsPerSecond(value : float<TBps>) = Tibitps.create(float value / 0.137438953472)
+        /// Converts the supplied TeraBytes Per Second value to Pebibits Per Second
+        static member toPebibitsPerSecond(value : float<TBps>) = Pibitps.create(float value / 140.737488355328)
+        /// Converts the supplied TeraBytes Per Second value to Kibibytes Per Second
+        static member toKibibytesPerSecond(value : float<TBps>) = KiBps.create(float value * 976562500.0)
+        /// Converts the supplied TeraBytes Per Second value to Mebibytes Per Second
+        static member toMebibytesPerSecond(value : float<TBps>) = MiBps.create(float value / 0.000001048576)
+        /// Converts the supplied TeraBytes Per Second value to Gibibytes Per Second
+        static member toGibibytesPerSecond(value : float<TBps>) = GiBps.create(float value / 0.001073741824)
+        /// Converts the supplied TeraBytes Per Second value to Tebibytes Per Second
+        static member toTebibytesPerSecond(value : float<TBps>) = TiBps.create(float value / 1.099511627776)
+        /// Converts the supplied TeraBytes Per Second value to Pebibytes Per Second
+        static member toPebibytesPerSecond(value : float<TBps>) = PiBps.create(float value / 1125.899906842624)

@@ -22,6 +22,16 @@ module Pressure =
         static member toTorrs(value : float<atm>) = Torr.create(float value * 760.0)
         /// Converts the supplied Atmospheres value to Psi
         static member toPsi(value : float<atm>) = psi.create(float value * 14.69596432068)
+        /// Converts the supplied Atmospheres value to Kilopascals
+        static member toKilopascals(value : float<atm>) = kPa.create(float value * 101.325)
+        /// Converts the supplied Atmospheres value to Hectopascals
+        static member toHectopascals(value : float<atm>) = hPa.create(float value * 1013.25)
+        /// Converts the supplied Atmospheres value to Megapascals
+        static member toMegapascals(value : float<atm>) = MPa.create(float value * 0.101325)
+        /// Converts the supplied Atmospheres value to Millimetres Of Mercury
+        static member toMillimetresOfMercury(value : float<atm>) = mmHg.create(float value * 759.99989172561128)
+        /// Converts the supplied Atmospheres value to Inches Of Mercury
+        static member toInchesOfMercury(value : float<atm>) = inHg.create(float value * 29.921255579748476)
     and /// Bars (b) units
         [<Measure>] b =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<b> value
@@ -33,6 +43,121 @@ module Pressure =
         static member toTorrs(value : float<b>) = Torr.create(float value * 750.0616827042)
         /// Converts the supplied Bars value to Psi
         static member toPsi(value : float<b>) = psi.create(float value * 14.50378911491)
+        /// Converts the supplied Bars value to Kilopascals
+        static member toKilopascals(value : float<b>) = kPa.create(float value * 100.0)
+        /// Converts the supplied Bars value to Hectopascals
+        static member toHectopascals(value : float<b>) = hPa.create(float value * 1000.0)
+        /// Converts the supplied Bars value to Megapascals
+        static member toMegapascals(value : float<b>) = MPa.create(float value / 10.0)
+        /// Converts the supplied Bars value to Millimetres Of Mercury
+        static member toMillimetresOfMercury(value : float<b>) = mmHg.create(float value / 0.00133322387415)
+        /// Converts the supplied Bars value to Inches Of Mercury
+        static member toInchesOfMercury(value : float<b>) = inHg.create(float value / 0.03386388640341)
+    and /// Hectopascals (hPa) units
+        [<Measure>] hPa =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<hPa> value
+        /// Converts the supplied Hectopascals value to Pascals
+        static member toPascals(value : float<hPa>) = Pa.create(float value * 100.0)
+        /// Converts the supplied Hectopascals value to Bars
+        static member toBars(value : float<hPa>) = b.create(float value / 1000.0)
+        /// Converts the supplied Hectopascals value to Atmospheres
+        static member toAtmospheres(value : float<hPa>) = atm.create(float value / 1013.25)
+        /// Converts the supplied Hectopascals value to Torrs
+        static member toTorrs(value : float<hPa>) = Torr.create(float value / 1.3332236842105263)
+        /// Converts the supplied Hectopascals value to Psi
+        static member toPsi(value : float<hPa>) = psi.create(float value / 68.947572931683613)
+        /// Converts the supplied Hectopascals value to Kilopascals
+        static member toKilopascals(value : float<hPa>) = kPa.create(float value / 10.0)
+        /// Converts the supplied Hectopascals value to Megapascals
+        static member toMegapascals(value : float<hPa>) = MPa.create(float value / 10000.0)
+        /// Converts the supplied Hectopascals value to Millimetres Of Mercury
+        static member toMillimetresOfMercury(value : float<hPa>) = mmHg.create(float value / 1.33322387415)
+        /// Converts the supplied Hectopascals value to Inches Of Mercury
+        static member toInchesOfMercury(value : float<hPa>) = inHg.create(float value / 33.86388640341)
+    and /// Inches Of Mercury (inHg) units
+        [<Measure>] inHg =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<inHg> value
+        /// Converts the supplied Inches Of Mercury value to Pascals
+        static member toPascals(value : float<inHg>) = Pa.create(float value * 3386.388640341)
+        /// Converts the supplied Inches Of Mercury value to Bars
+        static member toBars(value : float<inHg>) = b.create(float value * 0.03386388640341)
+        /// Converts the supplied Inches Of Mercury value to Atmospheres
+        static member toAtmospheres(value : float<inHg>) = atm.create(float value / 29.921255579748476)
+        /// Converts the supplied Inches Of Mercury value to Torrs
+        static member toTorrs(value : float<inHg>) = Torr.create(float value * 25.40000361864456)
+        /// Converts the supplied Inches Of Mercury value to Psi
+        static member toPsi(value : float<inHg>) = psi.create(float value / 2.0360206773177925)
+        /// Converts the supplied Inches Of Mercury value to Kilopascals
+        static member toKilopascals(value : float<inHg>) = kPa.create(float value * 3.386388640341)
+        /// Converts the supplied Inches Of Mercury value to Hectopascals
+        static member toHectopascals(value : float<inHg>) = hPa.create(float value * 33.86388640341)
+        /// Converts the supplied Inches Of Mercury value to Megapascals
+        static member toMegapascals(value : float<inHg>) = MPa.create(float value * 0.003386388640341)
+        /// Converts the supplied Inches Of Mercury value to Millimetres Of Mercury
+        static member toMillimetresOfMercury(value : float<inHg>) = mmHg.create(float value * 25.4)
+    and /// Kilopascals (kPa) units
+        [<Measure>] kPa =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<kPa> value
+        /// Converts the supplied Kilopascals value to Pascals
+        static member toPascals(value : float<kPa>) = Pa.create(float value * 1000.0)
+        /// Converts the supplied Kilopascals value to Bars
+        static member toBars(value : float<kPa>) = b.create(float value / 100.0)
+        /// Converts the supplied Kilopascals value to Atmospheres
+        static member toAtmospheres(value : float<kPa>) = atm.create(float value / 101.325)
+        /// Converts the supplied Kilopascals value to Torrs
+        static member toTorrs(value : float<kPa>) = Torr.create(float value * 7.5006168270416975)
+        /// Converts the supplied Kilopascals value to Psi
+        static member toPsi(value : float<kPa>) = psi.create(float value / 6.8947572931683613)
+        /// Converts the supplied Kilopascals value to Hectopascals
+        static member toHectopascals(value : float<kPa>) = hPa.create(float value * 10.0)
+        /// Converts the supplied Kilopascals value to Megapascals
+        static member toMegapascals(value : float<kPa>) = MPa.create(float value / 1000.0)
+        /// Converts the supplied Kilopascals value to Millimetres Of Mercury
+        static member toMillimetresOfMercury(value : float<kPa>) = mmHg.create(float value / 0.133322387415)
+        /// Converts the supplied Kilopascals value to Inches Of Mercury
+        static member toInchesOfMercury(value : float<kPa>) = inHg.create(float value / 3.386388640341)
+    and /// Megapascals (MPa) units
+        [<Measure>] MPa =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<MPa> value
+        /// Converts the supplied Megapascals value to Pascals
+        static member toPascals(value : float<MPa>) = Pa.create(float value * 1.0e+6)
+        /// Converts the supplied Megapascals value to Bars
+        static member toBars(value : float<MPa>) = b.create(float value * 10.0)
+        /// Converts the supplied Megapascals value to Atmospheres
+        static member toAtmospheres(value : float<MPa>) = atm.create(float value / 0.101325)
+        /// Converts the supplied Megapascals value to Torrs
+        static member toTorrs(value : float<MPa>) = Torr.create(float value * 7500.6168270416975)
+        /// Converts the supplied Megapascals value to Psi
+        static member toPsi(value : float<MPa>) = psi.create(float value * 145.03773773020922)
+        /// Converts the supplied Megapascals value to Kilopascals
+        static member toKilopascals(value : float<MPa>) = kPa.create(float value * 1000.0)
+        /// Converts the supplied Megapascals value to Hectopascals
+        static member toHectopascals(value : float<MPa>) = hPa.create(float value * 10000.0)
+        /// Converts the supplied Megapascals value to Millimetres Of Mercury
+        static member toMillimetresOfMercury(value : float<MPa>) = mmHg.create(float value / 0.000133322387415)
+        /// Converts the supplied Megapascals value to Inches Of Mercury
+        static member toInchesOfMercury(value : float<MPa>) = inHg.create(float value / 0.003386388640341)
+    and /// Millimetres Of Mercury (mmHg) units
+        [<Measure>] mmHg =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<mmHg> value
+        /// Converts the supplied Millimetres Of Mercury value to Pascals
+        static member toPascals(value : float<mmHg>) = Pa.create(float value * 133.322387415)
+        /// Converts the supplied Millimetres Of Mercury value to Bars
+        static member toBars(value : float<mmHg>) = b.create(float value * 0.00133322387415)
+        /// Converts the supplied Millimetres Of Mercury value to Atmospheres
+        static member toAtmospheres(value : float<mmHg>) = atm.create(float value / 759.99989172561128)
+        /// Converts the supplied Millimetres Of Mercury value to Torrs
+        static member toTorrs(value : float<mmHg>) = Torr.create(float value * 1.0000001424663212)
+        /// Converts the supplied Millimetres Of Mercury value to Psi
+        static member toPsi(value : float<mmHg>) = psi.create(float value / 51.71492520387193)
+        /// Converts the supplied Millimetres Of Mercury value to Kilopascals
+        static member toKilopascals(value : float<mmHg>) = kPa.create(float value * 0.133322387415)
+        /// Converts the supplied Millimetres Of Mercury value to Hectopascals
+        static member toHectopascals(value : float<mmHg>) = hPa.create(float value * 1.33322387415)
+        /// Converts the supplied Millimetres Of Mercury value to Megapascals
+        static member toMegapascals(value : float<mmHg>) = MPa.create(float value * 0.000133322387415)
+        /// Converts the supplied Millimetres Of Mercury value to Inches Of Mercury
+        static member toInchesOfMercury(value : float<mmHg>) = inHg.create(float value / 25.4)
     and /// Pascals (Pa) units
         [<Measure>] Pa =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Pa> value
@@ -44,6 +169,16 @@ module Pressure =
         static member toTorrs(value : float<Pa>) = Torr.create(float value * 0.007500616827042)
         /// Converts the supplied Pascals value to Psi
         static member toPsi(value : float<Pa>) = psi.create(float value * 0.0001450378911491)
+        /// Converts the supplied Pascals value to Kilopascals
+        static member toKilopascals(value : float<Pa>) = kPa.create(float value / 1000.0)
+        /// Converts the supplied Pascals value to Hectopascals
+        static member toHectopascals(value : float<Pa>) = hPa.create(float value / 100.0)
+        /// Converts the supplied Pascals value to Megapascals
+        static member toMegapascals(value : float<Pa>) = MPa.create(float value / 1.0e+6)
+        /// Converts the supplied Pascals value to Millimetres Of Mercury
+        static member toMillimetresOfMercury(value : float<Pa>) = mmHg.create(float value / 133.322387415)
+        /// Converts the supplied Pascals value to Inches Of Mercury
+        static member toInchesOfMercury(value : float<Pa>) = inHg.create(float value / 3386.388640341)
     and /// Psi (psi) units
         [<Measure>] psi =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<psi> value
@@ -55,6 +190,16 @@ module Pressure =
         static member toAtmospheres(value : float<psi>) = atm.create(float value / 14.69596432068)
         /// Converts the supplied Psi value to Torrs
         static member toTorrs(value : float<psi>) = Torr.create(float value / 0.01933679515879)
+        /// Converts the supplied Psi value to Kilopascals
+        static member toKilopascals(value : float<psi>) = kPa.create(float value * 6.8947572931683613)
+        /// Converts the supplied Psi value to Hectopascals
+        static member toHectopascals(value : float<psi>) = hPa.create(float value * 68.947572931683613)
+        /// Converts the supplied Psi value to Megapascals
+        static member toMegapascals(value : float<psi>) = MPa.create(float value / 145.03773773020922)
+        /// Converts the supplied Psi value to Millimetres Of Mercury
+        static member toMillimetresOfMercury(value : float<psi>) = mmHg.create(float value * 51.71492520387193)
+        /// Converts the supplied Psi value to Inches Of Mercury
+        static member toInchesOfMercury(value : float<psi>) = inHg.create(float value * 2.0360206773177925)
     and /// Torrs (Torr) units
         [<Measure>] Torr =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Torr> value
@@ -66,3 +211,13 @@ module Pressure =
         static member toAtmospheres(value : float<Torr>) = atm.create(float value / 760.0)
         /// Converts the supplied Torrs value to Psi
         static member toPsi(value : float<Torr>) = psi.create(float value * 0.01933679515879)
+        /// Converts the supplied Torrs value to Kilopascals
+        static member toKilopascals(value : float<Torr>) = kPa.create(float value / 7.5006168270416975)
+        /// Converts the supplied Torrs value to Hectopascals
+        static member toHectopascals(value : float<Torr>) = hPa.create(float value * 1.3332236842105263)
+        /// Converts the supplied Torrs value to Megapascals
+        static member toMegapascals(value : float<Torr>) = MPa.create(float value / 7500.6168270416975)
+        /// Converts the supplied Torrs value to Millimetres Of Mercury
+        static member toMillimetresOfMercury(value : float<Torr>) = mmHg.create(float value / 1.0000001424663212)
+        /// Converts the supplied Torrs value to Inches Of Mercury
+        static member toInchesOfMercury(value : float<Torr>) = inHg.create(float value / 25.40000361864456)

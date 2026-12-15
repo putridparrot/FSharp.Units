@@ -89,6 +89,96 @@ module PressureTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Atmospheres to Kilopascals and back`` () =
+        let property value =
+            let convertTo = atm.toKilopascals (atm.create value)
+            let convertBack = kPa.toAtmospheres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25.0<atm>, 2533.125)>]
+    [<TestCase(1.1<atm>, 111.4575)>]
+    [<TestCase(12.0<atm>, 1215.9)>]
+    let ``Convert known Atmospheres to Kilopascals`` (input, expectation) = 
+        atm.toKilopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atmospheres to Hectopascals and back`` () =
+        let property value =
+            let convertTo = atm.toHectopascals (atm.create value)
+            let convertBack = hPa.toAtmospheres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<atm>, 4559.625)>]
+    [<TestCase(812.5<atm>, 823265.625)>]
+    [<TestCase(2.5<atm>, 2533.125)>]
+    let ``Convert known Atmospheres to Hectopascals`` (input, expectation) = 
+        atm.toHectopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atmospheres to Megapascals and back`` () =
+        let property value =
+            let convertTo = atm.toMegapascals (atm.create value)
+            let convertBack = MPa.toAtmospheres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17.0<atm>, 1.722525)>]
+    [<TestCase(36.6<atm>, 3.708495)>]
+    [<TestCase(25.0<atm>, 2.533125)>]
+    let ``Convert known Atmospheres to Megapascals`` (input, expectation) = 
+        atm.toMegapascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atmospheres to Millimetres Of Mercury and back`` () =
+        let property value =
+            let convertTo = atm.toMillimetresOfMercury (atm.create value)
+            let convertBack = mmHg.toAtmospheres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89<atm>, 5996.399145715)>]
+    [<TestCase(17.0<atm>, 12919.99815934)>]
+    [<TestCase(812.5<atm>, 617499.9120271)>]
+    let ``Convert known Atmospheres to Millimetres Of Mercury`` (input, expectation) = 
+        atm.toMillimetresOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atmospheres to Inches Of Mercury and back`` () =
+        let property value =
+            let convertTo = atm.toInchesOfMercury (atm.create value)
+            let convertBack = inHg.toAtmospheres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<atm>, 200.4724123843)>]
+    [<TestCase(71.3<atm>, 2133.385522836)>]
+    [<TestCase(1.1<atm>, 32.91338113772)>]
+    let ``Convert known Atmospheres to Inches Of Mercury`` (input, expectation) = 
+        atm.toInchesOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Bars to Atmospheres and back`` () =
         let property value =
             let convertTo = b.toAtmospheres (b.create value)
@@ -158,6 +248,906 @@ module PressureTests =
     [<TestCase(6.0<b>, 87.0226)>]
     let ``Convert known Bars to Psi`` (input, expectation) = 
         b.toPsi input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bars to Kilopascals and back`` () =
+        let property value =
+            let convertTo = b.toKilopascals (b.create value)
+            let convertBack = kPa.toBars convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(36.6<b>, 3660.0)>]
+    [<TestCase(5.08<b>, 508.0)>]
+    [<TestCase(6.7<b>, 670.0)>]
+    let ``Convert known Bars to Kilopascals`` (input, expectation) = 
+        b.toKilopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bars to Hectopascals and back`` () =
+        let property value =
+            let convertTo = b.toHectopascals (b.create value)
+            let convertBack = hPa.toBars convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55.55<b>, 55550.0)>]
+    [<TestCase(6.7<b>, 6700.0)>]
+    [<TestCase(98.76<b>, 98760.0)>]
+    let ``Convert known Bars to Hectopascals`` (input, expectation) = 
+        b.toHectopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bars to Megapascals and back`` () =
+        let property value =
+            let convertTo = b.toMegapascals (b.create value)
+            let convertBack = MPa.toBars convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<b>, 1.999)>]
+    [<TestCase(70.0<b>, 7.0)>]
+    [<TestCase(45.0<b>, 4.5)>]
+    let ``Convert known Bars to Megapascals`` (input, expectation) = 
+        b.toMegapascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bars to Millimetres Of Mercury and back`` () =
+        let property value =
+            let convertTo = b.toMillimetresOfMercury (b.create value)
+            let convertBack = mmHg.toBars convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<b>, 3375.277091305)>]
+    [<TestCase(90.9<b>, 68180.59724437)>]
+    [<TestCase(17.0<b>, 12751.04678938)>]
+    let ``Convert known Bars to Millimetres Of Mercury`` (input, expectation) = 
+        b.toMillimetresOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bars to Inches Of Mercury and back`` () =
+        let property value =
+            let convertTo = b.toInchesOfMercury (b.create value)
+            let convertBack = inHg.toBars convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1<b>, 32.48298163111)>]
+    [<TestCase(42.195<b>, 1246.017645386)>]
+    [<TestCase(333.0<b>, 9833.484439236)>]
+    let ``Convert known Bars to Inches Of Mercury`` (input, expectation) = 
+        b.toInchesOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Hectopascals to Pascals and back`` () =
+        let property value =
+            let convertTo = hPa.toPascals (hPa.create value)
+            let convertBack = Pa.toHectopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(98.76<hPa>, 9876.0)>]
+    [<TestCase(19.99<hPa>, 1999.0)>]
+    [<TestCase(36.6<hPa>, 3660.0)>]
+    let ``Convert known Hectopascals to Pascals`` (input, expectation) = 
+        hPa.toPascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Hectopascals to Bars and back`` () =
+        let property value =
+            let convertTo = hPa.toBars (hPa.create value)
+            let convertBack = b.toHectopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6400.0<hPa>, 6.4)>]
+    [<TestCase(8125.0<hPa>, 8.125)>]
+    [<TestCase(4500.0<hPa>, 4.5)>]
+    let ``Convert known Hectopascals to Bars`` (input, expectation) = 
+        hPa.toBars input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Hectopascals to Atmospheres and back`` () =
+        let property value =
+            let convertTo = hPa.toAtmospheres (hPa.create value)
+            let convertBack = atm.toHectopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3660.0<hPa>, 3.612139156181)>]
+    [<TestCase(6700.0<hPa>, 6.612385886997)>]
+    [<TestCase(1200.0<hPa>, 1.184307920059)>]
+    let ``Convert known Hectopascals to Atmospheres`` (input, expectation) = 
+        hPa.toAtmospheres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Hectopascals to Torrs and back`` () =
+        let property value =
+            let convertTo = hPa.toTorrs (hPa.create value)
+            let convertBack = Torr.toHectopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<hPa>, 249.7705403405)>]
+    [<TestCase(98.76<hPa>, 74.07609178386)>]
+    [<TestCase(36.6<hPa>, 27.45225758697)>]
+    let ``Convert known Hectopascals to Torrs`` (input, expectation) = 
+        hPa.toTorrs input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Hectopascals to Psi and back`` () =
+        let property value =
+            let convertTo = hPa.toPsi (hPa.create value)
+            let convertBack = psi.toHectopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(150.0<hPa>, 2.175566065953)>]
+    [<TestCase(250.0<hPa>, 3.625943443255)>]
+    [<TestCase(123.4<hPa>, 1.789765683591)>]
+    let ``Convert known Hectopascals to Psi`` (input, expectation) = 
+        hPa.toPsi input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Hectopascals to Kilopascals and back`` () =
+        let property value =
+            let convertTo = hPa.toKilopascals (hPa.create value)
+            let convertBack = kPa.toHectopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25.0<hPa>, 2.5)>]
+    [<TestCase(70.0<hPa>, 7.0)>]
+    [<TestCase(333.0<hPa>, 33.3)>]
+    let ``Convert known Hectopascals to Kilopascals`` (input, expectation) = 
+        hPa.toKilopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Hectopascals to Megapascals and back`` () =
+        let property value =
+            let convertTo = hPa.toMegapascals (hPa.create value)
+            let convertBack = MPa.toHectopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71300.0<hPa>, 7.13)>]
+    [<TestCase(78900.0<hPa>, 7.89)>]
+    [<TestCase(33300.0<hPa>, 3.33)>]
+    let ``Convert known Hectopascals to Megapascals`` (input, expectation) = 
+        hPa.toMegapascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Hectopascals to Millimetres Of Mercury and back`` () =
+        let property value =
+            let convertTo = hPa.toMillimetresOfMercury (hPa.create value)
+            let convertBack = mmHg.toHectopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<hPa>, 9.000738910148)>]
+    [<TestCase(333.0<hPa>, 249.7705047566)>]
+    [<TestCase(98.76<hPa>, 74.07608123052)>]
+    let ``Convert known Hectopascals to Millimetres Of Mercury`` (input, expectation) = 
+        hPa.toMillimetresOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Hectopascals to Inches Of Mercury and back`` () =
+        let property value =
+            let convertTo = hPa.toInchesOfMercury (hPa.create value)
+            let convertBack = inHg.toHectopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(199.9<hPa>, 5.903043661872)>]
+    [<TestCase(42.195<hPa>, 1.246017645386)>]
+    [<TestCase(50.8<hPa>, 1.500123151691)>]
+    let ``Convert known Hectopascals to Inches Of Mercury`` (input, expectation) = 
+        hPa.toInchesOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Inches Of Mercury to Pascals and back`` () =
+        let property value =
+            let convertTo = inHg.toPascals (inHg.create value)
+            let convertBack = Pa.toInchesOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(25.0<inHg>, 84659.71600853)>]
+    [<TestCase(3.3<inHg>, 11175.08251313)>]
+    [<TestCase(17.0<inHg>, 57568.6068858)>]
+    let ``Convert known Inches Of Mercury to Pascals`` (input, expectation) = 
+        inHg.toPascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Inches Of Mercury to Bars and back`` () =
+        let property value =
+            let convertTo = inHg.toBars (inHg.create value)
+            let convertBack = b.toInchesOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(170.0<inHg>, 5.75686068858)>]
+    [<TestCase(42.195<inHg>, 1.428886686792)>]
+    [<TestCase(199.9<inHg>, 6.769390892042)>]
+    let ``Convert known Inches Of Mercury to Bars`` (input, expectation) = 
+        inHg.toBars input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Inches Of Mercury to Atmospheres and back`` () =
+        let property value =
+            let convertTo = inHg.toAtmospheres (inHg.create value)
+            let convertBack = atm.toInchesOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(78.9<inHg>, 2.636921428304)>]
+    [<TestCase(45.0<inHg>, 1.503947582683)>]
+    [<TestCase(55.55<inHg>, 1.856539738179)>]
+    let ``Convert known Inches Of Mercury to Atmospheres`` (input, expectation) = 
+        inHg.toAtmospheres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Inches Of Mercury to Torrs and back`` () =
+        let property value =
+            let convertTo = inHg.toTorrs (inHg.create value)
+            let convertBack = Torr.toInchesOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<inHg>, 114.3000162839)>]
+    [<TestCase(90.9<inHg>, 2308.860328935)>]
+    [<TestCase(812.5<inHg>, 20637.50294015)>]
+    let ``Convert known Inches Of Mercury to Torrs`` (input, expectation) = 
+        inHg.toTorrs input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Inches Of Mercury to Psi and back`` () =
+        let property value =
+            let convertTo = inHg.toPsi (inHg.create value)
+            let convertBack = psi.toInchesOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(36.6<inHg>, 17.97624179741)>]
+    [<TestCase(42.195<inHg>, 20.72424925251)>]
+    [<TestCase(55.55<inHg>, 27.28361289198)>]
+    let ``Convert known Inches Of Mercury to Psi`` (input, expectation) = 
+        inHg.toPsi input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Inches Of Mercury to Kilopascals and back`` () =
+        let property value =
+            let convertTo = inHg.toKilopascals (inHg.create value)
+            let convertBack = kPa.toInchesOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<inHg>, 8.465971600853)>]
+    [<TestCase(150.0<inHg>, 507.9582960512)>]
+    [<TestCase(98.76<inHg>, 334.4397421201)>]
+    let ``Convert known Inches Of Mercury to Kilopascals`` (input, expectation) = 
+        inHg.toKilopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Inches Of Mercury to Hectopascals and back`` () =
+        let property value =
+            let convertTo = inHg.toHectopascals (inHg.create value)
+            let convertBack = hPa.toInchesOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(42.195<inHg>, 1428.886686792)>]
+    [<TestCase(71.3<inHg>, 2414.495100563)>]
+    [<TestCase(25.0<inHg>, 846.5971600853)>]
+    let ``Convert known Inches Of Mercury to Hectopascals`` (input, expectation) = 
+        inHg.toHectopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Inches Of Mercury to Megapascals and back`` () =
+        let property value =
+            let convertTo = inHg.toMegapascals (inHg.create value)
+            let convertBack = MPa.toInchesOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(366.0<inHg>, 1.239418242365)>]
+    [<TestCase(555.5<inHg>, 1.881138889709)>]
+    [<TestCase(987.6<inHg>, 3.344397421201)>]
+    let ``Convert known Inches Of Mercury to Megapascals`` (input, expectation) = 
+        inHg.toMegapascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Inches Of Mercury to Millimetres Of Mercury and back`` () =
+        let property value =
+            let convertTo = inHg.toMillimetresOfMercury (inHg.create value)
+            let convertBack = mmHg.toInchesOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(64.0<inHg>, 1625.6)>]
+    [<TestCase(0.7<inHg>, 17.78)>]
+    [<TestCase(25.0<inHg>, 635.0)>]
+    let ``Convert known Inches Of Mercury to Millimetres Of Mercury`` (input, expectation) = 
+        inHg.toMillimetresOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilopascals to Pascals and back`` () =
+        let property value =
+            let convertTo = kPa.toPascals (kPa.create value)
+            let convertBack = Pa.toKilopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(98.76<kPa>, 98760.0)>]
+    [<TestCase(8.1<kPa>, 8100.0)>]
+    [<TestCase(90.9<kPa>, 90900.0)>]
+    let ``Convert known Kilopascals to Pascals`` (input, expectation) = 
+        kPa.toPascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilopascals to Bars and back`` () =
+        let property value =
+            let convertTo = kPa.toBars (kPa.create value)
+            let convertBack = b.toKilopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<kPa>, 3.33)>]
+    [<TestCase(640.0<kPa>, 6.4)>]
+    [<TestCase(150.0<kPa>, 1.5)>]
+    let ``Convert known Kilopascals to Bars`` (input, expectation) = 
+        kPa.toBars input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilopascals to Atmospheres and back`` () =
+        let property value =
+            let convertTo = kPa.toAtmospheres (kPa.create value)
+            let convertBack = atm.toKilopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(700.0<kPa>, 6.908462867012)>]
+    [<TestCase(120.0<kPa>, 1.184307920059)>]
+    [<TestCase(150.0<kPa>, 1.480384900074)>]
+    let ``Convert known Kilopascals to Atmospheres`` (input, expectation) = 
+        kPa.toAtmospheres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilopascals to Torrs and back`` () =
+        let property value =
+            let convertTo = kPa.toTorrs (kPa.create value)
+            let convertBack = Torr.toKilopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<kPa>, 24.75203552924)>]
+    [<TestCase(98.76<kPa>, 740.7609178386)>]
+    [<TestCase(55.55<kPa>, 416.6592647422)>]
+    let ``Convert known Kilopascals to Torrs`` (input, expectation) = 
+        kPa.toTorrs input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilopascals to Psi and back`` () =
+        let property value =
+            let convertTo = kPa.toPsi (kPa.create value)
+            let convertBack = psi.toKilopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<kPa>, 10.34119070016)>]
+    [<TestCase(25.0<kPa>, 3.625943443255)>]
+    [<TestCase(150.0<kPa>, 21.75566065953)>]
+    let ``Convert known Kilopascals to Psi`` (input, expectation) = 
+        kPa.toPsi input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilopascals to Hectopascals and back`` () =
+        let property value =
+            let convertTo = kPa.toHectopascals (kPa.create value)
+            let convertBack = hPa.toKilopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(36.6<kPa>, 366.0)>]
+    [<TestCase(7.89<kPa>, 78.9)>]
+    [<TestCase(123.4<kPa>, 1234.0)>]
+    let ``Convert known Kilopascals to Hectopascals`` (input, expectation) = 
+        kPa.toHectopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilopascals to Megapascals and back`` () =
+        let property value =
+            let convertTo = kPa.toMegapascals (kPa.create value)
+            let convertBack = MPa.toKilopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3300.0<kPa>, 3.3)>]
+    [<TestCase(6400.0<kPa>, 6.4)>]
+    [<TestCase(7000.0<kPa>, 7.0)>]
+    let ``Convert known Kilopascals to Megapascals`` (input, expectation) = 
+        kPa.toMegapascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilopascals to Millimetres Of Mercury and back`` () =
+        let property value =
+            let convertTo = kPa.toMillimetresOfMercury (kPa.create value)
+            let convertBack = mmHg.toKilopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55.55<kPa>, 416.6592053823)>]
+    [<TestCase(19.99<kPa>, 149.9373090115)>]
+    [<TestCase(812.5<kPa>, 6094.250303746)>]
+    let ``Convert known Kilopascals to Millimetres Of Mercury`` (input, expectation) = 
+        kPa.toMillimetresOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilopascals to Inches Of Mercury and back`` () =
+        let property value =
+            let convertTo = kPa.toInchesOfMercury (kPa.create value)
+            let convertBack = inHg.toKilopascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<kPa>, 3.543597996121)>]
+    [<TestCase(333.0<kPa>, 98.33484439236)>]
+    [<TestCase(25.0<kPa>, 7.382495825253)>]
+    let ``Convert known Kilopascals to Inches Of Mercury`` (input, expectation) = 
+        kPa.toInchesOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megapascals to Pascals and back`` () =
+        let property value =
+            let convertTo = MPa.toPascals (MPa.create value)
+            let convertBack = Pa.toMegapascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.67<MPa>, 670000.0)>]
+    [<TestCase(0.8125<MPa>, 812500.0)>]
+    [<TestCase(0.9876<MPa>, 987600.0)>]
+    let ``Convert known Megapascals to Pascals`` (input, expectation) = 
+        MPa.toPascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megapascals to Bars and back`` () =
+        let property value =
+            let convertTo = MPa.toBars (MPa.create value)
+            let convertBack = b.toMegapascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123.4<MPa>, 1234.0)>]
+    [<TestCase(333.0<MPa>, 3330.0)>]
+    [<TestCase(64.0<MPa>, 640.0)>]
+    let ``Convert known Megapascals to Bars`` (input, expectation) = 
+        MPa.toBars input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megapascals to Atmospheres and back`` () =
+        let property value =
+            let convertTo = MPa.toAtmospheres (MPa.create value)
+            let convertBack = atm.toMegapascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(64.0<MPa>, 631.6308906982)>]
+    [<TestCase(6.7<MPa>, 66.12385886997)>]
+    [<TestCase(12.0<MPa>, 118.4307920059)>]
+    let ``Convert known Megapascals to Atmospheres`` (input, expectation) = 
+        MPa.toAtmospheres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megapascals to Torrs and back`` () =
+        let property value =
+            let convertTo = MPa.toTorrs (MPa.create value)
+            let convertBack = Torr.toMegapascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123.4<MPa>, 925576.1164569)>]
+    [<TestCase(4.5<MPa>, 33752.77572169)>]
+    [<TestCase(3.3<MPa>, 24752.03552924)>]
+    let ``Convert known Megapascals to Torrs`` (input, expectation) = 
+        MPa.toTorrs input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megapascals to Psi and back`` () =
+        let property value =
+            let convertTo = MPa.toPsi (MPa.create value)
+            let convertBack = psi.toMegapascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1<MPa>, 159.5415115032)>]
+    [<TestCase(17.0<MPa>, 2465.641541414)>]
+    [<TestCase(98.76<MPa>, 14323.92697824)>]
+    let ``Convert known Megapascals to Psi`` (input, expectation) = 
+        MPa.toPsi input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megapascals to Kilopascals and back`` () =
+        let property value =
+            let convertTo = MPa.toKilopascals (MPa.create value)
+            let convertBack = kPa.toMegapascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(64.0<MPa>, 64000.0)>]
+    [<TestCase(333.0<MPa>, 333000.0)>]
+    [<TestCase(8.1<MPa>, 8100.0)>]
+    let ``Convert known Megapascals to Kilopascals`` (input, expectation) = 
+        MPa.toKilopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megapascals to Hectopascals and back`` () =
+        let property value =
+            let convertTo = MPa.toHectopascals (MPa.create value)
+            let convertBack = hPa.toMegapascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.34<MPa>, 123400.0)>]
+    [<TestCase(90.9<MPa>, 909000.0)>]
+    [<TestCase(3.3<MPa>, 33000.0)>]
+    let ``Convert known Megapascals to Hectopascals`` (input, expectation) = 
+        MPa.toHectopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megapascals to Millimetres Of Mercury and back`` () =
+        let property value =
+            let convertTo = MPa.toMillimetresOfMercury (MPa.create value)
+            let convertBack = mmHg.toMegapascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123.4<MPa>, 925575.9845935)>]
+    [<TestCase(17.0<MPa>, 127510.4678938)>]
+    [<TestCase(8.1<MPa>, 60754.9876435)>]
+    let ``Convert known Megapascals to Millimetres Of Mercury`` (input, expectation) = 
+        MPa.toMillimetresOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megapascals to Inches Of Mercury and back`` () =
+        let property value =
+            let convertTo = MPa.toInchesOfMercury (MPa.create value)
+            let convertBack = inHg.toMegapascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08<MPa>, 1500.123151691)>]
+    [<TestCase(8.1<MPa>, 2391.928647382)>]
+    [<TestCase(123.4<MPa>, 36439.99939345)>]
+    let ``Convert known Megapascals to Inches Of Mercury`` (input, expectation) = 
+        MPa.toInchesOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Millimetres Of Mercury to Pascals and back`` () =
+        let property value =
+            let convertTo = mmHg.toPascals (mmHg.create value)
+            let convertBack = Pa.toMillimetresOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(42.195<mmHg>, 5625.538136976)>]
+    [<TestCase(123.4<mmHg>, 16451.98260701)>]
+    [<TestCase(19.99<mmHg>, 2665.114524426)>]
+    let ``Convert known Millimetres Of Mercury to Pascals`` (input, expectation) = 
+        mmHg.toPascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Millimetres Of Mercury to Bars and back`` () =
+        let property value =
+            let convertTo = mmHg.toBars (mmHg.create value)
+            let convertBack = b.toMillimetresOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5555.0<mmHg>, 7.406058620903)>]
+    [<TestCase(1999.0<mmHg>, 2.665114524426)>]
+    [<TestCase(3330.0<mmHg>, 4.43963550092)>]
+    let ``Convert known Millimetres Of Mercury to Bars`` (input, expectation) = 
+        mmHg.toBars input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Millimetres Of Mercury to Atmospheres and back`` () =
+        let property value =
+            let convertTo = mmHg.toAtmospheres (mmHg.create value)
+            let convertBack = atm.toMillimetresOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5555.0<mmHg>, 7.309211567632)>]
+    [<TestCase(2500.0<mmHg>, 3.28947415285)>]
+    [<TestCase(6700.0<mmHg>, 8.815790729637)>]
+    let ``Convert known Millimetres Of Mercury to Atmospheres`` (input, expectation) = 
+        mmHg.toAtmospheres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Millimetres Of Mercury to Torrs and back`` () =
+        let property value =
+            let convertTo = mmHg.toTorrs (mmHg.create value)
+            let convertBack = Torr.toMillimetresOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<mmHg>, 90.90001295019)>]
+    [<TestCase(333.0<mmHg>, 333.0000474413)>]
+    [<TestCase(25.0<mmHg>, 25.00000356166)>]
+    let ``Convert known Millimetres Of Mercury to Torrs`` (input, expectation) = 
+        mmHg.toTorrs input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Millimetres Of Mercury to Psi and back`` () =
+        let property value =
+            let convertTo = mmHg.toPsi (mmHg.create value)
+            let convertBack = psi.toMillimetresOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123.4<mmHg>, 2.386158338498)>]
+    [<TestCase(250.0<mmHg>, 4.834194364866)>]
+    [<TestCase(70.0<mmHg>, 1.353574422162)>]
+    let ``Convert known Millimetres Of Mercury to Psi`` (input, expectation) = 
+        mmHg.toPsi input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Millimetres Of Mercury to Kilopascals and back`` () =
+        let property value =
+            let convertTo = mmHg.toKilopascals (mmHg.create value)
+            let convertBack = kPa.toMillimetresOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(150.0<mmHg>, 19.99835811225)>]
+    [<TestCase(8.1<mmHg>, 1.079911338062)>]
+    [<TestCase(812.5<mmHg>, 108.3244397747)>]
+    let ``Convert known Millimetres Of Mercury to Kilopascals`` (input, expectation) = 
+        mmHg.toKilopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Millimetres Of Mercury to Hectopascals and back`` () =
+        let property value =
+            let convertTo = mmHg.toHectopascals (mmHg.create value)
+            let convertBack = hPa.toMillimetresOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<mmHg>, 26.65114524426)>]
+    [<TestCase(55.55<mmHg>, 74.06058620903)>]
+    [<TestCase(3.3<mmHg>, 4.399638784695)>]
+    let ``Convert known Millimetres Of Mercury to Hectopascals`` (input, expectation) = 
+        mmHg.toHectopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Millimetres Of Mercury to Megapascals and back`` () =
+        let property value =
+            let convertTo = mmHg.toMegapascals (mmHg.create value)
+            let convertBack = MPa.toMillimetresOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(33000.0<mmHg>, 4.399638784695)>]
+    [<TestCase(25000.0<mmHg>, 3.333059685375)>]
+    [<TestCase(19990.0<mmHg>, 2.665114524426)>]
+    let ``Convert known Millimetres Of Mercury to Megapascals`` (input, expectation) = 
+        mmHg.toMegapascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Millimetres Of Mercury to Inches Of Mercury and back`` () =
+        let property value =
+            let convertTo = mmHg.toInchesOfMercury (mmHg.create value)
+            let convertBack = inHg.toMillimetresOfMercury convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(250.0<mmHg>, 9.842519685039)>]
+    [<TestCase(81.0<mmHg>, 3.188976377953)>]
+    [<TestCase(78.9<mmHg>, 3.106299212598)>]
+    let ``Convert known Millimetres Of Mercury to Inches Of Mercury`` (input, expectation) = 
+        mmHg.toInchesOfMercury input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -233,6 +1223,96 @@ module PressureTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Pascals to Kilopascals and back`` () =
+        let property value =
+            let convertTo = Pa.toKilopascals (Pa.create value)
+            let convertBack = kPa.toPascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7130.0<Pa>, 7.13)>]
+    [<TestCase(1100.0<Pa>, 1.1)>]
+    [<TestCase(1999.0<Pa>, 1.999)>]
+    let ``Convert known Pascals to Kilopascals`` (input, expectation) = 
+        Pa.toKilopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pascals to Hectopascals and back`` () =
+        let property value =
+            let convertTo = Pa.toHectopascals (Pa.create value)
+            let convertBack = hPa.toPascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(250.0<Pa>, 2.5)>]
+    [<TestCase(508.0<Pa>, 5.08)>]
+    [<TestCase(812.5<Pa>, 8.125)>]
+    let ``Convert known Pascals to Hectopascals`` (input, expectation) = 
+        Pa.toHectopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pascals to Megapascals and back`` () =
+        let property value =
+            let convertTo = Pa.toMegapascals (Pa.create value)
+            let convertBack = MPa.toPascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+6<Pa>, 2.5)>]
+    [<TestCase(5.08e+6<Pa>, 5.08)>]
+    [<TestCase(3.66e+6<Pa>, 3.66)>]
+    let ``Convert known Pascals to Megapascals`` (input, expectation) = 
+        Pa.toMegapascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pascals to Millimetres Of Mercury and back`` () =
+        let property value =
+            let convertTo = Pa.toMillimetresOfMercury (Pa.create value)
+            let convertBack = mmHg.toPascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(909.0<Pa>, 6.818059724437)>]
+    [<TestCase(366.0<Pa>, 2.745225367595)>]
+    [<TestCase(333.0<Pa>, 2.497705047566)>]
+    let ``Convert known Pascals to Millimetres Of Mercury`` (input, expectation) = 
+        Pa.toMillimetresOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pascals to Inches Of Mercury and back`` () =
+        let property value =
+            let convertTo = Pa.toInchesOfMercury (Pa.create value)
+            let convertBack = inHg.toPascals convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3660.0<Pa>, 1.080797388817)>]
+    [<TestCase(5555.0<Pa>, 1.640390572371)>]
+    [<TestCase(15000.0<Pa>, 4.429497495152)>]
+    let ``Convert known Pascals to Inches Of Mercury`` (input, expectation) = 
+        Pa.toInchesOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Psi to Bars and back`` () =
         let property value =
             let convertTo = psi.toBars (psi.create value)
@@ -305,6 +1385,96 @@ module PressureTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Psi to Kilopascals and back`` () =
+        let property value =
+            let convertTo = psi.toKilopascals (psi.create value)
+            let convertBack = kPa.toPsi convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<psi>, 22.75269906746)>]
+    [<TestCase(17.0<psi>, 117.2108739839)>]
+    [<TestCase(25.0<psi>, 172.3689323292)>]
+    let ``Convert known Psi to Kilopascals`` (input, expectation) = 
+        psi.toKilopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Psi to Hectopascals and back`` () =
+        let property value =
+            let convertTo = psi.toHectopascals (psi.create value)
+            let convertBack = hPa.toPsi convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<psi>, 172.3689323292)>]
+    [<TestCase(19.99<psi>, 1378.261982904)>]
+    [<TestCase(17.0<psi>, 1172.108739839)>]
+    let ``Convert known Psi to Hectopascals`` (input, expectation) = 
+        psi.toHectopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Psi to Megapascals and back`` () =
+        let property value =
+            let convertTo = psi.toMegapascals (psi.create value)
+            let convertBack = MPa.toPsi convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1234.0<psi>, 8.50813049977)>]
+    [<TestCase(670.0<psi>, 4.619487386423)>]
+    [<TestCase(555.5<psi>, 3.830037676355)>]
+    let ``Convert known Psi to Megapascals`` (input, expectation) = 
+        psi.toMegapascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Psi to Millimetres Of Mercury and back`` () =
+        let property value =
+            let convertTo = psi.toMillimetresOfMercury (psi.create value)
+            let convertBack = mmHg.toPsi convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812.5<psi>, 42018.37672815)>]
+    [<TestCase(36.6<psi>, 1892.766262462)>]
+    [<TestCase(17.0<psi>, 879.1537284658)>]
+    let ``Convert known Psi to Millimetres Of Mercury`` (input, expectation) = 
+        psi.toMillimetresOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Psi to Inches Of Mercury and back`` () =
+        let property value =
+            let convertTo = psi.toInchesOfMercury (psi.create value)
+            let convertBack = inHg.toPsi convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55.55<psi>, 113.100948625)>]
+    [<TestCase(98.76<psi>, 201.0774020919)>]
+    [<TestCase(17.0<psi>, 34.6123515144)>]
+    let ``Convert known Psi to Inches Of Mercury`` (input, expectation) = 
+        psi.toInchesOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Torrs to Bars and back`` () =
         let property value =
             let convertTo = Torr.toBars (Torr.create value)
@@ -374,5 +1544,95 @@ module PressureTests =
     [<TestCase(900.0<Torr>, 17.4031)>]
     let ``Convert known Torrs to Psi`` (input, expectation) = 
         Torr.toPsi input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Torrs to Kilopascals and back`` () =
+        let property value =
+            let convertTo = Torr.toKilopascals (Torr.create value)
+            let convertBack = kPa.toTorrs convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<Torr>, 9.505884868421)>]
+    [<TestCase(98.76<Torr>, 13.16691710526)>]
+    [<TestCase(50.8<Torr>, 6.772776315789)>]
+    let ``Convert known Torrs to Kilopascals`` (input, expectation) = 
+        Torr.toKilopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Torrs to Hectopascals and back`` () =
+        let property value =
+            let convertTo = Torr.toHectopascals (Torr.create value)
+            let convertBack = hPa.toTorrs convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(98.76<Torr>, 131.6691710526)>]
+    [<TestCase(3.3<Torr>, 4.399638157895)>]
+    [<TestCase(7.89<Torr>, 10.51913486842)>]
+    let ``Convert known Torrs to Hectopascals`` (input, expectation) = 
+        Torr.toHectopascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Torrs to Megapascals and back`` () =
+        let property value =
+            let convertTo = Torr.toMegapascals (Torr.create value)
+            let convertBack = MPa.toTorrs convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(70000.0<Torr>, 9.332565789474)>]
+    [<TestCase(12340.0<Torr>, 1.645198026316)>]
+    [<TestCase(11000.0<Torr>, 1.466546052632)>]
+    let ``Convert known Torrs to Megapascals`` (input, expectation) = 
+        Torr.toMegapascals input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Torrs to Millimetres Of Mercury and back`` () =
+        let property value =
+            let convertTo = Torr.toMillimetresOfMercury (Torr.create value)
+            let convertBack = mmHg.toTorrs convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1<Torr>, 8.099998846023)>]
+    [<TestCase(7.0<Torr>, 6.999999002736)>]
+    [<TestCase(4.5<Torr>, 4.499999358902)>]
+    let ``Convert known Torrs to Millimetres Of Mercury`` (input, expectation) = 
+        Torr.toMillimetresOfMercury input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Torrs to Inches Of Mercury and back`` () =
+        let property value =
+            let convertTo = Torr.toInchesOfMercury (Torr.create value)
+            let convertBack = inHg.toTorrs convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(250.0<Torr>, 9.842518282812)>]
+    [<TestCase(812.5<Torr>, 31.98818441914)>]
+    [<TestCase(45.0<Torr>, 1.771653290906)>]
+    let ``Convert known Torrs to Inches Of Mercury`` (input, expectation) = 
+        Torr.toInchesOfMercury input
         |> should (equalWithin 0.01) expectation
 

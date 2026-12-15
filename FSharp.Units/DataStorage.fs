@@ -15,252 +15,989 @@ module DataStorage =
     type b =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<b> value
         /// Converts the supplied Bits value to Kilobits
-        static member toKilobits(value : float<b>) = k.create(float value / 1000.0)
+        static member toKilobits(value : float<b>) = kb.create(float value / 1000.0)
+        /// Converts the supplied Bits value to Kibibits
+        static member toKibibits(value : float<b>) = Kib.create(float value / 1024.0)
         /// Converts the supplied Bits value to Megabits
-        static member toMegabits(value : float<b>) = Mb.create(float value / 1e+6)
+        static member toMegabits(value : float<b>) = Mb.create(float value / 1.0e+6)
+        /// Converts the supplied Bits value to Mebibits
+        static member toMebibits(value : float<b>) = Mib.create(float value / 1048576.0)
         /// Converts the supplied Bits value to Gigabits
-        static member toGigabits(value : float<b>) = Gb.create(float value / 1e+9)
+        static member toGigabits(value : float<b>) = Gb.create(float value / 1.0e+9)
+        /// Converts the supplied Bits value to Gibibits
+        static member toGibibits(value : float<b>) = Gib.create(float value / 1073741824.0)
         /// Converts the supplied Bits value to Terabits
-        static member toTerabits(value : float<b>) = Tb.create(float value / 1e+12)
+        static member toTerabits(value : float<b>) = Tb.create(float value / 1.0e+12)
+        /// Converts the supplied Bits value to Tebibits
+        static member toTebibits(value : float<b>) = Tib.create(float value / 1099511627776.0)
+        /// Converts the supplied Bits value to Petabits
+        static member toPetabits(value : float<b>) = Pb.create(float value / 1.0e+15)
+        /// Converts the supplied Bits value to Pebibits
+        static member toPebibits(value : float<b>) = Pib.create(float value / 1125899906842624.0)
+        /// Converts the supplied Bits value to Bytes
+        static member toBytes(value : float<b>) = B.create(float value / 8.0)
         /// Converts the supplied Bits value to Kilobytes
         static member toKilobytes(value : float<b>) = KB.create(float value / 8000.0)
+        /// Converts the supplied Bits value to Kibibytes
+        static member toKibibytes(value : float<b>) = KiB.create(float value / 8192.0)
         /// Converts the supplied Bits value to Megabytes
-        static member toMegabytes(value : float<b>) = MB.create(float value / 8e+6)
+        static member toMegabytes(value : float<b>) = MB.create(float value / 8.0e+6)
+        /// Converts the supplied Bits value to Mebibytes
+        static member toMebibytes(value : float<b>) = MiB.create(float value / 8388608.0)
         /// Converts the supplied Bits value to Gigabytes
-        static member toGigabytes(value : float<b>) = GB.create(float value / 8e+9)
+        static member toGigabytes(value : float<b>) = GB.create(float value / 8.0e+9)
+        /// Converts the supplied Bits value to Gibibytes
+        static member toGibibytes(value : float<b>) = GiB.create(float value / 8589934592.0)
         /// Converts the supplied Bits value to Terabytes
-        static member toTerabytes(value : float<b>) = TB.create(float value / 8e+12)
-        /// Converts the supplied Bits value to Kibibits
-        static member toKibibits(value : float<b>) = kibibit.create(float value / 1024.0)
-        /// Converts the supplied Bits value to Mebibits
-        static member toMebibits(value : float<b>) = mebibit.create(float value / 1048576.0)
+        static member toTerabytes(value : float<b>) = TB.create(float value / 8.0e+12)
+        /// Converts the supplied Bits value to Tebibytes
+        static member toTebibytes(value : float<b>) = TiB.create(float value / 8796093022208.0)
+        /// Converts the supplied Bits value to Petabytes
+        static member toPetabytes(value : float<b>) = PB.create(float value / 8.0e+15)
+        /// Converts the supplied Bits value to Pebibytes
+        static member toPebibytes(value : float<b>) = PiB.create(float value / 9007199254740992.0)
+    and /// Bytes (B) units
+        [<Measure>] B =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<B> value
+        /// Converts the supplied Bytes value to Bits
+        static member toBits(value : float<B>) = b.create(float value * 8.0)
+        /// Converts the supplied Bytes value to Kilobits
+        static member toKilobits(value : float<B>) = kb.create(float value / 125.0)
+        /// Converts the supplied Bytes value to Kibibits
+        static member toKibibits(value : float<B>) = Kib.create(float value / 128.0)
+        /// Converts the supplied Bytes value to Megabits
+        static member toMegabits(value : float<B>) = Mb.create(float value / 125000.0)
+        /// Converts the supplied Bytes value to Mebibits
+        static member toMebibits(value : float<B>) = Mib.create(float value / 131072.0)
+        /// Converts the supplied Bytes value to Gigabits
+        static member toGigabits(value : float<B>) = Gb.create(float value / 1.25e+8)
+        /// Converts the supplied Bytes value to Gibibits
+        static member toGibibits(value : float<B>) = Gib.create(float value / 134217728.0)
+        /// Converts the supplied Bytes value to Terabits
+        static member toTerabits(value : float<B>) = Tb.create(float value / 1.25e+11)
+        /// Converts the supplied Bytes value to Tebibits
+        static member toTebibits(value : float<B>) = Tib.create(float value / 137438953472.0)
+        /// Converts the supplied Bytes value to Petabits
+        static member toPetabits(value : float<B>) = Pb.create(float value / 1.25e+14)
+        /// Converts the supplied Bytes value to Pebibits
+        static member toPebibits(value : float<B>) = Pib.create(float value / 140737488355328.0)
+        /// Converts the supplied Bytes value to Kilobytes
+        static member toKilobytes(value : float<B>) = KB.create(float value / 1000.0)
+        /// Converts the supplied Bytes value to Kibibytes
+        static member toKibibytes(value : float<B>) = KiB.create(float value / 1024.0)
+        /// Converts the supplied Bytes value to Megabytes
+        static member toMegabytes(value : float<B>) = MB.create(float value / 1.0e+6)
+        /// Converts the supplied Bytes value to Mebibytes
+        static member toMebibytes(value : float<B>) = MiB.create(float value / 1048576.0)
+        /// Converts the supplied Bytes value to Gigabytes
+        static member toGigabytes(value : float<B>) = GB.create(float value / 1.0e+9)
+        /// Converts the supplied Bytes value to Gibibytes
+        static member toGibibytes(value : float<B>) = GiB.create(float value / 1073741824.0)
+        /// Converts the supplied Bytes value to Terabytes
+        static member toTerabytes(value : float<B>) = TB.create(float value / 1.0e+12)
+        /// Converts the supplied Bytes value to Tebibytes
+        static member toTebibytes(value : float<B>) = TiB.create(float value / 1099511627776.0)
+        /// Converts the supplied Bytes value to Petabytes
+        static member toPetabytes(value : float<B>) = PB.create(float value / 1.0e+15)
+        /// Converts the supplied Bytes value to Pebibytes
+        static member toPebibytes(value : float<B>) = PiB.create(float value / 1125899906842624.0)
+    and /// Gibibits (Gib) units
+        [<Measure>] Gib =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Gib> value
+        /// Converts the supplied Gibibits value to Bits
+        static member toBits(value : float<Gib>) = b.create(float value * 1073741824.0)
+        /// Converts the supplied Gibibits value to Kilobits
+        static member toKilobits(value : float<Gib>) = kb.create(float value * 1073741.824)
+        /// Converts the supplied Gibibits value to Kibibits
+        static member toKibibits(value : float<Gib>) = Kib.create(float value * 1048576.0)
+        /// Converts the supplied Gibibits value to Megabits
+        static member toMegabits(value : float<Gib>) = Mb.create(float value * 1073.741824)
+        /// Converts the supplied Gibibits value to Mebibits
+        static member toMebibits(value : float<Gib>) = Mib.create(float value * 1024.0)
+        /// Converts the supplied Gibibits value to Gigabits
+        static member toGigabits(value : float<Gib>) = Gb.create(float value * 1.073741824)
+        /// Converts the supplied Gibibits value to Terabits
+        static member toTerabits(value : float<Gib>) = Tb.create(float value * 0.001073741824)
+        /// Converts the supplied Gibibits value to Tebibits
+        static member toTebibits(value : float<Gib>) = Tib.create(float value / 1024.0)
+        /// Converts the supplied Gibibits value to Petabits
+        static member toPetabits(value : float<Gib>) = Pb.create(float value * 0.000001073741824)
+        /// Converts the supplied Gibibits value to Pebibits
+        static member toPebibits(value : float<Gib>) = Pib.create(float value / 1048576.0)
+        /// Converts the supplied Gibibits value to Bytes
+        static member toBytes(value : float<Gib>) = B.create(float value * 134217728.0)
+        /// Converts the supplied Gibibits value to Kilobytes
+        static member toKilobytes(value : float<Gib>) = KB.create(float value * 134217.728)
+        /// Converts the supplied Gibibits value to Kibibytes
+        static member toKibibytes(value : float<Gib>) = KiB.create(float value * 131072.0)
+        /// Converts the supplied Gibibits value to Megabytes
+        static member toMegabytes(value : float<Gib>) = MB.create(float value * 134.217728)
+        /// Converts the supplied Gibibits value to Mebibytes
+        static member toMebibytes(value : float<Gib>) = MiB.create(float value * 128.0)
+        /// Converts the supplied Gibibits value to Gigabytes
+        static member toGigabytes(value : float<Gib>) = GB.create(float value * 0.134217728)
+        /// Converts the supplied Gibibits value to Gibibytes
+        static member toGibibytes(value : float<Gib>) = GiB.create(float value / 8.0)
+        /// Converts the supplied Gibibits value to Terabytes
+        static member toTerabytes(value : float<Gib>) = TB.create(float value * 0.000134217728)
+        /// Converts the supplied Gibibits value to Tebibytes
+        static member toTebibytes(value : float<Gib>) = TiB.create(float value / 8192.0)
+        /// Converts the supplied Gibibits value to Petabytes
+        static member toPetabytes(value : float<Gib>) = PB.create(float value * 1.34217728e-7)
+        /// Converts the supplied Gibibits value to Pebibytes
+        static member toPebibytes(value : float<Gib>) = PiB.create(float value / 8388608.0)
+    and /// Gibibytes (GiB) units
+        [<Measure>] GiB =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<GiB> value
+        /// Converts the supplied Gibibytes value to Bits
+        static member toBits(value : float<GiB>) = b.create(float value * 8589934592.0)
+        /// Converts the supplied Gibibytes value to Kilobits
+        static member toKilobits(value : float<GiB>) = kb.create(float value * 8589934.592)
+        /// Converts the supplied Gibibytes value to Kibibits
+        static member toKibibits(value : float<GiB>) = Kib.create(float value * 8388608.0)
+        /// Converts the supplied Gibibytes value to Megabits
+        static member toMegabits(value : float<GiB>) = Mb.create(float value * 8589.934592)
+        /// Converts the supplied Gibibytes value to Mebibits
+        static member toMebibits(value : float<GiB>) = Mib.create(float value * 8192.0)
+        /// Converts the supplied Gibibytes value to Gigabits
+        static member toGigabits(value : float<GiB>) = Gb.create(float value * 8.589934592)
+        /// Converts the supplied Gibibytes value to Gibibits
+        static member toGibibits(value : float<GiB>) = Gib.create(float value * 8.0)
+        /// Converts the supplied Gibibytes value to Terabits
+        static member toTerabits(value : float<GiB>) = Tb.create(float value * 0.008589934592)
+        /// Converts the supplied Gibibytes value to Tebibits
+        static member toTebibits(value : float<GiB>) = Tib.create(float value / 128.0)
+        /// Converts the supplied Gibibytes value to Petabits
+        static member toPetabits(value : float<GiB>) = Pb.create(float value * 0.000008589934592)
+        /// Converts the supplied Gibibytes value to Pebibits
+        static member toPebibits(value : float<GiB>) = Pib.create(float value / 131072.0)
+        /// Converts the supplied Gibibytes value to Bytes
+        static member toBytes(value : float<GiB>) = B.create(float value * 1073741824.0)
+        /// Converts the supplied Gibibytes value to Kilobytes
+        static member toKilobytes(value : float<GiB>) = KB.create(float value * 1073741.824)
+        /// Converts the supplied Gibibytes value to Kibibytes
+        static member toKibibytes(value : float<GiB>) = KiB.create(float value * 1048576.0)
+        /// Converts the supplied Gibibytes value to Megabytes
+        static member toMegabytes(value : float<GiB>) = MB.create(float value * 1073.741824)
+        /// Converts the supplied Gibibytes value to Mebibytes
+        static member toMebibytes(value : float<GiB>) = MiB.create(float value * 1024.0)
+        /// Converts the supplied Gibibytes value to Gigabytes
+        static member toGigabytes(value : float<GiB>) = GB.create(float value * 1.073741824)
+        /// Converts the supplied Gibibytes value to Terabytes
+        static member toTerabytes(value : float<GiB>) = TB.create(float value * 0.001073741824)
+        /// Converts the supplied Gibibytes value to Tebibytes
+        static member toTebibytes(value : float<GiB>) = TiB.create(float value / 1024.0)
+        /// Converts the supplied Gibibytes value to Petabytes
+        static member toPetabytes(value : float<GiB>) = PB.create(float value * 0.000001073741824)
+        /// Converts the supplied Gibibytes value to Pebibytes
+        static member toPebibytes(value : float<GiB>) = PiB.create(float value / 1048576.0)
     and /// Gigabits (Gb) units
         [<Measure>] Gb =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Gb> value
         /// Converts the supplied Gigabits value to Bits
-        static member toBits(value : float<Gb>) = b.create(float value * 1e+9)
+        static member toBits(value : float<Gb>) = b.create(float value * 1.0e+9)
         /// Converts the supplied Gigabits value to Kilobits
-        static member toKilobits(value : float<Gb>) = k.create(float value * 1e+6)
+        static member toKilobits(value : float<Gb>) = kb.create(float value * 1.0e+6)
+        /// Converts the supplied Gigabits value to Kibibits
+        static member toKibibits(value : float<Gb>) = Kib.create(float value * 976562.5)
         /// Converts the supplied Gigabits value to Megabits
         static member toMegabits(value : float<Gb>) = Mb.create(float value * 1000.0)
+        /// Converts the supplied Gigabits value to Mebibits
+        static member toMebibits(value : float<Gb>) = Mib.create(float value * 953.67431640625)
+        /// Converts the supplied Gigabits value to Gibibits
+        static member toGibibits(value : float<Gb>) = Gib.create(float value / 1.073741824)
         /// Converts the supplied Gigabits value to Terabits
         static member toTerabits(value : float<Gb>) = Tb.create(float value / 1000.0)
+        /// Converts the supplied Gigabits value to Tebibits
+        static member toTebibits(value : float<Gb>) = Tib.create(float value / 1099.511627776)
+        /// Converts the supplied Gigabits value to Petabits
+        static member toPetabits(value : float<Gb>) = Pb.create(float value / 1.0e+6)
+        /// Converts the supplied Gigabits value to Pebibits
+        static member toPebibits(value : float<Gb>) = Pib.create(float value / 1125899.906842624)
+        /// Converts the supplied Gigabits value to Bytes
+        static member toBytes(value : float<Gb>) = B.create(float value * 1.25e+8)
         /// Converts the supplied Gigabits value to Kilobytes
         static member toKilobytes(value : float<Gb>) = KB.create(float value * 125000.0)
+        /// Converts the supplied Gigabits value to Kibibytes
+        static member toKibibytes(value : float<Gb>) = KiB.create(float value / 0.000008192)
         /// Converts the supplied Gigabits value to Megabytes
         static member toMegabytes(value : float<Gb>) = MB.create(float value * 125.0)
+        /// Converts the supplied Gigabits value to Mebibytes
+        static member toMebibytes(value : float<Gb>) = MiB.create(float value / 0.008388608)
         /// Converts the supplied Gigabits value to Gigabytes
         static member toGigabytes(value : float<Gb>) = GB.create(float value / 8.0)
+        /// Converts the supplied Gigabits value to Gibibytes
+        static member toGibibytes(value : float<Gb>) = GiB.create(float value / 8.589934592)
         /// Converts the supplied Gigabits value to Terabytes
         static member toTerabytes(value : float<Gb>) = TB.create(float value / 8000.0)
-        /// Converts the supplied Gigabits value to Kibibits
-        static member toKibibits(value : float<Gb>) = kibibit.create(float value * 976562.5)
-        /// Converts the supplied Gigabits value to Mebibits
-        static member toMebibits(value : float<Gb>) = mebibit.create(float value * 953.67431640625)
+        /// Converts the supplied Gigabits value to Tebibytes
+        static member toTebibytes(value : float<Gb>) = TiB.create(float value / 8796.093022208)
+        /// Converts the supplied Gigabits value to Petabytes
+        static member toPetabytes(value : float<Gb>) = PB.create(float value / 8.0e+6)
+        /// Converts the supplied Gigabits value to Pebibytes
+        static member toPebibytes(value : float<Gb>) = PiB.create(float value / 9007199.254740992)
     and /// Gigabytes (GB) units
         [<Measure>] GB =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<GB> value
         /// Converts the supplied Gigabytes value to Bits
-        static member toBits(value : float<GB>) = b.create(float value * 8e+9)
+        static member toBits(value : float<GB>) = b.create(float value * 8.0e+9)
         /// Converts the supplied Gigabytes value to Kilobits
-        static member toKilobits(value : float<GB>) = k.create(float value * 8e+6)
+        static member toKilobits(value : float<GB>) = kb.create(float value * 8.0e+6)
+        /// Converts the supplied Gigabytes value to Kibibits
+        static member toKibibits(value : float<GB>) = Kib.create(float value * 7812500.0)
         /// Converts the supplied Gigabytes value to Megabits
         static member toMegabits(value : float<GB>) = Mb.create(float value * 8000.0)
+        /// Converts the supplied Gigabytes value to Mebibits
+        static member toMebibits(value : float<GB>) = Mib.create(float value / 0.000131072)
         /// Converts the supplied Gigabytes value to Gigabits
         static member toGigabits(value : float<GB>) = Gb.create(float value * 8.0)
+        /// Converts the supplied Gigabytes value to Gibibits
+        static member toGibibits(value : float<GB>) = Gib.create(float value / 0.134217728)
         /// Converts the supplied Gigabytes value to Terabits
         static member toTerabits(value : float<GB>) = Tb.create(float value / 125.0)
+        /// Converts the supplied Gigabytes value to Tebibits
+        static member toTebibits(value : float<GB>) = Tib.create(float value / 137.438953472)
+        /// Converts the supplied Gigabytes value to Petabits
+        static member toPetabits(value : float<GB>) = Pb.create(float value / 125000.0)
+        /// Converts the supplied Gigabytes value to Pebibits
+        static member toPebibits(value : float<GB>) = Pib.create(float value / 140737.488355328)
+        /// Converts the supplied Gigabytes value to Bytes
+        static member toBytes(value : float<GB>) = B.create(float value * 1.0e+9)
         /// Converts the supplied Gigabytes value to Kilobytes
-        static member toKilobytes(value : float<GB>) = KB.create(float value * 1e+6)
+        static member toKilobytes(value : float<GB>) = KB.create(float value * 1.0e+6)
+        /// Converts the supplied Gigabytes value to Kibibytes
+        static member toKibibytes(value : float<GB>) = KiB.create(float value / 0.000001024)
         /// Converts the supplied Gigabytes value to Megabytes
         static member toMegabytes(value : float<GB>) = MB.create(float value * 1000.0)
+        /// Converts the supplied Gigabytes value to Mebibytes
+        static member toMebibytes(value : float<GB>) = MiB.create(float value / 0.001048576)
+        /// Converts the supplied Gigabytes value to Gibibytes
+        static member toGibibytes(value : float<GB>) = GiB.create(float value / 1.073741824)
         /// Converts the supplied Gigabytes value to Terabytes
         static member toTerabytes(value : float<GB>) = TB.create(float value / 1000.0)
-        /// Converts the supplied Gigabytes value to Kibibits
-        static member toKibibits(value : float<GB>) = kibibit.create(float value * 7812500.0)
-        /// Converts the supplied Gigabytes value to Mebibits
-        static member toMebibits(value : float<GB>) = mebibit.create(float value * 7629.39)
-    and /// Kibibits (kibibit) units
-        [<Measure>] kibibit =
-        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<kibibit> value
+        /// Converts the supplied Gigabytes value to Tebibytes
+        static member toTebibytes(value : float<GB>) = TiB.create(float value / 1099.511627776)
+        /// Converts the supplied Gigabytes value to Petabytes
+        static member toPetabytes(value : float<GB>) = PB.create(float value / 1.0e+6)
+        /// Converts the supplied Gigabytes value to Pebibytes
+        static member toPebibytes(value : float<GB>) = PiB.create(float value / 1125899.906842624)
+    and /// Kibibits (Kib) units
+        [<Measure>] Kib =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Kib> value
         /// Converts the supplied Kibibits value to Bits
-        static member toBits(value : float<kibibit>) = b.create(float value * 1024.0)
+        static member toBits(value : float<Kib>) = b.create(float value * 1024.0)
         /// Converts the supplied Kibibits value to Kilobits
-        static member toKilobits(value : float<kibibit>) = k.create(float value * 1.024)
+        static member toKilobits(value : float<Kib>) = kb.create(float value * 1.024)
         /// Converts the supplied Kibibits value to Megabits
-        static member toMegabits(value : float<kibibit>) = Mb.create(float value / 976.563)
-        /// Converts the supplied Kibibits value to Gigabits
-        static member toGigabits(value : float<kibibit>) = Gb.create(float value / 976562.5)
-        /// Converts the supplied Kibibits value to Terabits
-        static member toTerabits(value : float<kibibit>) = Tb.create(float value / 976562500.0)
-        /// Converts the supplied Kibibits value to Kilobytes
-        static member toKilobytes(value : float<kibibit>) = KB.create(float value / 7.8125)
-        /// Converts the supplied Kibibits value to Megabytes
-        static member toMegabytes(value : float<kibibit>) = MB.create(float value / 7812.5)
-        /// Converts the supplied Kibibits value to Gigabytes
-        static member toGigabytes(value : float<kibibit>) = GB.create(float value / 7812500.0)
-        /// Converts the supplied Kibibits value to Terabytes
-        static member toTerabytes(value : float<kibibit>) = TB.create(float value / 7812500000.0)
+        static member toMegabits(value : float<Kib>) = Mb.create(float value * 0.001024)
         /// Converts the supplied Kibibits value to Mebibits
-        static member toMebibits(value : float<kibibit>) = mebibit.create(float value / 1024.0)
-    and /// Kilobits (k) units
-        [<Measure>] k =
-        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<k> value
+        static member toMebibits(value : float<Kib>) = Mib.create(float value / 1024.0)
+        /// Converts the supplied Kibibits value to Gigabits
+        static member toGigabits(value : float<Kib>) = Gb.create(float value / 976562.5)
+        /// Converts the supplied Kibibits value to Gibibits
+        static member toGibibits(value : float<Kib>) = Gib.create(float value / 1048576.0)
+        /// Converts the supplied Kibibits value to Terabits
+        static member toTerabits(value : float<Kib>) = Tb.create(float value / 976562500.0)
+        /// Converts the supplied Kibibits value to Tebibits
+        static member toTebibits(value : float<Kib>) = Tib.create(float value / 1073741824.0)
+        /// Converts the supplied Kibibits value to Petabits
+        static member toPetabits(value : float<Kib>) = Pb.create(float value / 976562500000.0)
+        /// Converts the supplied Kibibits value to Pebibits
+        static member toPebibits(value : float<Kib>) = Pib.create(float value / 1099511627776.0)
+        /// Converts the supplied Kibibits value to Bytes
+        static member toBytes(value : float<Kib>) = B.create(float value * 128.0)
+        /// Converts the supplied Kibibits value to Kilobytes
+        static member toKilobytes(value : float<Kib>) = KB.create(float value / 7.8125)
+        /// Converts the supplied Kibibits value to Kibibytes
+        static member toKibibytes(value : float<Kib>) = KiB.create(float value / 8.0)
+        /// Converts the supplied Kibibits value to Megabytes
+        static member toMegabytes(value : float<Kib>) = MB.create(float value / 7812.5)
+        /// Converts the supplied Kibibits value to Mebibytes
+        static member toMebibytes(value : float<Kib>) = MiB.create(float value / 8192.0)
+        /// Converts the supplied Kibibits value to Gigabytes
+        static member toGigabytes(value : float<Kib>) = GB.create(float value / 7812500.0)
+        /// Converts the supplied Kibibits value to Gibibytes
+        static member toGibibytes(value : float<Kib>) = GiB.create(float value / 8388608.0)
+        /// Converts the supplied Kibibits value to Terabytes
+        static member toTerabytes(value : float<Kib>) = TB.create(float value / 7812500000.0)
+        /// Converts the supplied Kibibits value to Tebibytes
+        static member toTebibytes(value : float<Kib>) = TiB.create(float value / 8589934592.0)
+        /// Converts the supplied Kibibits value to Petabytes
+        static member toPetabytes(value : float<Kib>) = PB.create(float value / 7812500000000.0)
+        /// Converts the supplied Kibibits value to Pebibytes
+        static member toPebibytes(value : float<Kib>) = PiB.create(float value / 8796093022208.0)
+    and /// Kibibytes (KiB) units
+        [<Measure>] KiB =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<KiB> value
+        /// Converts the supplied Kibibytes value to Bits
+        static member toBits(value : float<KiB>) = b.create(float value * 8192.0)
+        /// Converts the supplied Kibibytes value to Kilobits
+        static member toKilobits(value : float<KiB>) = kb.create(float value * 8.192)
+        /// Converts the supplied Kibibytes value to Kibibits
+        static member toKibibits(value : float<KiB>) = Kib.create(float value * 8.0)
+        /// Converts the supplied Kibibytes value to Megabits
+        static member toMegabits(value : float<KiB>) = Mb.create(float value * 0.008192)
+        /// Converts the supplied Kibibytes value to Mebibits
+        static member toMebibits(value : float<KiB>) = Mib.create(float value / 128.0)
+        /// Converts the supplied Kibibytes value to Gigabits
+        static member toGigabits(value : float<KiB>) = Gb.create(float value * 0.000008192)
+        /// Converts the supplied Kibibytes value to Gibibits
+        static member toGibibits(value : float<KiB>) = Gib.create(float value / 131072.0)
+        /// Converts the supplied Kibibytes value to Terabits
+        static member toTerabits(value : float<KiB>) = Tb.create(float value * 8.192e-9)
+        /// Converts the supplied Kibibytes value to Tebibits
+        static member toTebibits(value : float<KiB>) = Tib.create(float value / 134217728.0)
+        /// Converts the supplied Kibibytes value to Petabits
+        static member toPetabits(value : float<KiB>) = Pb.create(float value / 122070312500.0)
+        /// Converts the supplied Kibibytes value to Pebibits
+        static member toPebibits(value : float<KiB>) = Pib.create(float value / 137438953472.0)
+        /// Converts the supplied Kibibytes value to Bytes
+        static member toBytes(value : float<KiB>) = B.create(float value * 1024.0)
+        /// Converts the supplied Kibibytes value to Kilobytes
+        static member toKilobytes(value : float<KiB>) = KB.create(float value * 1.024)
+        /// Converts the supplied Kibibytes value to Megabytes
+        static member toMegabytes(value : float<KiB>) = MB.create(float value * 0.001024)
+        /// Converts the supplied Kibibytes value to Mebibytes
+        static member toMebibytes(value : float<KiB>) = MiB.create(float value / 1024.0)
+        /// Converts the supplied Kibibytes value to Gigabytes
+        static member toGigabytes(value : float<KiB>) = GB.create(float value * 0.000001024)
+        /// Converts the supplied Kibibytes value to Gibibytes
+        static member toGibibytes(value : float<KiB>) = GiB.create(float value / 1048576.0)
+        /// Converts the supplied Kibibytes value to Terabytes
+        static member toTerabytes(value : float<KiB>) = TB.create(float value / 976562500.0)
+        /// Converts the supplied Kibibytes value to Tebibytes
+        static member toTebibytes(value : float<KiB>) = TiB.create(float value / 1073741824.0)
+        /// Converts the supplied Kibibytes value to Petabytes
+        static member toPetabytes(value : float<KiB>) = PB.create(float value / 976562500000.0)
+        /// Converts the supplied Kibibytes value to Pebibytes
+        static member toPebibytes(value : float<KiB>) = PiB.create(float value / 1099511627776.0)
+    and /// Kilobits (kb) units
+        [<Measure>] kb =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<kb> value
         /// Converts the supplied Kilobits value to Bits
-        static member toBits(value : float<k>) = b.create(float value * 1000.0)
-        /// Converts the supplied Kilobits value to Megabits
-        static member toMegabits(value : float<k>) = Mb.create(float value / 1000.0)
-        /// Converts the supplied Kilobits value to Gigabits
-        static member toGigabits(value : float<k>) = Gb.create(float value / 1e+6)
-        /// Converts the supplied Kilobits value to Terabits
-        static member toTerabits(value : float<k>) = Tb.create(float value / 1e+9)
-        /// Converts the supplied Kilobits value to Kilobytes
-        static member toKilobytes(value : float<k>) = KB.create(float value / 8.0)
-        /// Converts the supplied Kilobits value to Megabytes
-        static member toMegabytes(value : float<k>) = MB.create(float value / 8000.0)
-        /// Converts the supplied Kilobits value to Gigabytes
-        static member toGigabytes(value : float<k>) = GB.create(float value / 8e+6)
-        /// Converts the supplied Kilobits value to Terabytes
-        static member toTerabytes(value : float<k>) = TB.create(float value / 8e+9)
+        static member toBits(value : float<kb>) = b.create(float value * 1000.0)
         /// Converts the supplied Kilobits value to Kibibits
-        static member toKibibits(value : float<k>) = kibibit.create(float value / 1.024)
+        static member toKibibits(value : float<kb>) = Kib.create(float value / 1.024)
+        /// Converts the supplied Kilobits value to Megabits
+        static member toMegabits(value : float<kb>) = Mb.create(float value / 1000.0)
         /// Converts the supplied Kilobits value to Mebibits
-        static member toMebibits(value : float<k>) = mebibit.create(float value / 1048.58)
+        static member toMebibits(value : float<kb>) = Mib.create(float value / 1048.576)
+        /// Converts the supplied Kilobits value to Gigabits
+        static member toGigabits(value : float<kb>) = Gb.create(float value / 1.0e+6)
+        /// Converts the supplied Kilobits value to Gibibits
+        static member toGibibits(value : float<kb>) = Gib.create(float value / 1073741.824)
+        /// Converts the supplied Kilobits value to Terabits
+        static member toTerabits(value : float<kb>) = Tb.create(float value / 1.0e+9)
+        /// Converts the supplied Kilobits value to Tebibits
+        static member toTebibits(value : float<kb>) = Tib.create(float value / 1099511627.776)
+        /// Converts the supplied Kilobits value to Petabits
+        static member toPetabits(value : float<kb>) = Pb.create(float value / 1.0e+12)
+        /// Converts the supplied Kilobits value to Pebibits
+        static member toPebibits(value : float<kb>) = Pib.create(float value / 1125899906842.624)
+        /// Converts the supplied Kilobits value to Bytes
+        static member toBytes(value : float<kb>) = B.create(float value * 125.0)
+        /// Converts the supplied Kilobits value to Kilobytes
+        static member toKilobytes(value : float<kb>) = KB.create(float value / 8.0)
+        /// Converts the supplied Kilobits value to Kibibytes
+        static member toKibibytes(value : float<kb>) = KiB.create(float value / 8.192)
+        /// Converts the supplied Kilobits value to Megabytes
+        static member toMegabytes(value : float<kb>) = MB.create(float value / 8000.0)
+        /// Converts the supplied Kilobits value to Mebibytes
+        static member toMebibytes(value : float<kb>) = MiB.create(float value / 8388.608)
+        /// Converts the supplied Kilobits value to Gigabytes
+        static member toGigabytes(value : float<kb>) = GB.create(float value / 8.0e+6)
+        /// Converts the supplied Kilobits value to Gibibytes
+        static member toGibibytes(value : float<kb>) = GiB.create(float value / 8589934.592)
+        /// Converts the supplied Kilobits value to Terabytes
+        static member toTerabytes(value : float<kb>) = TB.create(float value / 8.0e+9)
+        /// Converts the supplied Kilobits value to Tebibytes
+        static member toTebibytes(value : float<kb>) = TiB.create(float value / 8796093022.208)
+        /// Converts the supplied Kilobits value to Petabytes
+        static member toPetabytes(value : float<kb>) = PB.create(float value / 8.0e+12)
+        /// Converts the supplied Kilobits value to Pebibytes
+        static member toPebibytes(value : float<kb>) = PiB.create(float value / 9007199254740.992)
     and /// Kilobytes (KB) units
         [<Measure>] KB =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<KB> value
         /// Converts the supplied Kilobytes value to Bits
         static member toBits(value : float<KB>) = b.create(float value * 8000.0)
         /// Converts the supplied Kilobytes value to Kilobits
-        static member toKilobits(value : float<KB>) = k.create(float value * 8.0)
+        static member toKilobits(value : float<KB>) = kb.create(float value * 8.0)
+        /// Converts the supplied Kilobytes value to Kibibits
+        static member toKibibits(value : float<KB>) = Kib.create(float value * 7.8125)
         /// Converts the supplied Kilobytes value to Megabits
         static member toMegabits(value : float<KB>) = Mb.create(float value / 125.0)
+        /// Converts the supplied Kilobytes value to Mebibits
+        static member toMebibits(value : float<KB>) = Mib.create(float value / 131.072)
         /// Converts the supplied Kilobytes value to Gigabits
         static member toGigabits(value : float<KB>) = Gb.create(float value / 125000.0)
+        /// Converts the supplied Kilobytes value to Gibibits
+        static member toGibibits(value : float<KB>) = Gib.create(float value / 134217.728)
         /// Converts the supplied Kilobytes value to Terabits
         static member toTerabits(value : float<KB>) = Tb.create(float value / 1.25e+8)
+        /// Converts the supplied Kilobytes value to Tebibits
+        static member toTebibits(value : float<KB>) = Tib.create(float value / 137438953.472)
+        /// Converts the supplied Kilobytes value to Petabits
+        static member toPetabits(value : float<KB>) = Pb.create(float value / 1.25e+11)
+        /// Converts the supplied Kilobytes value to Pebibits
+        static member toPebibits(value : float<KB>) = Pib.create(float value / 140737488355.328)
+        /// Converts the supplied Kilobytes value to Bytes
+        static member toBytes(value : float<KB>) = B.create(float value * 1000.0)
+        /// Converts the supplied Kilobytes value to Kibibytes
+        static member toKibibytes(value : float<KB>) = KiB.create(float value / 1.024)
         /// Converts the supplied Kilobytes value to Megabytes
         static member toMegabytes(value : float<KB>) = MB.create(float value / 1000.0)
+        /// Converts the supplied Kilobytes value to Mebibytes
+        static member toMebibytes(value : float<KB>) = MiB.create(float value / 1048.576)
         /// Converts the supplied Kilobytes value to Gigabytes
-        static member toGigabytes(value : float<KB>) = GB.create(float value / 1e+6)
+        static member toGigabytes(value : float<KB>) = GB.create(float value / 1.0e+6)
+        /// Converts the supplied Kilobytes value to Gibibytes
+        static member toGibibytes(value : float<KB>) = GiB.create(float value / 1073741.824)
         /// Converts the supplied Kilobytes value to Terabytes
-        static member toTerabytes(value : float<KB>) = TB.create(float value / 1e+9)
-        /// Converts the supplied Kilobytes value to Kibibits
-        static member toKibibits(value : float<KB>) = kibibit.create(float value * 7.8125)
-        /// Converts the supplied Kilobytes value to Mebibits
-        static member toMebibits(value : float<KB>) = mebibit.create(float value * 0.00762939)
-    and /// Mebibits (mebibit) units
-        [<Measure>] mebibit =
-        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<mebibit> value
+        static member toTerabytes(value : float<KB>) = TB.create(float value / 1.0e+9)
+        /// Converts the supplied Kilobytes value to Tebibytes
+        static member toTebibytes(value : float<KB>) = TiB.create(float value / 1099511627.776)
+        /// Converts the supplied Kilobytes value to Petabytes
+        static member toPetabytes(value : float<KB>) = PB.create(float value / 1.0e+12)
+        /// Converts the supplied Kilobytes value to Pebibytes
+        static member toPebibytes(value : float<KB>) = PiB.create(float value / 1125899906842.624)
+    and /// Mebibits (Mib) units
+        [<Measure>] Mib =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Mib> value
         /// Converts the supplied Mebibits value to Bits
-        static member toBits(value : float<mebibit>) = b.create(float value * 1048576.0)
+        static member toBits(value : float<Mib>) = b.create(float value * 1048576.0)
         /// Converts the supplied Mebibits value to Kilobits
-        static member toKilobits(value : float<mebibit>) = k.create(float value * 1048.58)
-        /// Converts the supplied Mebibits value to Megabits
-        static member toMegabits(value : float<mebibit>) = Mb.create(float value * 1.04858)
-        /// Converts the supplied Mebibits value to Gigabits
-        static member toGigabits(value : float<mebibit>) = Gb.create(float value / 953.67431640625)
-        /// Converts the supplied Mebibits value to Terabits
-        static member toTerabits(value : float<mebibit>) = Tb.create(float value / 953674.0)
-        /// Converts the supplied Mebibits value to Kilobytes
-        static member toKilobytes(value : float<mebibit>) = KB.create(float value / 0.00762939)
-        /// Converts the supplied Mebibits value to Megabytes
-        static member toMegabytes(value : float<mebibit>) = MB.create(float value / 7.62939)
-        /// Converts the supplied Mebibits value to Gigabytes
-        static member toGigabytes(value : float<mebibit>) = GB.create(float value / 7629.39)
-        /// Converts the supplied Mebibits value to Terabytes
-        static member toTerabytes(value : float<mebibit>) = TB.create(float value * 0.000000131072)
+        static member toKilobits(value : float<Mib>) = kb.create(float value * 1048.576)
         /// Converts the supplied Mebibits value to Kibibits
-        static member toKibibits(value : float<mebibit>) = kibibit.create(float value * 1024.0)
+        static member toKibibits(value : float<Mib>) = Kib.create(float value * 1024.0)
+        /// Converts the supplied Mebibits value to Megabits
+        static member toMegabits(value : float<Mib>) = Mb.create(float value * 1.048576)
+        /// Converts the supplied Mebibits value to Gigabits
+        static member toGigabits(value : float<Mib>) = Gb.create(float value / 953.67431640625)
+        /// Converts the supplied Mebibits value to Gibibits
+        static member toGibibits(value : float<Mib>) = Gib.create(float value / 1024.0)
+        /// Converts the supplied Mebibits value to Terabits
+        static member toTerabits(value : float<Mib>) = Tb.create(float value * 0.000001048576)
+        /// Converts the supplied Mebibits value to Tebibits
+        static member toTebibits(value : float<Mib>) = Tib.create(float value / 1048576.0)
+        /// Converts the supplied Mebibits value to Petabits
+        static member toPetabits(value : float<Mib>) = Pb.create(float value * 1.048576e-9)
+        /// Converts the supplied Mebibits value to Pebibits
+        static member toPebibits(value : float<Mib>) = Pib.create(float value / 1073741824.0)
+        /// Converts the supplied Mebibits value to Bytes
+        static member toBytes(value : float<Mib>) = B.create(float value * 131072.0)
+        /// Converts the supplied Mebibits value to Kilobytes
+        static member toKilobytes(value : float<Mib>) = KB.create(float value * 131.072)
+        /// Converts the supplied Mebibits value to Kibibytes
+        static member toKibibytes(value : float<Mib>) = KiB.create(float value * 128.0)
+        /// Converts the supplied Mebibits value to Megabytes
+        static member toMegabytes(value : float<Mib>) = MB.create(float value * 0.131072)
+        /// Converts the supplied Mebibits value to Mebibytes
+        static member toMebibytes(value : float<Mib>) = MiB.create(float value / 8.0)
+        /// Converts the supplied Mebibits value to Gigabytes
+        static member toGigabytes(value : float<Mib>) = GB.create(float value * 0.000131072)
+        /// Converts the supplied Mebibits value to Gibibytes
+        static member toGibibytes(value : float<Mib>) = GiB.create(float value / 8192.0)
+        /// Converts the supplied Mebibits value to Terabytes
+        static member toTerabytes(value : float<Mib>) = TB.create(float value * 0.000000131072)
+        /// Converts the supplied Mebibits value to Tebibytes
+        static member toTebibytes(value : float<Mib>) = TiB.create(float value / 8388608.0)
+        /// Converts the supplied Mebibits value to Petabytes
+        static member toPetabytes(value : float<Mib>) = PB.create(float value * 1.31072e-10)
+        /// Converts the supplied Mebibits value to Pebibytes
+        static member toPebibytes(value : float<Mib>) = PiB.create(float value / 8589934592.0)
+    and /// Mebibytes (MiB) units
+        [<Measure>] MiB =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<MiB> value
+        /// Converts the supplied Mebibytes value to Bits
+        static member toBits(value : float<MiB>) = b.create(float value * 8388608.0)
+        /// Converts the supplied Mebibytes value to Kilobits
+        static member toKilobits(value : float<MiB>) = kb.create(float value * 8388.608)
+        /// Converts the supplied Mebibytes value to Kibibits
+        static member toKibibits(value : float<MiB>) = Kib.create(float value * 8192.0)
+        /// Converts the supplied Mebibytes value to Megabits
+        static member toMegabits(value : float<MiB>) = Mb.create(float value * 8.388608)
+        /// Converts the supplied Mebibytes value to Mebibits
+        static member toMebibits(value : float<MiB>) = Mib.create(float value * 8.0)
+        /// Converts the supplied Mebibytes value to Gigabits
+        static member toGigabits(value : float<MiB>) = Gb.create(float value * 0.008388608)
+        /// Converts the supplied Mebibytes value to Gibibits
+        static member toGibibits(value : float<MiB>) = Gib.create(float value / 128.0)
+        /// Converts the supplied Mebibytes value to Terabits
+        static member toTerabits(value : float<MiB>) = Tb.create(float value * 0.000008388608)
+        /// Converts the supplied Mebibytes value to Tebibits
+        static member toTebibits(value : float<MiB>) = Tib.create(float value / 131072.0)
+        /// Converts the supplied Mebibytes value to Petabits
+        static member toPetabits(value : float<MiB>) = Pb.create(float value * 8.388608e-9)
+        /// Converts the supplied Mebibytes value to Pebibits
+        static member toPebibits(value : float<MiB>) = Pib.create(float value / 134217728.0)
+        /// Converts the supplied Mebibytes value to Bytes
+        static member toBytes(value : float<MiB>) = B.create(float value * 1048576.0)
+        /// Converts the supplied Mebibytes value to Kilobytes
+        static member toKilobytes(value : float<MiB>) = KB.create(float value * 1048.576)
+        /// Converts the supplied Mebibytes value to Kibibytes
+        static member toKibibytes(value : float<MiB>) = KiB.create(float value * 1024.0)
+        /// Converts the supplied Mebibytes value to Megabytes
+        static member toMegabytes(value : float<MiB>) = MB.create(float value * 1.048576)
+        /// Converts the supplied Mebibytes value to Gigabytes
+        static member toGigabytes(value : float<MiB>) = GB.create(float value * 0.001048576)
+        /// Converts the supplied Mebibytes value to Gibibytes
+        static member toGibibytes(value : float<MiB>) = GiB.create(float value / 1024.0)
+        /// Converts the supplied Mebibytes value to Terabytes
+        static member toTerabytes(value : float<MiB>) = TB.create(float value * 0.000001048576)
+        /// Converts the supplied Mebibytes value to Tebibytes
+        static member toTebibytes(value : float<MiB>) = TiB.create(float value / 1048576.0)
+        /// Converts the supplied Mebibytes value to Petabytes
+        static member toPetabytes(value : float<MiB>) = PB.create(float value * 1.048576e-9)
+        /// Converts the supplied Mebibytes value to Pebibytes
+        static member toPebibytes(value : float<MiB>) = PiB.create(float value / 1073741824.0)
     and /// Megabits (Mb) units
         [<Measure>] Mb =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Mb> value
         /// Converts the supplied Megabits value to Bits
-        static member toBits(value : float<Mb>) = b.create(float value * 1e+6)
+        static member toBits(value : float<Mb>) = b.create(float value * 1.0e+6)
         /// Converts the supplied Megabits value to Kilobits
-        static member toKilobits(value : float<Mb>) = k.create(float value * 1000.0)
+        static member toKilobits(value : float<Mb>) = kb.create(float value * 1000.0)
+        /// Converts the supplied Megabits value to Kibibits
+        static member toKibibits(value : float<Mb>) = Kib.create(float value / 0.001024)
+        /// Converts the supplied Megabits value to Mebibits
+        static member toMebibits(value : float<Mb>) = Mib.create(float value / 1.048576)
         /// Converts the supplied Megabits value to Gigabits
         static member toGigabits(value : float<Mb>) = Gb.create(float value / 1000.0)
+        /// Converts the supplied Megabits value to Gibibits
+        static member toGibibits(value : float<Mb>) = Gib.create(float value / 1073.741824)
         /// Converts the supplied Megabits value to Terabits
-        static member toTerabits(value : float<Mb>) = Tb.create(float value / 1e+6)
+        static member toTerabits(value : float<Mb>) = Tb.create(float value / 1.0e+6)
+        /// Converts the supplied Megabits value to Tebibits
+        static member toTebibits(value : float<Mb>) = Tib.create(float value / 1099511.627776)
+        /// Converts the supplied Megabits value to Petabits
+        static member toPetabits(value : float<Mb>) = Pb.create(float value / 1.0e+9)
+        /// Converts the supplied Megabits value to Pebibits
+        static member toPebibits(value : float<Mb>) = Pib.create(float value / 1125899906.842624)
+        /// Converts the supplied Megabits value to Bytes
+        static member toBytes(value : float<Mb>) = B.create(float value * 125000.0)
         /// Converts the supplied Megabits value to Kilobytes
         static member toKilobytes(value : float<Mb>) = KB.create(float value * 125.0)
+        /// Converts the supplied Megabits value to Kibibytes
+        static member toKibibytes(value : float<Mb>) = KiB.create(float value / 0.008192)
         /// Converts the supplied Megabits value to Megabytes
         static member toMegabytes(value : float<Mb>) = MB.create(float value / 8.0)
+        /// Converts the supplied Megabits value to Mebibytes
+        static member toMebibytes(value : float<Mb>) = MiB.create(float value / 8.388608)
         /// Converts the supplied Megabits value to Gigabytes
         static member toGigabytes(value : float<Mb>) = GB.create(float value / 8000.0)
+        /// Converts the supplied Megabits value to Gibibytes
+        static member toGibibytes(value : float<Mb>) = GiB.create(float value / 8589.934592)
         /// Converts the supplied Megabits value to Terabytes
-        static member toTerabytes(value : float<Mb>) = TB.create(float value / 8e+6)
-        /// Converts the supplied Megabits value to Kibibits
-        static member toKibibits(value : float<Mb>) = kibibit.create(float value * 976.563)
-        /// Converts the supplied Megabits value to Mebibits
-        static member toMebibits(value : float<Mb>) = mebibit.create(float value / 1.04858)
+        static member toTerabytes(value : float<Mb>) = TB.create(float value / 8.0e+6)
+        /// Converts the supplied Megabits value to Tebibytes
+        static member toTebibytes(value : float<Mb>) = TiB.create(float value / 8796093.022208)
+        /// Converts the supplied Megabits value to Petabytes
+        static member toPetabytes(value : float<Mb>) = PB.create(float value / 8.0e+9)
+        /// Converts the supplied Megabits value to Pebibytes
+        static member toPebibytes(value : float<Mb>) = PiB.create(float value / 9007199254.740992)
     and /// Megabytes (MB) units
         [<Measure>] MB =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<MB> value
         /// Converts the supplied Megabytes value to Bits
-        static member toBits(value : float<MB>) = b.create(float value * 8e+6)
+        static member toBits(value : float<MB>) = b.create(float value * 8.0e+6)
         /// Converts the supplied Megabytes value to Kilobits
-        static member toKilobits(value : float<MB>) = k.create(float value * 8000.0)
+        static member toKilobits(value : float<MB>) = kb.create(float value * 8000.0)
+        /// Converts the supplied Megabytes value to Kibibits
+        static member toKibibits(value : float<MB>) = Kib.create(float value * 7812.5)
         /// Converts the supplied Megabytes value to Megabits
         static member toMegabits(value : float<MB>) = Mb.create(float value * 8.0)
+        /// Converts the supplied Megabytes value to Mebibits
+        static member toMebibits(value : float<MB>) = Mib.create(float value / 0.131072)
         /// Converts the supplied Megabytes value to Gigabits
         static member toGigabits(value : float<MB>) = Gb.create(float value / 125.0)
+        /// Converts the supplied Megabytes value to Gibibits
+        static member toGibibits(value : float<MB>) = Gib.create(float value / 134.217728)
         /// Converts the supplied Megabytes value to Terabits
         static member toTerabits(value : float<MB>) = Tb.create(float value / 125000.0)
+        /// Converts the supplied Megabytes value to Tebibits
+        static member toTebibits(value : float<MB>) = Tib.create(float value / 137438.953472)
+        /// Converts the supplied Megabytes value to Petabits
+        static member toPetabits(value : float<MB>) = Pb.create(float value / 1.25e+8)
+        /// Converts the supplied Megabytes value to Pebibits
+        static member toPebibits(value : float<MB>) = Pib.create(float value / 140737488.355328)
+        /// Converts the supplied Megabytes value to Bytes
+        static member toBytes(value : float<MB>) = B.create(float value * 1.0e+6)
         /// Converts the supplied Megabytes value to Kilobytes
         static member toKilobytes(value : float<MB>) = KB.create(float value * 1000.0)
+        /// Converts the supplied Megabytes value to Kibibytes
+        static member toKibibytes(value : float<MB>) = KiB.create(float value / 0.001024)
+        /// Converts the supplied Megabytes value to Mebibytes
+        static member toMebibytes(value : float<MB>) = MiB.create(float value / 1.048576)
         /// Converts the supplied Megabytes value to Gigabytes
         static member toGigabytes(value : float<MB>) = GB.create(float value / 1000.0)
+        /// Converts the supplied Megabytes value to Gibibytes
+        static member toGibibytes(value : float<MB>) = GiB.create(float value / 1073.741824)
         /// Converts the supplied Megabytes value to Terabytes
-        static member toTerabytes(value : float<MB>) = TB.create(float value / 1e+6)
-        /// Converts the supplied Megabytes value to Kibibits
-        static member toKibibits(value : float<MB>) = kibibit.create(float value * 7812.5)
-        /// Converts the supplied Megabytes value to Mebibits
-        static member toMebibits(value : float<MB>) = mebibit.create(float value * 7.62939)
+        static member toTerabytes(value : float<MB>) = TB.create(float value / 1.0e+6)
+        /// Converts the supplied Megabytes value to Tebibytes
+        static member toTebibytes(value : float<MB>) = TiB.create(float value / 1099511.627776)
+        /// Converts the supplied Megabytes value to Petabytes
+        static member toPetabytes(value : float<MB>) = PB.create(float value / 1.0e+9)
+        /// Converts the supplied Megabytes value to Pebibytes
+        static member toPebibytes(value : float<MB>) = PiB.create(float value / 1125899906.842624)
+    and /// Pebibits (Pib) units
+        [<Measure>] Pib =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Pib> value
+        /// Converts the supplied Pebibits value to Bits
+        static member toBits(value : float<Pib>) = b.create(float value * 1125899906842624.0)
+        /// Converts the supplied Pebibits value to Kilobits
+        static member toKilobits(value : float<Pib>) = kb.create(float value * 1125899906842.624)
+        /// Converts the supplied Pebibits value to Kibibits
+        static member toKibibits(value : float<Pib>) = Kib.create(float value * 1099511627776.0)
+        /// Converts the supplied Pebibits value to Megabits
+        static member toMegabits(value : float<Pib>) = Mb.create(float value * 1125899906.842624)
+        /// Converts the supplied Pebibits value to Mebibits
+        static member toMebibits(value : float<Pib>) = Mib.create(float value * 1073741824.0)
+        /// Converts the supplied Pebibits value to Gigabits
+        static member toGigabits(value : float<Pib>) = Gb.create(float value * 1125899.906842624)
+        /// Converts the supplied Pebibits value to Gibibits
+        static member toGibibits(value : float<Pib>) = Gib.create(float value * 1048576.0)
+        /// Converts the supplied Pebibits value to Terabits
+        static member toTerabits(value : float<Pib>) = Tb.create(float value * 1125.899906842624)
+        /// Converts the supplied Pebibits value to Tebibits
+        static member toTebibits(value : float<Pib>) = Tib.create(float value * 1024.0)
+        /// Converts the supplied Pebibits value to Petabits
+        static member toPetabits(value : float<Pib>) = Pb.create(float value * 1.125899906842624)
+        /// Converts the supplied Pebibits value to Bytes
+        static member toBytes(value : float<Pib>) = B.create(float value * 140737488355328.0)
+        /// Converts the supplied Pebibits value to Kilobytes
+        static member toKilobytes(value : float<Pib>) = KB.create(float value * 140737488355.328)
+        /// Converts the supplied Pebibits value to Kibibytes
+        static member toKibibytes(value : float<Pib>) = KiB.create(float value * 137438953472.0)
+        /// Converts the supplied Pebibits value to Megabytes
+        static member toMegabytes(value : float<Pib>) = MB.create(float value * 140737488.355328)
+        /// Converts the supplied Pebibits value to Mebibytes
+        static member toMebibytes(value : float<Pib>) = MiB.create(float value * 134217728.0)
+        /// Converts the supplied Pebibits value to Gigabytes
+        static member toGigabytes(value : float<Pib>) = GB.create(float value * 140737.488355328)
+        /// Converts the supplied Pebibits value to Gibibytes
+        static member toGibibytes(value : float<Pib>) = GiB.create(float value * 131072.0)
+        /// Converts the supplied Pebibits value to Terabytes
+        static member toTerabytes(value : float<Pib>) = TB.create(float value * 140.737488355328)
+        /// Converts the supplied Pebibits value to Tebibytes
+        static member toTebibytes(value : float<Pib>) = TiB.create(float value * 128.0)
+        /// Converts the supplied Pebibits value to Petabytes
+        static member toPetabytes(value : float<Pib>) = PB.create(float value * 0.140737488355328)
+        /// Converts the supplied Pebibits value to Pebibytes
+        static member toPebibytes(value : float<Pib>) = PiB.create(float value / 8.0)
+    and /// Pebibytes (PiB) units
+        [<Measure>] PiB =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<PiB> value
+        /// Converts the supplied Pebibytes value to Bits
+        static member toBits(value : float<PiB>) = b.create(float value * 9007199254740992.0)
+        /// Converts the supplied Pebibytes value to Kilobits
+        static member toKilobits(value : float<PiB>) = kb.create(float value * 9007199254740.992)
+        /// Converts the supplied Pebibytes value to Kibibits
+        static member toKibibits(value : float<PiB>) = Kib.create(float value * 8796093022208.0)
+        /// Converts the supplied Pebibytes value to Megabits
+        static member toMegabits(value : float<PiB>) = Mb.create(float value * 9007199254.740992)
+        /// Converts the supplied Pebibytes value to Mebibits
+        static member toMebibits(value : float<PiB>) = Mib.create(float value * 8589934592.0)
+        /// Converts the supplied Pebibytes value to Gigabits
+        static member toGigabits(value : float<PiB>) = Gb.create(float value * 9007199.254740992)
+        /// Converts the supplied Pebibytes value to Gibibits
+        static member toGibibits(value : float<PiB>) = Gib.create(float value * 8388608.0)
+        /// Converts the supplied Pebibytes value to Terabits
+        static member toTerabits(value : float<PiB>) = Tb.create(float value * 9007.199254740992)
+        /// Converts the supplied Pebibytes value to Tebibits
+        static member toTebibits(value : float<PiB>) = Tib.create(float value * 8192.0)
+        /// Converts the supplied Pebibytes value to Petabits
+        static member toPetabits(value : float<PiB>) = Pb.create(float value * 9.007199254740992)
+        /// Converts the supplied Pebibytes value to Pebibits
+        static member toPebibits(value : float<PiB>) = Pib.create(float value * 8.0)
+        /// Converts the supplied Pebibytes value to Bytes
+        static member toBytes(value : float<PiB>) = B.create(float value * 1125899906842624.0)
+        /// Converts the supplied Pebibytes value to Kilobytes
+        static member toKilobytes(value : float<PiB>) = KB.create(float value * 1125899906842.624)
+        /// Converts the supplied Pebibytes value to Kibibytes
+        static member toKibibytes(value : float<PiB>) = KiB.create(float value * 1099511627776.0)
+        /// Converts the supplied Pebibytes value to Megabytes
+        static member toMegabytes(value : float<PiB>) = MB.create(float value * 1125899906.842624)
+        /// Converts the supplied Pebibytes value to Mebibytes
+        static member toMebibytes(value : float<PiB>) = MiB.create(float value * 1073741824.0)
+        /// Converts the supplied Pebibytes value to Gigabytes
+        static member toGigabytes(value : float<PiB>) = GB.create(float value * 1125899.906842624)
+        /// Converts the supplied Pebibytes value to Gibibytes
+        static member toGibibytes(value : float<PiB>) = GiB.create(float value * 1048576.0)
+        /// Converts the supplied Pebibytes value to Terabytes
+        static member toTerabytes(value : float<PiB>) = TB.create(float value * 1125.899906842624)
+        /// Converts the supplied Pebibytes value to Tebibytes
+        static member toTebibytes(value : float<PiB>) = TiB.create(float value * 1024.0)
+        /// Converts the supplied Pebibytes value to Petabytes
+        static member toPetabytes(value : float<PiB>) = PB.create(float value * 1.125899906842624)
+    and /// Petabits (Pb) units
+        [<Measure>] Pb =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Pb> value
+        /// Converts the supplied Petabits value to Bits
+        static member toBits(value : float<Pb>) = b.create(float value * 1.0e+15)
+        /// Converts the supplied Petabits value to Kilobits
+        static member toKilobits(value : float<Pb>) = kb.create(float value * 1.0e+12)
+        /// Converts the supplied Petabits value to Kibibits
+        static member toKibibits(value : float<Pb>) = Kib.create(float value * 976562500000.0)
+        /// Converts the supplied Petabits value to Megabits
+        static member toMegabits(value : float<Pb>) = Mb.create(float value * 1.0e+9)
+        /// Converts the supplied Petabits value to Mebibits
+        static member toMebibits(value : float<Pb>) = Mib.create(float value / 1.048576e-9)
+        /// Converts the supplied Petabits value to Gigabits
+        static member toGigabits(value : float<Pb>) = Gb.create(float value * 1.0e+6)
+        /// Converts the supplied Petabits value to Gibibits
+        static member toGibibits(value : float<Pb>) = Gib.create(float value / 0.000001073741824)
+        /// Converts the supplied Petabits value to Terabits
+        static member toTerabits(value : float<Pb>) = Tb.create(float value * 1000.0)
+        /// Converts the supplied Petabits value to Tebibits
+        static member toTebibits(value : float<Pb>) = Tib.create(float value / 0.001099511627776)
+        /// Converts the supplied Petabits value to Pebibits
+        static member toPebibits(value : float<Pb>) = Pib.create(float value / 1.125899906842624)
+        /// Converts the supplied Petabits value to Bytes
+        static member toBytes(value : float<Pb>) = B.create(float value * 1.25e+14)
+        /// Converts the supplied Petabits value to Kilobytes
+        static member toKilobytes(value : float<Pb>) = KB.create(float value * 1.25e+11)
+        /// Converts the supplied Petabits value to Kibibytes
+        static member toKibibytes(value : float<Pb>) = KiB.create(float value * 122070312500.0)
+        /// Converts the supplied Petabits value to Megabytes
+        static member toMegabytes(value : float<Pb>) = MB.create(float value * 1.25e+8)
+        /// Converts the supplied Petabits value to Mebibytes
+        static member toMebibytes(value : float<Pb>) = MiB.create(float value / 8.388608e-9)
+        /// Converts the supplied Petabits value to Gigabytes
+        static member toGigabytes(value : float<Pb>) = GB.create(float value * 125000.0)
+        /// Converts the supplied Petabits value to Gibibytes
+        static member toGibibytes(value : float<Pb>) = GiB.create(float value / 0.000008589934592)
+        /// Converts the supplied Petabits value to Terabytes
+        static member toTerabytes(value : float<Pb>) = TB.create(float value * 125.0)
+        /// Converts the supplied Petabits value to Tebibytes
+        static member toTebibytes(value : float<Pb>) = TiB.create(float value / 0.008796093022208)
+        /// Converts the supplied Petabits value to Petabytes
+        static member toPetabytes(value : float<Pb>) = PB.create(float value / 8.0)
+        /// Converts the supplied Petabits value to Pebibytes
+        static member toPebibytes(value : float<Pb>) = PiB.create(float value / 9.007199254740992)
+    and /// Petabytes (PB) units
+        [<Measure>] PB =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<PB> value
+        /// Converts the supplied Petabytes value to Bits
+        static member toBits(value : float<PB>) = b.create(float value * 8.0e+15)
+        /// Converts the supplied Petabytes value to Kilobits
+        static member toKilobits(value : float<PB>) = kb.create(float value * 8.0e+12)
+        /// Converts the supplied Petabytes value to Kibibits
+        static member toKibibits(value : float<PB>) = Kib.create(float value * 7812500000000.0)
+        /// Converts the supplied Petabytes value to Megabits
+        static member toMegabits(value : float<PB>) = Mb.create(float value * 8.0e+9)
+        /// Converts the supplied Petabytes value to Mebibits
+        static member toMebibits(value : float<PB>) = Mib.create(float value / 1.31072e-10)
+        /// Converts the supplied Petabytes value to Gigabits
+        static member toGigabits(value : float<PB>) = Gb.create(float value * 8.0e+6)
+        /// Converts the supplied Petabytes value to Gibibits
+        static member toGibibits(value : float<PB>) = Gib.create(float value / 1.34217728e-7)
+        /// Converts the supplied Petabytes value to Terabits
+        static member toTerabits(value : float<PB>) = Tb.create(float value * 8000.0)
+        /// Converts the supplied Petabytes value to Tebibits
+        static member toTebibits(value : float<PB>) = Tib.create(float value / 0.000137438953472)
+        /// Converts the supplied Petabytes value to Petabits
+        static member toPetabits(value : float<PB>) = Pb.create(float value * 8.0)
+        /// Converts the supplied Petabytes value to Pebibits
+        static member toPebibits(value : float<PB>) = Pib.create(float value / 0.140737488355328)
+        /// Converts the supplied Petabytes value to Bytes
+        static member toBytes(value : float<PB>) = B.create(float value * 1.0e+15)
+        /// Converts the supplied Petabytes value to Kilobytes
+        static member toKilobytes(value : float<PB>) = KB.create(float value * 1.0e+12)
+        /// Converts the supplied Petabytes value to Kibibytes
+        static member toKibibytes(value : float<PB>) = KiB.create(float value * 976562500000.0)
+        /// Converts the supplied Petabytes value to Megabytes
+        static member toMegabytes(value : float<PB>) = MB.create(float value * 1.0e+9)
+        /// Converts the supplied Petabytes value to Mebibytes
+        static member toMebibytes(value : float<PB>) = MiB.create(float value / 1.048576e-9)
+        /// Converts the supplied Petabytes value to Gigabytes
+        static member toGigabytes(value : float<PB>) = GB.create(float value * 1.0e+6)
+        /// Converts the supplied Petabytes value to Gibibytes
+        static member toGibibytes(value : float<PB>) = GiB.create(float value / 0.000001073741824)
+        /// Converts the supplied Petabytes value to Terabytes
+        static member toTerabytes(value : float<PB>) = TB.create(float value * 1000.0)
+        /// Converts the supplied Petabytes value to Tebibytes
+        static member toTebibytes(value : float<PB>) = TiB.create(float value / 0.001099511627776)
+        /// Converts the supplied Petabytes value to Pebibytes
+        static member toPebibytes(value : float<PB>) = PiB.create(float value / 1.125899906842624)
+    and /// Tebibits (Tib) units
+        [<Measure>] Tib =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Tib> value
+        /// Converts the supplied Tebibits value to Bits
+        static member toBits(value : float<Tib>) = b.create(float value * 1099511627776.0)
+        /// Converts the supplied Tebibits value to Kilobits
+        static member toKilobits(value : float<Tib>) = kb.create(float value * 1099511627.776)
+        /// Converts the supplied Tebibits value to Kibibits
+        static member toKibibits(value : float<Tib>) = Kib.create(float value * 1073741824.0)
+        /// Converts the supplied Tebibits value to Megabits
+        static member toMegabits(value : float<Tib>) = Mb.create(float value * 1099511.627776)
+        /// Converts the supplied Tebibits value to Mebibits
+        static member toMebibits(value : float<Tib>) = Mib.create(float value * 1048576.0)
+        /// Converts the supplied Tebibits value to Gigabits
+        static member toGigabits(value : float<Tib>) = Gb.create(float value * 1099.511627776)
+        /// Converts the supplied Tebibits value to Gibibits
+        static member toGibibits(value : float<Tib>) = Gib.create(float value * 1024.0)
+        /// Converts the supplied Tebibits value to Terabits
+        static member toTerabits(value : float<Tib>) = Tb.create(float value * 1.099511627776)
+        /// Converts the supplied Tebibits value to Petabits
+        static member toPetabits(value : float<Tib>) = Pb.create(float value * 0.001099511627776)
+        /// Converts the supplied Tebibits value to Pebibits
+        static member toPebibits(value : float<Tib>) = Pib.create(float value / 1024.0)
+        /// Converts the supplied Tebibits value to Bytes
+        static member toBytes(value : float<Tib>) = B.create(float value * 137438953472.0)
+        /// Converts the supplied Tebibits value to Kilobytes
+        static member toKilobytes(value : float<Tib>) = KB.create(float value * 137438953.472)
+        /// Converts the supplied Tebibits value to Kibibytes
+        static member toKibibytes(value : float<Tib>) = KiB.create(float value * 134217728.0)
+        /// Converts the supplied Tebibits value to Megabytes
+        static member toMegabytes(value : float<Tib>) = MB.create(float value * 137438.953472)
+        /// Converts the supplied Tebibits value to Mebibytes
+        static member toMebibytes(value : float<Tib>) = MiB.create(float value * 131072.0)
+        /// Converts the supplied Tebibits value to Gigabytes
+        static member toGigabytes(value : float<Tib>) = GB.create(float value * 137.438953472)
+        /// Converts the supplied Tebibits value to Gibibytes
+        static member toGibibytes(value : float<Tib>) = GiB.create(float value * 128.0)
+        /// Converts the supplied Tebibits value to Terabytes
+        static member toTerabytes(value : float<Tib>) = TB.create(float value * 0.137438953472)
+        /// Converts the supplied Tebibits value to Tebibytes
+        static member toTebibytes(value : float<Tib>) = TiB.create(float value / 8.0)
+        /// Converts the supplied Tebibits value to Petabytes
+        static member toPetabytes(value : float<Tib>) = PB.create(float value * 0.000137438953472)
+        /// Converts the supplied Tebibits value to Pebibytes
+        static member toPebibytes(value : float<Tib>) = PiB.create(float value / 8192.0)
+    and /// Tebibytes (TiB) units
+        [<Measure>] TiB =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<TiB> value
+        /// Converts the supplied Tebibytes value to Bits
+        static member toBits(value : float<TiB>) = b.create(float value * 8796093022208.0)
+        /// Converts the supplied Tebibytes value to Kilobits
+        static member toKilobits(value : float<TiB>) = kb.create(float value * 8796093022.208)
+        /// Converts the supplied Tebibytes value to Kibibits
+        static member toKibibits(value : float<TiB>) = Kib.create(float value * 8589934592.0)
+        /// Converts the supplied Tebibytes value to Megabits
+        static member toMegabits(value : float<TiB>) = Mb.create(float value * 8796093.022208)
+        /// Converts the supplied Tebibytes value to Mebibits
+        static member toMebibits(value : float<TiB>) = Mib.create(float value * 8388608.0)
+        /// Converts the supplied Tebibytes value to Gigabits
+        static member toGigabits(value : float<TiB>) = Gb.create(float value * 8796.093022208)
+        /// Converts the supplied Tebibytes value to Gibibits
+        static member toGibibits(value : float<TiB>) = Gib.create(float value * 8192.0)
+        /// Converts the supplied Tebibytes value to Terabits
+        static member toTerabits(value : float<TiB>) = Tb.create(float value * 8.796093022208)
+        /// Converts the supplied Tebibytes value to Tebibits
+        static member toTebibits(value : float<TiB>) = Tib.create(float value * 8.0)
+        /// Converts the supplied Tebibytes value to Petabits
+        static member toPetabits(value : float<TiB>) = Pb.create(float value * 0.008796093022208)
+        /// Converts the supplied Tebibytes value to Pebibits
+        static member toPebibits(value : float<TiB>) = Pib.create(float value / 128.0)
+        /// Converts the supplied Tebibytes value to Bytes
+        static member toBytes(value : float<TiB>) = B.create(float value * 1099511627776.0)
+        /// Converts the supplied Tebibytes value to Kilobytes
+        static member toKilobytes(value : float<TiB>) = KB.create(float value * 1099511627.776)
+        /// Converts the supplied Tebibytes value to Kibibytes
+        static member toKibibytes(value : float<TiB>) = KiB.create(float value * 1073741824.0)
+        /// Converts the supplied Tebibytes value to Megabytes
+        static member toMegabytes(value : float<TiB>) = MB.create(float value * 1099511.627776)
+        /// Converts the supplied Tebibytes value to Mebibytes
+        static member toMebibytes(value : float<TiB>) = MiB.create(float value * 1048576.0)
+        /// Converts the supplied Tebibytes value to Gigabytes
+        static member toGigabytes(value : float<TiB>) = GB.create(float value * 1099.511627776)
+        /// Converts the supplied Tebibytes value to Gibibytes
+        static member toGibibytes(value : float<TiB>) = GiB.create(float value * 1024.0)
+        /// Converts the supplied Tebibytes value to Terabytes
+        static member toTerabytes(value : float<TiB>) = TB.create(float value * 1.099511627776)
+        /// Converts the supplied Tebibytes value to Petabytes
+        static member toPetabytes(value : float<TiB>) = PB.create(float value * 0.001099511627776)
+        /// Converts the supplied Tebibytes value to Pebibytes
+        static member toPebibytes(value : float<TiB>) = PiB.create(float value / 1024.0)
     and /// Terabits (Tb) units
         [<Measure>] Tb =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Tb> value
         /// Converts the supplied Terabits value to Bits
-        static member toBits(value : float<Tb>) = b.create(float value * 1e+12)
+        static member toBits(value : float<Tb>) = b.create(float value * 1.0e+12)
         /// Converts the supplied Terabits value to Kilobits
-        static member toKilobits(value : float<Tb>) = k.create(float value * 1e+9)
+        static member toKilobits(value : float<Tb>) = kb.create(float value * 1.0e+9)
+        /// Converts the supplied Terabits value to Kibibits
+        static member toKibibits(value : float<Tb>) = Kib.create(float value * 976562500.0)
         /// Converts the supplied Terabits value to Megabits
-        static member toMegabits(value : float<Tb>) = Mb.create(float value * 1e+6)
+        static member toMegabits(value : float<Tb>) = Mb.create(float value * 1.0e+6)
+        /// Converts the supplied Terabits value to Mebibits
+        static member toMebibits(value : float<Tb>) = Mib.create(float value / 0.000001048576)
         /// Converts the supplied Terabits value to Gigabits
         static member toGigabits(value : float<Tb>) = Gb.create(float value * 1000.0)
+        /// Converts the supplied Terabits value to Gibibits
+        static member toGibibits(value : float<Tb>) = Gib.create(float value / 0.001073741824)
+        /// Converts the supplied Terabits value to Tebibits
+        static member toTebibits(value : float<Tb>) = Tib.create(float value / 1.099511627776)
+        /// Converts the supplied Terabits value to Petabits
+        static member toPetabits(value : float<Tb>) = Pb.create(float value / 1000.0)
+        /// Converts the supplied Terabits value to Pebibits
+        static member toPebibits(value : float<Tb>) = Pib.create(float value / 1125.899906842624)
+        /// Converts the supplied Terabits value to Bytes
+        static member toBytes(value : float<Tb>) = B.create(float value * 1.25e+11)
         /// Converts the supplied Terabits value to Kilobytes
         static member toKilobytes(value : float<Tb>) = KB.create(float value * 1.25e+8)
+        /// Converts the supplied Terabits value to Kibibytes
+        static member toKibibytes(value : float<Tb>) = KiB.create(float value / 8.192e-9)
         /// Converts the supplied Terabits value to Megabytes
         static member toMegabytes(value : float<Tb>) = MB.create(float value * 125000.0)
+        /// Converts the supplied Terabits value to Mebibytes
+        static member toMebibytes(value : float<Tb>) = MiB.create(float value / 0.000008388608)
         /// Converts the supplied Terabits value to Gigabytes
         static member toGigabytes(value : float<Tb>) = GB.create(float value * 125.0)
+        /// Converts the supplied Terabits value to Gibibytes
+        static member toGibibytes(value : float<Tb>) = GiB.create(float value / 0.008589934592)
         /// Converts the supplied Terabits value to Terabytes
         static member toTerabytes(value : float<Tb>) = TB.create(float value / 8.0)
-        /// Converts the supplied Terabits value to Kibibits
-        static member toKibibits(value : float<Tb>) = kibibit.create(float value * 976562500.0)
-        /// Converts the supplied Terabits value to Mebibits
-        static member toMebibits(value : float<Tb>) = mebibit.create(float value * 953674.0)
+        /// Converts the supplied Terabits value to Tebibytes
+        static member toTebibytes(value : float<Tb>) = TiB.create(float value / 8.796093022208)
+        /// Converts the supplied Terabits value to Petabytes
+        static member toPetabytes(value : float<Tb>) = PB.create(float value / 8000.0)
+        /// Converts the supplied Terabits value to Pebibytes
+        static member toPebibytes(value : float<Tb>) = PiB.create(float value / 9007.199254740992)
     and /// Terabytes (TB) units
         [<Measure>] TB =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<TB> value
         /// Converts the supplied Terabytes value to Bits
-        static member toBits(value : float<TB>) = b.create(float value * 8e+12)
+        static member toBits(value : float<TB>) = b.create(float value * 8.0e+12)
         /// Converts the supplied Terabytes value to Kilobits
-        static member toKilobits(value : float<TB>) = k.create(float value * 8e+9)
+        static member toKilobits(value : float<TB>) = kb.create(float value * 8.0e+9)
+        /// Converts the supplied Terabytes value to Kibibits
+        static member toKibibits(value : float<TB>) = Kib.create(float value * 7812500000.0)
         /// Converts the supplied Terabytes value to Megabits
-        static member toMegabits(value : float<TB>) = Mb.create(float value * 8e+6)
+        static member toMegabits(value : float<TB>) = Mb.create(float value * 8.0e+6)
+        /// Converts the supplied Terabytes value to Mebibits
+        static member toMebibits(value : float<TB>) = Mib.create(float value / 0.000000131072)
         /// Converts the supplied Terabytes value to Gigabits
         static member toGigabits(value : float<TB>) = Gb.create(float value * 8000.0)
+        /// Converts the supplied Terabytes value to Gibibits
+        static member toGibibits(value : float<TB>) = Gib.create(float value / 0.000134217728)
         /// Converts the supplied Terabytes value to Terabits
         static member toTerabits(value : float<TB>) = Tb.create(float value * 8.0)
+        /// Converts the supplied Terabytes value to Tebibits
+        static member toTebibits(value : float<TB>) = Tib.create(float value / 0.137438953472)
+        /// Converts the supplied Terabytes value to Petabits
+        static member toPetabits(value : float<TB>) = Pb.create(float value / 125.0)
+        /// Converts the supplied Terabytes value to Pebibits
+        static member toPebibits(value : float<TB>) = Pib.create(float value / 140.737488355328)
+        /// Converts the supplied Terabytes value to Bytes
+        static member toBytes(value : float<TB>) = B.create(float value * 1.0e+12)
         /// Converts the supplied Terabytes value to Kilobytes
-        static member toKilobytes(value : float<TB>) = KB.create(float value * 1e+9)
+        static member toKilobytes(value : float<TB>) = KB.create(float value * 1.0e+9)
+        /// Converts the supplied Terabytes value to Kibibytes
+        static member toKibibytes(value : float<TB>) = KiB.create(float value * 976562500.0)
         /// Converts the supplied Terabytes value to Megabytes
-        static member toMegabytes(value : float<TB>) = MB.create(float value * 1e+6)
+        static member toMegabytes(value : float<TB>) = MB.create(float value * 1.0e+6)
+        /// Converts the supplied Terabytes value to Mebibytes
+        static member toMebibytes(value : float<TB>) = MiB.create(float value / 0.000001048576)
         /// Converts the supplied Terabytes value to Gigabytes
         static member toGigabytes(value : float<TB>) = GB.create(float value * 1000.0)
-        /// Converts the supplied Terabytes value to Kibibits
-        static member toKibibits(value : float<TB>) = kibibit.create(float value * 7812500000.0)
-        /// Converts the supplied Terabytes value to Mebibits
-        static member toMebibits(value : float<TB>) = mebibit.create(float value / 0.000000131072)
+        /// Converts the supplied Terabytes value to Gibibytes
+        static member toGibibytes(value : float<TB>) = GiB.create(float value / 0.001073741824)
+        /// Converts the supplied Terabytes value to Tebibytes
+        static member toTebibytes(value : float<TB>) = TiB.create(float value / 1.099511627776)
+        /// Converts the supplied Terabytes value to Petabytes
+        static member toPetabytes(value : float<TB>) = PB.create(float value / 1000.0)
+        /// Converts the supplied Terabytes value to Pebibytes
+        static member toPebibytes(value : float<TB>) = PiB.create(float value / 1125.899906842624)
