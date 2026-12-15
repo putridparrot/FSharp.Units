@@ -262,7 +262,7 @@ module EnergyTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(9000000.0<cal>, 0.356995242)>]
-    [<TestCase(12e6<cal>, 0.475993657)>]
+    [<TestCase(12.0e6<cal>, 0.475993657)>]
     [<TestCase(100200300.0<cal>, 3.974558932)>]
     let ``Convert known Calories to US Therms`` (input, expectation) = 
         cal.toUSTherms input
@@ -333,9 +333,9 @@ module EnergyTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.0000091<cal>, 237800626261534.66)>]
-    [<TestCase(0.0008<cal>, 20905549561453600.0)>]
-    [<TestCase(0.00123<cal>, 32142282450734908.0)>]
+    [<TestCase(7.89e-15<cal>, 206043.1996039)>]
+    [<TestCase(4.5e-15<cal>, 117515.1328539)>]
+    [<TestCase(1.999e-14<cal>, 522028.3346112)>]
     let ``Convert known Calories to Electronvolts`` (input, expectation) = 
         cal.toElectronvolts input
         |> should (equalWithin 0.01) expectation
@@ -369,9 +369,9 @@ module EnergyTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(100200300400.0<eV>, 1.6053857310684e-11)>]
-    [<TestCase(123456789.0<eV>, 1.9779957413e-14)>]
-    [<TestCase(900800700600.0<eV>, 1.4432417722369e-10)>]
+    [<TestCase(1.5e+23<eV>, 5.743941087476)>]
+    [<TestCase(1.7e+23<eV>, 6.50979989914)>]
+    [<TestCase(9.09e+22<eV>, 3.480828299011)>]
     let ``Convert known Electronvolts to Kilocalories`` (input, expectation) = 
         eV.toKilocalories input
         |> should (equalWithin 0.01) expectation
@@ -441,9 +441,9 @@ module EnergyTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(666333111999.0<eV>, 1.0118737258101e-10)>]
-    [<TestCase(999888777666555.0<eV>, 1.5184014791308327e-7)>]
-    [<TestCase(12345678901234.0<eV>, 1.874778227659974e-9)>]
+    [<TestCase(2.5e+27<eV>, 3.79733257079)>]
+    [<TestCase(1.7e+27<eV>, 2.582186148137)>]
+    [<TestCase(6.4e+27<eV>, 9.721171381223)>]
     let ``Convert known Electronvolts to US Therms`` (input, expectation) = 
         eV.toUSTherms input
         |> should (equalWithin 0.01) expectation
@@ -981,9 +981,9 @@ module EnergyTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.0000000666<kCal>, 1740388069688132.2)>]
-    [<TestCase(0.000002<kCal>, 52263905996640608.0)>]
-    [<TestCase(0.000000999<kCal>, 26105821045321988.0)>]
+    [<TestCase(8.1e-18<kCal>, 211527.2391371)>]
+    [<TestCase(3.33e-17<kCal>, 869611.9831192)>]
+    [<TestCase(6.7e-18<kCal>, 174966.9755825)>]
     let ``Convert known Kilocalories to Electronvolts`` (input, expectation) = 
         kCal.toElectronvolts input
         |> should (equalWithin 0.01) expectation
@@ -1324,8 +1324,8 @@ module EnergyTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(0.009<ustherm>, 949.3236)>]
-    [<TestCase(3.0<ustherm>, 316440.12)>]
-    [<TestCase(1.9<ustherm>, 200412.075)>]
+    [<TestCase(4.2195<ustherm>, 445074.5478)>]
+    [<TestCase(1.1<ustherm>, 116028.44)>]
     let ``Convert known US Therms to Kilojoules`` (input, expectation) = 
         ustherm.toKilojoules input
         |> should (equalWithin 0.01) expectation
@@ -1449,9 +1449,9 @@ module EnergyTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.009<ustherm>, 700352.43389267)>]
-    [<TestCase(0.02<ustherm>, 1556338.74198)>]
-    [<TestCase(0.0003<ustherm>, 23345.081129)>]
+    [<TestCase(0.0081<ustherm>, 630166.6392981)>]
+    [<TestCase(0.0025<ustherm>, 194495.8763266)>]
+    [<TestCase(0.0015<ustherm>, 116697.5257959)>]
     let ``Convert known US Therms to Foot Pounds`` (input, expectation) = 
         ustherm.toFootPounds input
         |> should (equalWithin 0.01) expectation
@@ -1467,9 +1467,9 @@ module EnergyTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.0000009<ustherm>, 592520940098199000000.0)>]
-    [<TestCase(0.000000001339<ustherm>, 8.815394875460983E+17)>]
-    [<TestCase(0.0000000000666<ustherm>, 43846549567266728.0)>]
+    [<TestCase(1.999e-22<ustherm>, 131605.5390682)>]
+    [<TestCase(9.09e-22<ustherm>, 598446.398264)>]
+    [<TestCase(1.1e-21<ustherm>, 724192.5611555)>]
     let ``Convert known US Therms to Electronvolts`` (input, expectation) = 
         ustherm.toElectronvolts input
         |> should (equalWithin 0.01) expectation

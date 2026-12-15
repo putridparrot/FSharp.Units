@@ -10,9 +10,32 @@ open Microsoft.FSharp.Core
 
 module Mass =
 
-    /// Carats (ct) units
+    /// Atomic Mass Units (amu) units
     [<Measure>]
-    type ct =
+    type amu =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<amu> value
+        /// Converts the supplied Atomic Mass Units value to Milligrams
+        static member toMilligrams(value : float<amu>) = mg.create(float value * 1.66053906892e-21)
+        /// Converts the supplied Atomic Mass Units value to Grams
+        static member toGrams(value : float<amu>) = g.create(float value * 1.66053906892e-24)
+        /// Converts the supplied Atomic Mass Units value to Kilograms
+        static member toKilograms(value : float<amu>) = kg.create(float value * 1.66053906892e-27)
+        /// Converts the supplied Atomic Mass Units value to Tonnes
+        static member toTonnes(value : float<amu>) = tonne.create(float value * 1.66053906892e-30)
+        /// Converts the supplied Atomic Mass Units value to Ounces
+        static member toOunces(value : float<amu>) = oz.create(float value / 1.7072481855809801e+25)
+        /// Converts the supplied Atomic Mass Units value to Pounds
+        static member toPounds(value : float<amu>) = lb.create(float value / 2.7315970969295681e+26)
+        /// Converts the supplied Atomic Mass Units value to Stones
+        static member toStones(value : float<amu>) = stone.create(float value * 2.614901425574811e-28)
+        /// Converts the supplied Atomic Mass Units value to Carats
+        static member toCarats(value : float<amu>) = ct.create(float value * 8.3026953446e-24)
+        /// Converts the supplied Atomic Mass Units value to US Tons
+        static member toUSTons(value : float<amu>) = uston.create(float value / 5.4631941938591362e+29)
+        /// Converts the supplied Atomic Mass Units value to Imperial Tons
+        static member toImperialTons(value : float<amu>) = ukton.create(float value / 6.1187774971222325e+29)
+    and /// Carats (ct) units
+        [<Measure>] ct =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<ct> value
         /// Converts the supplied Carats value to Milligrams
         static member toMilligrams(value : float<ct>) = mg.create(float value * 200.0)
@@ -21,13 +44,19 @@ module Mass =
         /// Converts the supplied Carats value to Kilograms
         static member toKilograms(value : float<ct>) = kg.create(float value / 5000.0)
         /// Converts the supplied Carats value to Tonnes
-        static member toTonnes(value : float<ct>) = tonne.create(float value / 5e+6)
+        static member toTonnes(value : float<ct>) = tonne.create(float value / 5.0e+6)
         /// Converts the supplied Carats value to Ounces
         static member toOunces(value : float<ct>) = oz.create(float value * 0.00705479)
         /// Converts the supplied Carats value to Pounds
         static member toPounds(value : float<ct>) = lb.create(float value * 0.000440925)
         /// Converts the supplied Carats value to Stones
         static member toStones(value : float<ct>) = stone.create(float value * 3.1495e-5)
+        /// Converts the supplied Carats value to US Tons
+        static member toUSTons(value : float<ct>) = uston.create(float value / 4535923.7)
+        /// Converts the supplied Carats value to Imperial Tons
+        static member toImperialTons(value : float<ct>) = ukton.create(float value / 5080234.544)
+        /// Converts the supplied Carats value to Atomic Mass Units
+        static member toAtomicMassUnits(value : float<ct>) = amu.create(float value / 8.3026953446e-24)
     and /// Grams (g) units
         [<Measure>] g =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<g> value
@@ -36,7 +65,7 @@ module Mass =
         /// Converts the supplied Grams value to Kilograms
         static member toKilograms(value : float<g>) = kg.create(float value / 1000.0)
         /// Converts the supplied Grams value to Tonnes
-        static member toTonnes(value : float<g>) = tonne.create(float value * 1e-6)
+        static member toTonnes(value : float<g>) = tonne.create(float value * 1.0e-6)
         /// Converts the supplied Grams value to Ounces
         static member toOunces(value : float<g>) = oz.create(float value / 28.3495231)
         /// Converts the supplied Grams value to Pounds
@@ -45,11 +74,40 @@ module Mass =
         static member toStones(value : float<g>) = stone.create(float value / 6350.29318)
         /// Converts the supplied Grams value to Carats
         static member toCarats(value : float<g>) = ct.create(float value * 5.0)
+        /// Converts the supplied Grams value to US Tons
+        static member toUSTons(value : float<g>) = uston.create(float value / 907184.74)
+        /// Converts the supplied Grams value to Imperial Tons
+        static member toImperialTons(value : float<g>) = ukton.create(float value / 1016046.9088)
+        /// Converts the supplied Grams value to Atomic Mass Units
+        static member toAtomicMassUnits(value : float<g>) = amu.create(float value / 1.66053906892e-24)
+    and /// Imperial Tons (ukton) units
+        [<Measure>] ukton =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<ukton> value
+        /// Converts the supplied Imperial Tons value to Milligrams
+        static member toMilligrams(value : float<ukton>) = mg.create(float value * 1016046908.8)
+        /// Converts the supplied Imperial Tons value to Grams
+        static member toGrams(value : float<ukton>) = g.create(float value * 1016046.9088)
+        /// Converts the supplied Imperial Tons value to Kilograms
+        static member toKilograms(value : float<ukton>) = kg.create(float value * 1016.0469088)
+        /// Converts the supplied Imperial Tons value to Tonnes
+        static member toTonnes(value : float<ukton>) = tonne.create(float value * 1.0160469088)
+        /// Converts the supplied Imperial Tons value to Ounces
+        static member toOunces(value : float<ukton>) = oz.create(float value * 35840.0)
+        /// Converts the supplied Imperial Tons value to Pounds
+        static member toPounds(value : float<ukton>) = lb.create(float value * 2240.0)
+        /// Converts the supplied Imperial Tons value to Stones
+        static member toStones(value : float<ukton>) = stone.create(float value * 160.0)
+        /// Converts the supplied Imperial Tons value to Carats
+        static member toCarats(value : float<ukton>) = ct.create(float value * 5080234.544)
+        /// Converts the supplied Imperial Tons value to US Tons
+        static member toUSTons(value : float<ukton>) = uston.create(float value * 1.12)
+        /// Converts the supplied Imperial Tons value to Atomic Mass Units
+        static member toAtomicMassUnits(value : float<ukton>) = amu.create(float value * 6.1187774971222325e+29)
     and /// Kilograms (kg) units
         [<Measure>] kg =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<kg> value
         /// Converts the supplied Kilograms value to Milligrams
-        static member toMilligrams(value : float<kg>) = mg.create(float value * 1e+6)
+        static member toMilligrams(value : float<kg>) = mg.create(float value * 1.0e+6)
         /// Converts the supplied Kilograms value to Grams
         static member toGrams(value : float<kg>) = g.create(float value * 1000.0)
         /// Converts the supplied Kilograms value to Tonnes
@@ -62,15 +120,21 @@ module Mass =
         static member toStones(value : float<kg>) = stone.create(float value / 6.35029)
         /// Converts the supplied Kilograms value to Carats
         static member toCarats(value : float<kg>) = ct.create(float value * 5000.0)
+        /// Converts the supplied Kilograms value to US Tons
+        static member toUSTons(value : float<kg>) = uston.create(float value / 907.18474)
+        /// Converts the supplied Kilograms value to Imperial Tons
+        static member toImperialTons(value : float<kg>) = ukton.create(float value / 1016.0469088)
+        /// Converts the supplied Kilograms value to Atomic Mass Units
+        static member toAtomicMassUnits(value : float<kg>) = amu.create(float value / 1.66053906892e-27)
     and /// Milligrams (mg) units
         [<Measure>] mg =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<mg> value
         /// Converts the supplied Milligrams value to Grams
         static member toGrams(value : float<mg>) = g.create(float value / 1000.0)
         /// Converts the supplied Milligrams value to Kilograms
-        static member toKilograms(value : float<mg>) = kg.create(float value / 1e+6)
+        static member toKilograms(value : float<mg>) = kg.create(float value / 1.0e+6)
         /// Converts the supplied Milligrams value to Tonnes
-        static member toTonnes(value : float<mg>) = tonne.create(float value / 1e+9)
+        static member toTonnes(value : float<mg>) = tonne.create(float value / 1.0e+9)
         /// Converts the supplied Milligrams value to Ounces
         static member toOunces(value : float<mg>) = oz.create(float value / 28349.5231)
         /// Converts the supplied Milligrams value to Pounds
@@ -79,6 +143,12 @@ module Mass =
         static member toStones(value : float<mg>) = stone.create(float value / 6350293.18)
         /// Converts the supplied Milligrams value to Carats
         static member toCarats(value : float<mg>) = ct.create(float value / 200.0)
+        /// Converts the supplied Milligrams value to US Tons
+        static member toUSTons(value : float<mg>) = uston.create(float value / 907184740.0)
+        /// Converts the supplied Milligrams value to Imperial Tons
+        static member toImperialTons(value : float<mg>) = ukton.create(float value / 1016046908.8)
+        /// Converts the supplied Milligrams value to Atomic Mass Units
+        static member toAtomicMassUnits(value : float<mg>) = amu.create(float value / 1.66053906892e-21)
     and /// Ounces (oz) units
         [<Measure>] oz =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<oz> value
@@ -96,6 +166,12 @@ module Mass =
         static member toStones(value : float<oz>) = stone.create(float value / 224.0)
         /// Converts the supplied Ounces value to Carats
         static member toCarats(value : float<oz>) = ct.create(float value / 0.00705479)
+        /// Converts the supplied Ounces value to US Tons
+        static member toUSTons(value : float<oz>) = uston.create(float value / 32000.0)
+        /// Converts the supplied Ounces value to Imperial Tons
+        static member toImperialTons(value : float<oz>) = ukton.create(float value / 35840.0)
+        /// Converts the supplied Ounces value to Atomic Mass Units
+        static member toAtomicMassUnits(value : float<oz>) = amu.create(float value * 1.7072481855809801e+25)
     and /// Pounds (lb) units
         [<Measure>] lb =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<lb> value
@@ -113,6 +189,12 @@ module Mass =
         static member toStones(value : float<lb>) = stone.create(float value / 14.0)
         /// Converts the supplied Pounds value to Carats
         static member toCarats(value : float<lb>) = ct.create(float value / 0.000440925)
+        /// Converts the supplied Pounds value to US Tons
+        static member toUSTons(value : float<lb>) = uston.create(float value / 2000.0)
+        /// Converts the supplied Pounds value to Imperial Tons
+        static member toImperialTons(value : float<lb>) = ukton.create(float value / 2240.0)
+        /// Converts the supplied Pounds value to Atomic Mass Units
+        static member toAtomicMassUnits(value : float<lb>) = amu.create(float value * 2.7315970969295681e+26)
     and /// Stones (stone) units
         [<Measure>] stone =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<stone> value
@@ -130,13 +212,19 @@ module Mass =
         static member toPounds(value : float<stone>) = lb.create(float value * 14.0)
         /// Converts the supplied Stones value to Carats
         static member toCarats(value : float<stone>) = ct.create(float value / 3.1495e-5)
+        /// Converts the supplied Stones value to US Tons
+        static member toUSTons(value : float<stone>) = uston.create(float value * 0.007)
+        /// Converts the supplied Stones value to Imperial Tons
+        static member toImperialTons(value : float<stone>) = ukton.create(float value / 160.0)
+        /// Converts the supplied Stones value to Atomic Mass Units
+        static member toAtomicMassUnits(value : float<stone>) = amu.create(float value / 2.614901425574811e-28)
     and /// Tonnes (tonne) units
         [<Measure>] tonne =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<tonne> value
         /// Converts the supplied Tonnes value to Milligrams
-        static member toMilligrams(value : float<tonne>) = mg.create(float value * 1e+9)
+        static member toMilligrams(value : float<tonne>) = mg.create(float value * 1.0e+9)
         /// Converts the supplied Tonnes value to Grams
-        static member toGrams(value : float<tonne>) = g.create(float value * 1e+6)
+        static member toGrams(value : float<tonne>) = g.create(float value * 1.0e+6)
         /// Converts the supplied Tonnes value to Kilograms
         static member toKilograms(value : float<tonne>) = kg.create(float value * 1000.0)
         /// Converts the supplied Tonnes value to Ounces
@@ -146,4 +234,33 @@ module Mass =
         /// Converts the supplied Tonnes value to Stones
         static member toStones(value : float<tonne>) = stone.create(float value * 157.473)
         /// Converts the supplied Tonnes value to Carats
-        static member toCarats(value : float<tonne>) = ct.create(float value * 5e+6)
+        static member toCarats(value : float<tonne>) = ct.create(float value * 5.0e+6)
+        /// Converts the supplied Tonnes value to US Tons
+        static member toUSTons(value : float<tonne>) = uston.create(float value / 0.90718474)
+        /// Converts the supplied Tonnes value to Imperial Tons
+        static member toImperialTons(value : float<tonne>) = ukton.create(float value / 1.0160469088)
+        /// Converts the supplied Tonnes value to Atomic Mass Units
+        static member toAtomicMassUnits(value : float<tonne>) = amu.create(float value / 1.66053906892e-30)
+    and /// US Tons (uston) units
+        [<Measure>] uston =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<uston> value
+        /// Converts the supplied US Tons value to Milligrams
+        static member toMilligrams(value : float<uston>) = mg.create(float value * 907184740.0)
+        /// Converts the supplied US Tons value to Grams
+        static member toGrams(value : float<uston>) = g.create(float value * 907184.74)
+        /// Converts the supplied US Tons value to Kilograms
+        static member toKilograms(value : float<uston>) = kg.create(float value * 907.18474)
+        /// Converts the supplied US Tons value to Tonnes
+        static member toTonnes(value : float<uston>) = tonne.create(float value * 0.90718474)
+        /// Converts the supplied US Tons value to Ounces
+        static member toOunces(value : float<uston>) = oz.create(float value * 32000.0)
+        /// Converts the supplied US Tons value to Pounds
+        static member toPounds(value : float<uston>) = lb.create(float value * 2000.0)
+        /// Converts the supplied US Tons value to Stones
+        static member toStones(value : float<uston>) = stone.create(float value / 0.007)
+        /// Converts the supplied US Tons value to Carats
+        static member toCarats(value : float<uston>) = ct.create(float value * 4535923.7)
+        /// Converts the supplied US Tons value to Imperial Tons
+        static member toImperialTons(value : float<uston>) = ukton.create(float value / 1.12)
+        /// Converts the supplied US Tons value to Atomic Mass Units
+        static member toAtomicMassUnits(value : float<uston>) = amu.create(float value * 5.4631941938591362e+29)

@@ -17,6 +17,186 @@ module MassTests =
 
 
     [<Property>]
+    let ``From Atomic Mass Units to Milligrams and back`` () =
+        let property value =
+            let convertTo = amu.toMilligrams (amu.create value)
+            let convertBack = mg.toAtomicMassUnits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.125e+20<amu>, 1.349187993498)>]
+    [<TestCase(7.13e+20<amu>, 1.18396435614)>]
+    [<TestCase(2.5e+21<amu>, 4.1513476723)>]
+    let ``Convert known Atomic Mass Units to Milligrams`` (input, expectation) = 
+        amu.toMilligrams input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atomic Mass Units to Grams and back`` () =
+        let property value =
+            let convertTo = amu.toGrams (amu.create value)
+            let convertBack = g.toAtomicMassUnits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.09e+23<amu>, 1.509430013648)>]
+    [<TestCase(2.5e+24<amu>, 4.1513476723)>]
+    [<TestCase(4.5e+24<amu>, 7.47242581014)>]
+    let ``Convert known Atomic Mass Units to Grams`` (input, expectation) = 
+        amu.toGrams input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atomic Mass Units to Kilograms and back`` () =
+        let property value =
+            let convertTo = amu.toKilograms (amu.create value)
+            let convertBack = kg.toAtomicMassUnits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0e+26<amu>, 1.162377348244)>]
+    [<TestCase(5.08e+27<amu>, 8.435538470114)>]
+    [<TestCase(1.1e+27<amu>, 1.826592975812)>]
+    let ``Convert known Atomic Mass Units to Kilograms`` (input, expectation) = 
+        amu.toKilograms input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atomic Mass Units to Tonnes and back`` () =
+        let property value =
+            let convertTo = amu.toTonnes (amu.create value)
+            let convertBack = tonne.toAtomicMassUnits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3e+30<amu>, 5.479778927436)>]
+    [<TestCase(7.0e+29<amu>, 1.162377348244)>]
+    [<TestCase(3.66e+30<amu>, 6.077572992247)>]
+    let ``Convert known Atomic Mass Units to Tonnes`` (input, expectation) = 
+        amu.toTonnes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atomic Mass Units to Ounces and back`` () =
+        let property value =
+            let convertTo = amu.toOunces (amu.create value)
+            let convertBack = oz.toAtomicMassUnits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.2195e+25<amu>, 2.471521150608)>]
+    [<TestCase(5.555e+25<amu>, 3.253774141871)>]
+    [<TestCase(5.08e+25<amu>, 2.97554863019)>]
+    let ``Convert known Atomic Mass Units to Ounces`` (input, expectation) = 
+        amu.toOunces input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atomic Mass Units to Pounds and back`` () =
+        let property value =
+            let convertTo = amu.toPounds (amu.create value)
+            let convertBack = lb.toAtomicMassUnits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1e+26<amu>, 2.965298216602)>]
+    [<TestCase(3.66e+26<amu>, 1.339875490465)>]
+    [<TestCase(4.5e+26<amu>, 1.647387898112)>]
+    let ``Convert known Atomic Mass Units to Pounds`` (input, expectation) = 
+        amu.toPounds input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atomic Mass Units to Stones and back`` () =
+        let property value =
+            let convertTo = amu.toStones (amu.create value)
+            let convertBack = stone.toAtomicMassUnits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e+28<amu>, 5.227187949724)>]
+    [<TestCase(5.08e+27<amu>, 1.328369924192)>]
+    [<TestCase(2.5e+28<amu>, 6.537253563937)>]
+    let ``Convert known Atomic Mass Units to Stones`` (input, expectation) = 
+        amu.toStones input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atomic Mass Units to Carats and back`` () =
+        let property value =
+            let convertTo = amu.toCarats (amu.create value)
+            let convertBack = ct.toAtomicMassUnits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+23<amu>, 2.07567383615)>]
+    [<TestCase(9.876e+23<amu>, 8.199741922327)>]
+    [<TestCase(1.2e+24<amu>, 9.96323441352)>]
+    let ``Convert known Atomic Mass Units to Carats`` (input, expectation) = 
+        amu.toCarats input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atomic Mass Units to US Tons and back`` () =
+        let property value =
+            let convertTo = amu.toUSTons (amu.create value)
+            let convertBack = uston.toAtomicMassUnits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e+29<amu>, 1.305097301504)>]
+    [<TestCase(2.5e+30<amu>, 4.576077494756)>]
+    [<TestCase(3.33e+30<amu>, 6.095335223015)>]
+    let ``Convert known Atomic Mass Units to US Tons`` (input, expectation) = 
+        amu.toUSTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Atomic Mass Units to Imperial Tons and back`` () =
+        let property value =
+            let convertTo = amu.toImperialTons (amu.create value)
+            let convertBack = ukton.toAtomicMassUnits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.876e+29<amu>, 1.614047904936)>]
+    [<TestCase(9.09e+29<amu>, 1.485590872405)>]
+    [<TestCase(5.555e+30<amu>, 9.078610886918)>]
+    let ``Convert known Atomic Mass Units to Imperial Tons`` (input, expectation) = 
+        amu.toImperialTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Carats to Milligrams and back`` () =
         let property value =
             let convertTo = ct.toMilligrams (ct.create value)
@@ -140,6 +320,60 @@ module MassTests =
     [<TestCase(80000.8<ct>, 2.519593906)>]
     let ``Convert known Carats to Stones`` (input, expectation) = 
         ct.toStones input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Carats to US Tons and back`` () =
+        let property value =
+            let convertTo = ct.toUSTons (ct.create value)
+            let convertBack = uston.toCarats convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.876e+6<ct>, 2.177285301338)>]
+    [<TestCase(3.3e+7<ct>, 7.275254652101)>]
+    [<TestCase(5.08e+6<ct>, 1.119948291899)>]
+    let ``Convert known Carats to US Tons`` (input, expectation) = 
+        ct.toUSTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Carats to Imperial Tons and back`` () =
+        let property value =
+            let convertTo = ct.toImperialTons (ct.create value)
+            let convertBack = ukton.toCarats convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+7<ct>, 2.362095666267)>]
+    [<TestCase(5.08e+7<ct>, 9.999538320528)>]
+    [<TestCase(8.1e+6<ct>, 1.59441457473)>]
+    let ``Convert known Carats to Imperial Tons`` (input, expectation) = 
+        ct.toImperialTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Carats to Atomic Mass Units and back`` () =
+        let property value =
+            let convertTo = ct.toAtomicMassUnits (ct.create value)
+            let convertBack = amu.toCarats convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.2195e-18<ct>, 508208.458202)>]
+    [<TestCase(1.5e-18<ct>, 180664.22261)>]
+    [<TestCase(8.1e-18<ct>, 975586.8020941)>]
+    let ``Convert known Carats to Atomic Mass Units`` (input, expectation) = 
+        ct.toAtomicMassUnits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -269,6 +503,240 @@ module MassTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Grams to US Tons and back`` () =
+        let property value =
+            let convertTo = g.toUSTons (g.create value)
+            let convertBack = uston.toGrams convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89e+6<g>, 8.697236243193)>]
+    [<TestCase(1.5e+6<g>, 1.653466966387)>]
+    [<TestCase(4219500.0<g>, 4.651202576445)>]
+    let ``Convert known Grams to US Tons`` (input, expectation) = 
+        g.toUSTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Grams to Imperial Tons and back`` () =
+        let property value =
+            let convertTo = g.toImperialTons (g.create value)
+            let convertBack = ukton.toGrams convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e+6<g>, 7.017392541867)>]
+    [<TestCase(1.234e+6<g>, 1.214510855072)>]
+    [<TestCase(1.999e+6<g>, 1.967428848695)>]
+    let ``Convert known Grams to Imperial Tons`` (input, expectation) = 
+        g.toImperialTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Grams to Atomic Mass Units and back`` () =
+        let property value =
+            let convertTo = g.toAtomicMassUnits (g.create value)
+            let convertBack = amu.toGrams convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4e-19<g>, 385417.0082347)>]
+    [<TestCase(3.33e-19<g>, 200537.2870971)>]
+    [<TestCase(5.555e-19<g>, 334529.9188662)>]
+    let ``Convert known Grams to Atomic Mass Units`` (input, expectation) = 
+        g.toAtomicMassUnits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Imperial Tons to Milligrams and back`` () =
+        let property value =
+            let convertTo = ukton.toMilligrams (ukton.create value)
+            let convertBack = mg.toImperialTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00017<ukton>, 172727.974496)>]
+    [<TestCase(0.00025<ukton>, 254011.7272)>]
+    [<TestCase(0.000333<ukton>, 338343.6206304)>]
+    let ``Convert known Imperial Tons to Milligrams`` (input, expectation) = 
+        ukton.toMilligrams input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Imperial Tons to Grams and back`` () =
+        let property value =
+            let convertTo = ukton.toGrams (ukton.create value)
+            let convertBack = g.toImperialTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.64<ukton>, 650270.021632)>]
+    [<TestCase(0.713<ukton>, 724441.4459744)>]
+    [<TestCase(0.333<ukton>, 338343.6206304)>]
+    let ``Convert known Imperial Tons to Grams`` (input, expectation) = 
+        ukton.toGrams input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Imperial Tons to Kilograms and back`` () =
+        let property value =
+            let convertTo = ukton.toKilograms (ukton.create value)
+            let convertBack = kg.toImperialTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(42.195<ukton>, 42872.09931682)>]
+    [<TestCase(12.0<ukton>, 12192.5629056)>]
+    [<TestCase(25.0<ukton>, 25401.17272)>]
+    let ``Convert known Imperial Tons to Kilograms`` (input, expectation) = 
+        ukton.toKilograms input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Imperial Tons to Tonnes and back`` () =
+        let property value =
+            let convertTo = ukton.toTonnes (ukton.create value)
+            let convertBack = tonne.toImperialTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<ukton>, 92.35866400992)>]
+    [<TestCase(36.6<ukton>, 37.18731686208)>]
+    [<TestCase(2.5<ukton>, 2.540117272)>]
+    let ``Convert known Imperial Tons to Tonnes`` (input, expectation) = 
+        ukton.toTonnes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Imperial Tons to Ounces and back`` () =
+        let property value =
+            let convertTo = ukton.toOunces (ukton.create value)
+            let convertBack = oz.toImperialTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.555<ukton>, 199091.2)>]
+    [<TestCase(9.09<ukton>, 325785.6)>]
+    [<TestCase(2.5<ukton>, 89600.0)>]
+    let ``Convert known Imperial Tons to Ounces`` (input, expectation) = 
+        ukton.toOunces input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Imperial Tons to Pounds and back`` () =
+        let property value =
+            let convertTo = ukton.toPounds (ukton.create value)
+            let convertBack = lb.toImperialTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<ukton>, 15008.0)>]
+    [<TestCase(36.6<ukton>, 81984.0)>]
+    [<TestCase(123.4<ukton>, 276416.0)>]
+    let ``Convert known Imperial Tons to Pounds`` (input, expectation) = 
+        ukton.toPounds input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Imperial Tons to Stones and back`` () =
+        let property value =
+            let convertTo = ukton.toStones (ukton.create value)
+            let convertBack = stone.toImperialTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<ukton>, 53280.0)>]
+    [<TestCase(98.76<ukton>, 15801.6)>]
+    [<TestCase(2.5<ukton>, 400.0)>]
+    let ``Convert known Imperial Tons to Stones`` (input, expectation) = 
+        ukton.toStones input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Imperial Tons to Carats and back`` () =
+        let property value =
+            let convertTo = ukton.toCarats (ukton.create value)
+            let convertBack = ct.toImperialTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.045<ukton>, 228610.55448)>]
+    [<TestCase(0.033<ukton>, 167647.739952)>]
+    [<TestCase(0.0713<ukton>, 362220.7229872)>]
+    let ``Convert known Imperial Tons to Carats`` (input, expectation) = 
+        ukton.toCarats input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Imperial Tons to US Tons and back`` () =
+        let property value =
+            let convertTo = ukton.toUSTons (ukton.create value)
+            let convertBack = uston.toImperialTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123.4<ukton>, 138.208)>]
+    [<TestCase(2.5<ukton>, 2.8)>]
+    [<TestCase(1.1<ukton>, 1.232)>]
+    let ``Convert known Imperial Tons to US Tons`` (input, expectation) = 
+        ukton.toUSTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Imperial Tons to Atomic Mass Units and back`` () =
+        let property value =
+            let convertTo = ukton.toAtomicMassUnits (ukton.create value)
+            let convertBack = amu.toImperialTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1e-25<ukton>, 495620.9772669)>]
+    [<TestCase(6.7e-25<ukton>, 409958.0923072)>]
+    [<TestCase(3.33e-25<ukton>, 203755.2906542)>]
+    let ``Convert known Imperial Tons to Atomic Mass Units`` (input, expectation) = 
+        ukton.toAtomicMassUnits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Kilograms to Milligrams and back`` () =
         let property value =
             let convertTo = kg.toMilligrams (kg.create value)
@@ -392,6 +860,60 @@ module MassTests =
     [<TestCase(2.0<kg>, 10000.0)>]
     let ``Convert known Kilograms to Carats`` (input, expectation) = 
         kg.toCarats input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilograms to US Tons and back`` () =
+        let property value =
+            let convertTo = kg.toUSTons (kg.create value)
+            let convertBack = uston.toKilograms convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1700.0<kg>, 1.873929228571)>]
+    [<TestCase(6700.0<kg>, 7.385485783193)>]
+    [<TestCase(8125.0<kg>, 8.956279401261)>]
+    let ``Convert known Kilograms to US Tons`` (input, expectation) = 
+        kg.toUSTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilograms to Imperial Tons and back`` () =
+        let property value =
+            let convertTo = kg.toImperialTons (kg.create value)
+            let convertBack = ukton.toKilograms convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4219.5<kg>, 4.152859443255)>]
+    [<TestCase(1700.0<kg>, 1.673151096939)>]
+    [<TestCase(1999.0<kg>, 1.967428848695)>]
+    let ``Convert known Kilograms to Imperial Tons`` (input, expectation) = 
+        kg.toImperialTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilograms to Atomic Mass Units and back`` () =
+        let property value =
+            let convertTo = kg.toAtomicMassUnits (kg.create value)
+            let convertBack = amu.toKilograms convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e-22<kg>, 403483.4304957)>]
+    [<TestCase(1.5e-21<kg>, 903321.1130501)>]
+    [<TestCase(9.876e-22<kg>, 594746.6208322)>]
+    let ``Convert known Kilograms to Atomic Mass Units`` (input, expectation) = 
+        kg.toAtomicMassUnits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -521,6 +1043,60 @@ module MassTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Milligrams to US Tons and back`` () =
+        let property value =
+            let convertTo = mg.toUSTons (mg.create value)
+            let convertBack = uston.toMilligrams convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+9<mg>, 1.322773573109)>]
+    [<TestCase(7.0e+9<mg>, 7.716179176471)>]
+    [<TestCase(5.555e+9<mg>, 6.123339332185)>]
+    let ``Convert known Milligrams to US Tons`` (input, expectation) = 
+        mg.toUSTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Milligrams to Imperial Tons and back`` () =
+        let property value =
+            let convertTo = mg.toImperialTons (mg.create value)
+            let convertBack = ukton.toMilligrams convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e+9<mg>, 6.594183734994)>]
+    [<TestCase(5.08e+9<mg>, 4.999769160264)>]
+    [<TestCase(1.5e+9<mg>, 1.476309791417)>]
+    let ``Convert known Milligrams to Imperial Tons`` (input, expectation) = 
+        mg.toImperialTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Milligrams to Atomic Mass Units and back`` () =
+        let property value =
+            let convertTo = mg.toAtomicMassUnits (mg.create value)
+            let convertBack = amu.toMilligrams convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e-16<mg>, 120382.5936658)>]
+    [<TestCase(3.33e-16<mg>, 200537.2870971)>]
+    [<TestCase(9.09e-16<mg>, 547412.5945084)>]
+    let ``Convert known Milligrams to Atomic Mass Units`` (input, expectation) = 
+        mg.toAtomicMassUnits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Ounces to Milligrams and back`` () =
         let property value =
             let convertTo = oz.toMilligrams (oz.create value)
@@ -644,6 +1220,60 @@ module MassTests =
     [<TestCase(1.4<oz>, 198.447)>]
     let ``Convert known Ounces to Carats`` (input, expectation) = 
         oz.toCarats input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Ounces to US Tons and back`` () =
+        let property value =
+            let convertTo = oz.toUSTons (oz.create value)
+            let convertBack = uston.toOunces convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(67000.0<oz>, 2.09375)>]
+    [<TestCase(78900.0<oz>, 2.465625)>]
+    [<TestCase(123400.0<oz>, 3.85625)>]
+    let ``Convert known Ounces to US Tons`` (input, expectation) = 
+        oz.toUSTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Ounces to Imperial Tons and back`` () =
+        let property value =
+            let convertTo = oz.toImperialTons (oz.create value)
+            let convertBack = ukton.toOunces convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(98760.0<oz>, 2.755580357143)>]
+    [<TestCase(67000.0<oz>, 1.869419642857)>]
+    [<TestCase(81250.0<oz>, 2.267020089286)>]
+    let ``Convert known Ounces to Imperial Tons`` (input, expectation) = 
+        oz.toImperialTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Ounces to Atomic Mass Units and back`` () =
+        let property value =
+            let convertTo = oz.toAtomicMassUnits (oz.create value)
+            let convertBack = amu.toOunces convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.125e-21<oz>, 138713.9150785)>]
+    [<TestCase(7.89e-21<oz>, 134701.8818423)>]
+    [<TestCase(4.5e-20<oz>, 768261.6835114)>]
+    let ``Convert known Ounces to Atomic Mass Units`` (input, expectation) = 
+        oz.toAtomicMassUnits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -773,6 +1403,60 @@ module MassTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Pounds to US Tons and back`` () =
+        let property value =
+            let convertTo = lb.toUSTons (lb.create value)
+            let convertBack = uston.toPounds convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7130.0<lb>, 3.565)>]
+    [<TestCase(4219.5<lb>, 2.10975)>]
+    [<TestCase(3300.0<lb>, 1.65)>]
+    let ``Convert known Pounds to US Tons`` (input, expectation) = 
+        lb.toUSTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pounds to Imperial Tons and back`` () =
+        let property value =
+            let convertTo = lb.toImperialTons (lb.create value)
+            let convertBack = ukton.toPounds convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2500.0<lb>, 1.116071428571)>]
+    [<TestCase(19990.0<lb>, 8.924107142857)>]
+    [<TestCase(9876.0<lb>, 4.408928571429)>]
+    let ``Convert known Pounds to Imperial Tons`` (input, expectation) = 
+        lb.toImperialTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pounds to Atomic Mass Units and back`` () =
+        let property value =
+            let convertTo = lb.toAtomicMassUnits (lb.create value)
+            let convertBack = amu.toPounds convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e-21<lb>, 682899.2742324)>]
+    [<TestCase(4.2195e-22<lb>, 115259.7395049)>]
+    [<TestCase(1.5e-21<lb>, 409739.5645394)>]
+    let ``Convert known Pounds to Atomic Mass Units`` (input, expectation) = 
+        lb.toAtomicMassUnits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Stones to Milligrams and back`` () =
         let property value =
             let convertTo = stone.toMilligrams (stone.create value)
@@ -899,6 +1583,60 @@ module MassTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Stones to US Tons and back`` () =
+        let property value =
+            let convertTo = stone.toUSTons (stone.create value)
+            let convertBack = uston.toStones convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1200.0<stone>, 8.4)>]
+    [<TestCase(330.0<stone>, 2.31)>]
+    [<TestCase(150.0<stone>, 1.05)>]
+    let ``Convert known Stones to US Tons`` (input, expectation) = 
+        stone.toUSTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Stones to Imperial Tons and back`` () =
+        let property value =
+            let convertTo = stone.toImperialTons (stone.create value)
+            let convertBack = ukton.toStones convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1500.0<stone>, 9.375)>]
+    [<TestCase(250.0<stone>, 1.5625)>]
+    [<TestCase(713.0<stone>, 4.45625)>]
+    let ``Convert known Stones to Imperial Tons`` (input, expectation) = 
+        stone.toImperialTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Stones to Atomic Mass Units and back`` () =
+        let property value =
+            let convertTo = stone.toAtomicMassUnits (stone.create value)
+            let convertBack = amu.toStones convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.7e-22<stone>, 650120.1090692)>]
+    [<TestCase(6.7e-23<stone>, 256223.807692)>]
+    [<TestCase(5.555e-23<stone>, 212436.3062282)>]
+    let ``Convert known Stones to Atomic Mass Units`` (input, expectation) = 
+        stone.toAtomicMassUnits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Tonnes to Milligrams and back`` () =
         let property value =
             let convertTo = tonne.toMilligrams (tonne.create value)
@@ -1022,5 +1760,239 @@ module MassTests =
     [<TestCase(0.0012<tonne>, 6000.0)>]
     let ``Convert known Tonnes to Carats`` (input, expectation) = 
         tonne.toCarats input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tonnes to US Tons and back`` () =
+        let property value =
+            let convertTo = tonne.toUSTons (tonne.create value)
+            let convertBack = uston.toTonnes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<tonne>, 78.59479646891)>]
+    [<TestCase(19.99<tonne>, 22.03520310538)>]
+    [<TestCase(123.4<tonne>, 136.0252157681)>]
+    let ``Convert known Tonnes to US Tons`` (input, expectation) = 
+        tonne.toUSTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tonnes to Imperial Tons and back`` () =
+        let property value =
+            let convertTo = tonne.toImperialTons (tonne.create value)
+            let convertBack = ukton.toTonnes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(42.195<tonne>, 41.52859443255)>]
+    [<TestCase(55.55<tonne>, 54.67267260879)>]
+    [<TestCase(12.0<tonne>, 11.81047833133)>]
+    let ``Convert known Tonnes to Imperial Tons`` (input, expectation) = 
+        tonne.toImperialTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tonnes to Atomic Mass Units and back`` () =
+        let property value =
+            let convertTo = tonne.toAtomicMassUnits (tonne.create value)
+            let convertBack = amu.toTonnes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08e-25<tonne>, 305924.7502863)>]
+    [<TestCase(3.3e-25<tonne>, 198730.644871)>]
+    [<TestCase(7.0e-25<tonne>, 421549.8527567)>]
+    let ``Convert known Tonnes to Atomic Mass Units`` (input, expectation) = 
+        tonne.toAtomicMassUnits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From US Tons to Milligrams and back`` () =
+        let property value =
+            let convertTo = uston.toMilligrams (uston.create value)
+            let convertBack = mg.toUSTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0008125<uston>, 737087.60125)>]
+    [<TestCase(0.0007<uston>, 635029.318)>]
+    [<TestCase(0.00012<uston>, 108862.1688)>]
+    let ``Convert known US Tons to Milligrams`` (input, expectation) = 
+        uston.toMilligrams input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From US Tons to Grams and back`` () =
+        let property value =
+            let convertTo = uston.toGrams (uston.create value)
+            let convertBack = g.toUSTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.7<uston>, 635029.318)>]
+    [<TestCase(0.42195<uston>, 382786.601043)>]
+    [<TestCase(0.366<uston>, 332029.61484)>]
+    let ``Convert known US Tons to Grams`` (input, expectation) = 
+        uston.toGrams input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From US Tons to Kilograms and back`` () =
+        let property value =
+            let convertTo = uston.toKilograms (uston.create value)
+            let convertBack = kg.toUSTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<uston>, 2267.96185)>]
+    [<TestCase(25.0<uston>, 22679.6185)>]
+    [<TestCase(7.89<uston>, 7157.6875986)>]
+    let ``Convert known US Tons to Kilograms`` (input, expectation) = 
+        uston.toKilograms input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From US Tons to Tonnes and back`` () =
+        let property value =
+            let convertTo = uston.toTonnes (uston.create value)
+            let convertBack = tonne.toUSTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<uston>, 6.078137758)>]
+    [<TestCase(36.6<uston>, 33.202961484)>]
+    [<TestCase(19.99<uston>, 18.1346229526)>]
+    let ``Convert known US Tons to Tonnes`` (input, expectation) = 
+        uston.toTonnes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From US Tons to Ounces and back`` () =
+        let property value =
+            let convertTo = uston.toOunces (uston.create value)
+            let convertBack = oz.toUSTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<uston>, 384000.0)>]
+    [<TestCase(15.0<uston>, 480000.0)>]
+    [<TestCase(8.1<uston>, 259200.0)>]
+    let ``Convert known US Tons to Ounces`` (input, expectation) = 
+        uston.toOunces input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From US Tons to Pounds and back`` () =
+        let property value =
+            let convertTo = uston.toPounds (uston.create value)
+            let convertBack = lb.toUSTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<uston>, 13400.0)>]
+    [<TestCase(36.6<uston>, 73200.0)>]
+    [<TestCase(71.3<uston>, 142600.0)>]
+    let ``Convert known US Tons to Pounds`` (input, expectation) = 
+        uston.toPounds input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From US Tons to Stones and back`` () =
+        let property value =
+            let convertTo = uston.toStones (uston.create value)
+            let convertBack = stone.toUSTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1<uston>, 1157.142857143)>]
+    [<TestCase(0.7<uston>, 100.0)>]
+    [<TestCase(19.99<uston>, 2855.714285714)>]
+    let ``Convert known US Tons to Stones`` (input, expectation) = 
+        uston.toStones input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From US Tons to Carats and back`` () =
+        let property value =
+            let convertTo = uston.toCarats (uston.create value)
+            let convertBack = ct.toUSTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.15<uston>, 680388.555)>]
+    [<TestCase(0.1999<uston>, 906731.14763)>]
+    [<TestCase(0.0508<uston>, 230424.92396)>]
+    let ``Convert known US Tons to Carats`` (input, expectation) = 
+        uston.toCarats input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From US Tons to Imperial Tons and back`` () =
+        let property value =
+            let convertTo = uston.toImperialTons (uston.create value)
+            let convertBack = ukton.toUSTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<uston>, 5.982142857143)>]
+    [<TestCase(812.5<uston>, 725.4464285714)>]
+    [<TestCase(55.55<uston>, 49.59821428571)>]
+    let ``Convert known US Tons to Imperial Tons`` (input, expectation) = 
+        uston.toImperialTons input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From US Tons to Atomic Mass Units and back`` () =
+        let property value =
+            let convertTo = uston.toAtomicMassUnits (uston.create value)
+            let convertBack = amu.toUSTons convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1e-24<uston>, 600951.3613245)>]
+    [<TestCase(4.5e-25<uston>, 245843.7387237)>]
+    [<TestCase(2.5e-25<uston>, 136579.8548465)>]
+    let ``Convert known US Tons to Atomic Mass Units`` (input, expectation) = 
+        uston.toAtomicMassUnits input
         |> should (equalWithin 0.01) expectation
 

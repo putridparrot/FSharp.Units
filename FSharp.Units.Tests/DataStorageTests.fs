@@ -20,7 +20,7 @@ module DataStorageTests =
     let ``From Bits to Kilobits and back`` () =
         let property value =
             let convertTo = b.toKilobits (b.create value)
-            let convertBack = k.toBits convertTo
+            let convertBack = kb.toBits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -32,6 +32,24 @@ module DataStorageTests =
     [<TestCase(9100.0<b>, 9.1)>]
     let ``Convert known Bits to Kilobits`` (input, expectation) = 
         b.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits to Kibibits and back`` () =
+        let property value =
+            let convertTo = b.toKibibits (b.create value)
+            let convertBack = Kib.toBits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(67.0<b>, 0.0654297)>]
+    [<TestCase(90112.0<b>, 88.0)>]
+    [<TestCase(900.0<b>, 0.878906)>]
+    let ``Convert known Bits to Kibibits`` (input, expectation) = 
+        b.toKibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -53,6 +71,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Bits to Mebibits and back`` () =
+        let property value =
+            let convertTo = b.toMebibits (b.create value)
+            let convertBack = Mib.toBits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(83886.08<b>, 0.08)>]
+    [<TestCase(100900.0<b>, 0.0962257385)>]
+    [<TestCase(9437.184<b>, 0.009)>]
+    let ``Convert known Bits to Mebibits`` (input, expectation) = 
+        b.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Bits to Gigabits and back`` () =
         let property value =
             let convertTo = b.toGigabits (b.create value)
@@ -68,6 +104,24 @@ module DataStorageTests =
     [<TestCase(987654321.0<b>, 0.987654321)>]
     let ``Convert known Bits to Gigabits`` (input, expectation) = 
         b.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits to Gibibits and back`` () =
+        let property value =
+            let convertTo = b.toGibibits (b.create value)
+            let convertBack = Gib.toBits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(107374.182<b>, 0.0001)>]
+    [<TestCase(800900700.0<b>, 0.745896901935)>]
+    [<TestCase(96636.76416<b>, 0.00009)>]
+    let ``Convert known Bits to Gibibits`` (input, expectation) = 
+        b.toGibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -89,6 +143,78 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Bits to Tebibits and back`` () =
+        let property value =
+            let convertTo = b.toTebibits (b.create value)
+            let convertBack = Tib.toBits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(989560465.0<b>, 0.0009)>]
+    [<TestCase(199000990000.0<b>, 0.180990346052567)>]
+    [<TestCase(1352399302.0<b>, 0.00123)>]
+    let ``Convert known Bits to Tebibits`` (input, expectation) = 
+        b.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits to Petabits and back`` () =
+        let property value =
+            let convertTo = b.toPetabits (b.create value)
+            let convertBack = Pb.toBits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(800900700600.0<b>, 0.0008009007006)>]
+    [<TestCase(123456789876543.0<b>, 0.123456789876543002)>]
+    [<TestCase(4219500000000000.0<b>, 4.2195)>]
+    let ``Convert known Bits to Petabits`` (input, expectation) = 
+        b.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits to Pebibits and back`` () =
+        let property value =
+            let convertTo = b.toPebibits (b.create value)
+            let convertBack = Pib.toBits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123456789800000.0<b>, 0.109651656465814928)>]
+    [<TestCase(900080007000600.0<b>, 0.799431638221473451)>]
+    [<TestCase(908012345678890.0<b>, 0.806476970253283243)>]
+    let ``Convert known Bits to Pebibits`` (input, expectation) = 
+        b.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits to Bytes and back`` () =
+        let property value =
+            let convertTo = b.toBytes (b.create value)
+            let convertBack = B.toBits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(100.0<b>, 12.5)>]
+    [<TestCase(980.0<b>, 122.5)>]
+    [<TestCase(454.4<b>, 56.8)>]
+    let ``Convert known Bits to Bytes`` (input, expectation) = 
+        b.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Bits to Kilobytes and back`` () =
         let property value =
             let convertTo = b.toKilobytes (b.create value)
@@ -104,6 +230,24 @@ module DataStorageTests =
     [<TestCase(6000.9<b>, 0.7501125)>]
     let ``Convert known Bits to Kilobytes`` (input, expectation) = 
         b.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits to Kibibytes and back`` () =
+        let property value =
+            let convertTo = b.toKibibytes (b.create value)
+            let convertBack = KiB.toBits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(100000.0<b>, 12.207031)>]
+    [<TestCase(7372.8<b>, 0.9)>]
+    [<TestCase(700.0<b>, 0.0854492)>]
+    let ``Convert known Bits to Kibibytes`` (input, expectation) = 
+        b.toKibibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -125,6 +269,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Bits to Mebibytes and back`` () =
+        let property value =
+            let convertTo = b.toMebibytes (b.create value)
+            let convertBack = MiB.toBits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(800000.0<b>, 0.0953674316)>]
+    [<TestCase(83886.08<b>, 0.01)>]
+    [<TestCase(123456.0<b>, 0.0147171021)>]
+    let ``Convert known Bits to Mebibytes`` (input, expectation) = 
+        b.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Bits to Gigabytes and back`` () =
         let property value =
             let convertTo = b.toGigabytes (b.create value)
@@ -140,6 +302,24 @@ module DataStorageTests =
     [<TestCase(80090077.0<b>, 0.010011259625)>]
     let ``Convert known Bits to Gigabytes`` (input, expectation) = 
         b.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits to Gibibytes and back`` () =
+        let property value =
+            let convertTo = b.toGibibytes (b.create value)
+            let convertBack = GiB.toBits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(800900800.0<b>, 0.0932371243834)>]
+    [<TestCase(42949673.0<b>, 0.005)>]
+    [<TestCase(201433966.2<b>, 0.02345)>]
+    let ``Convert known Bits to Gibibytes`` (input, expectation) = 
+        b.toGibibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -161,39 +341,1191 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Bits to Kibibits and back`` () =
+    let ``From Bits to Tebibytes and back`` () =
         let property value =
-            let convertTo = b.toKibibits (b.create value)
-            let convertBack = kibibit.toBits convertTo
+            let convertTo = b.toTebibytes (b.create value)
+            let convertBack = TiB.toBits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(1800.0<b>, 1.757813)>]
-    [<TestCase(888.0<b>, 0.867188)>]
-    [<TestCase(7687.0<b>, 7.506836)>]
-    let ``Convert known Bits to Kibibits`` (input, expectation) = 
-        b.toKibibits input
+    [<TestCase(800999000000.0<b>, 0.0910630433281767)>]
+    [<TestCase(1234567890800.0<b>, 0.1403541194576974)>]
+    [<TestCase(791648372.0<b>, 0.00009)>]
+    let ``Convert known Bits to Tebibytes`` (input, expectation) = 
+        b.toTebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Bits to Mebibits and back`` () =
+    let ``From Bits to Petabytes and back`` () =
         let property value =
-            let convertTo = b.toMebibits (b.create value)
-            let convertBack = mebibit.toBits convertTo
+            let convertTo = b.toPetabytes (b.create value)
+            let convertBack = PB.toBits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(999888.0<b>, 0.953567505)>]
-    [<TestCase(1234567.0<b>, 1.17737484)>]
-    [<TestCase(900800.0<b>, 0.859069824)>]
-    let ``Convert known Bits to Mebibits`` (input, expectation) = 
-        b.toMebibits input
+    [<TestCase(112233445566.0<b>, 1.402918069575e-5)>]
+    [<TestCase(7849876480000.0<b>, 0.00098123456)>]
+    [<TestCase(123456789109876.0<b>, 0.0154320986387344993)>]
+    let ``Convert known Bits to Petabytes`` (input, expectation) = 
+        b.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bits to Pebibytes and back`` () =
+        let property value =
+            let convertTo = b.toPebibytes (b.create value)
+            let convertBack = PiB.toBits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123456789109876.0<b>, 0.013706456981607662)>]
+    [<TestCase(100000090000.0<b>, 1.1102240238259e-5)>]
+    [<TestCase(810647932.9267<b>, 0.00000009)>]
+    let ``Convert known Bits to Pebibytes`` (input, expectation) = 
+        b.toPebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Bits and back`` () =
+        let property value =
+            let convertTo = B.toBits (B.create value)
+            let convertBack = b.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812.5<B>, 6500.0)>]
+    [<TestCase(123.4<B>, 987.2)>]
+    [<TestCase(55.55<B>, 444.4)>]
+    let ``Convert known Bytes to Bits`` (input, expectation) = 
+        B.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Kilobits and back`` () =
+        let property value =
+            let convertTo = B.toKilobits (B.create value)
+            let convertBack = kb.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(670.0<B>, 5.36)>]
+    [<TestCase(170.0<B>, 1.36)>]
+    [<TestCase(987.6<B>, 7.9008)>]
+    let ``Convert known Bytes to Kilobits`` (input, expectation) = 
+        B.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Kibibits and back`` () =
+        let property value =
+            let convertTo = B.toKibibits (B.create value)
+            let convertBack = Kib.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(810.0<B>, 6.328125)>]
+    [<TestCase(700.0<B>, 5.46875)>]
+    [<TestCase(789.0<B>, 6.1640625)>]
+    let ``Convert known Bytes to Kibibits`` (input, expectation) = 
+        B.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Megabits and back`` () =
+        let property value =
+            let convertTo = B.toMegabits (B.create value)
+            let convertBack = Mb.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(713000.0<B>, 5.704)>]
+    [<TestCase(421950.0<B>, 3.3756)>]
+    [<TestCase(450000.0<B>, 3.6)>]
+    let ``Convert known Bytes to Megabits`` (input, expectation) = 
+        B.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Mebibits and back`` () =
+        let property value =
+            let convertTo = B.toMebibits (B.create value)
+            let convertBack = Mib.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234e+6<B>, 9.414672851563)>]
+    [<TestCase(555500.0<B>, 4.238128662109)>]
+    [<TestCase(1.1e+6<B>, 8.392333984375)>]
+    let ``Convert known Bytes to Mebibits`` (input, expectation) = 
+        B.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Gigabits and back`` () =
+        let property value =
+            let convertTo = B.toGigabits (B.create value)
+            let convertBack = Gb.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e+8<B>, 1.5992)>]
+    [<TestCase(7.13e+8<B>, 5.704)>]
+    [<TestCase(1.234e+9<B>, 9.872)>]
+    let ``Convert known Bytes to Gigabits`` (input, expectation) = 
+        B.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Gibibits and back`` () =
+        let property value =
+            let convertTo = B.toGibibits (B.create value)
+            let convertBack = Gib.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4e+8<B>, 4.768371582031)>]
+    [<TestCase(3.66e+8<B>, 2.726912498474)>]
+    [<TestCase(2.5e+8<B>, 1.862645149231)>]
+    let ``Convert known Bytes to Gibibits`` (input, expectation) = 
+        B.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Terabits and back`` () =
+        let property value =
+            let convertTo = B.toTerabits (B.create value)
+            let convertBack = Tb.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08e+11<B>, 4.064)>]
+    [<TestCase(7.13e+11<B>, 5.704)>]
+    [<TestCase(8.1e+11<B>, 6.48)>]
+    let ``Convert known Bytes to Terabits`` (input, expectation) = 
+        B.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Tebibits and back`` () =
+        let property value =
+            let convertTo = B.toTebibits (B.create value)
+            let convertBack = Tib.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234e+12<B>, 8.978531695902)>]
+    [<TestCase(1.5e+11<B>, 1.091393642128)>]
+    [<TestCase(1.999e+11<B>, 1.454463927075)>]
+    let ``Convert known Bytes to Tebibits`` (input, expectation) = 
+        B.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Petabits and back`` () =
+        let property value =
+            let convertTo = B.toPetabits (B.create value)
+            let convertBack = Pb.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.555e+14<B>, 4.444)>]
+    [<TestCase(1.1e+15<B>, 8.8)>]
+    [<TestCase(1.234e+15<B>, 9.872)>]
+    let ``Convert known Bytes to Petabits`` (input, expectation) = 
+        B.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Pebibits and back`` () =
+        let property value =
+            let convertTo = B.toPebibits (B.create value)
+            let convertBack = Pib.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234e+15<B>, 8.76809735928)>]
+    [<TestCase(1.999e+14<B>, 1.420374928784)>]
+    [<TestCase(3.3e+14<B>, 2.344791028008)>]
+    let ``Convert known Bytes to Pebibits`` (input, expectation) = 
+        B.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Kilobytes and back`` () =
+        let property value =
+            let convertTo = B.toKilobytes (B.create value)
+            let convertBack = KB.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1999.0<B>, 1.999)>]
+    [<TestCase(1500.0<B>, 1.5)>]
+    [<TestCase(6400.0<B>, 6.4)>]
+    let ``Convert known Bytes to Kilobytes`` (input, expectation) = 
+        B.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Kibibytes and back`` () =
+        let property value =
+            let convertTo = B.toKibibytes (B.create value)
+            let convertBack = KiB.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8125.0<B>, 7.9345703125)>]
+    [<TestCase(1700.0<B>, 1.66015625)>]
+    [<TestCase(6400.0<B>, 6.25)>]
+    let ``Convert known Bytes to Kibibytes`` (input, expectation) = 
+        B.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Megabytes and back`` () =
+        let property value =
+            let convertTo = B.toMegabytes (B.create value)
+            let convertBack = MB.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.125e+6<B>, 8.125)>]
+    [<TestCase(7.0e+6<B>, 7.0)>]
+    [<TestCase(5.555e+6<B>, 5.555)>]
+    let ``Convert known Bytes to Megabytes`` (input, expectation) = 
+        B.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Mebibytes and back`` () =
+        let property value =
+            let convertTo = B.toMebibytes (B.create value)
+            let convertBack = MiB.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.876e+6<B>, 9.418487548828)>]
+    [<TestCase(6.4e+6<B>, 6.103515625)>]
+    [<TestCase(3.3e+6<B>, 3.147125244141)>]
+    let ``Convert known Bytes to Mebibytes`` (input, expectation) = 
+        B.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Gigabytes and back`` () =
+        let property value =
+            let convertTo = B.toGigabytes (B.create value)
+            let convertBack = GB.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e+9<B>, 1.999)>]
+    [<TestCase(2.5e+9<B>, 2.5)>]
+    [<TestCase(4.5e+9<B>, 4.5)>]
+    let ``Convert known Bytes to Gigabytes`` (input, expectation) = 
+        B.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Gibibytes and back`` () =
+        let property value =
+            let convertTo = B.toGibibytes (B.create value)
+            let convertBack = GiB.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89e+9<B>, 7.348135113716)>]
+    [<TestCase(1.5e+9<B>, 1.396983861923)>]
+    [<TestCase(1.234e+9<B>, 1.149252057076)>]
+    let ``Convert known Bytes to Gibibytes`` (input, expectation) = 
+        B.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Terabytes and back`` () =
+        let property value =
+            let convertTo = B.toTerabytes (B.create value)
+            let convertBack = TB.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3e+12<B>, 3.3)>]
+    [<TestCase(5.08e+12<B>, 5.08)>]
+    [<TestCase(1.5e+12<B>, 1.5)>]
+    let ``Convert known Bytes to Terabytes`` (input, expectation) = 
+        B.toTerabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Tebibytes and back`` () =
+        let property value =
+            let convertTo = B.toTebibytes (B.create value)
+            let convertBack = TiB.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e+12<B>, 6.093614501879)>]
+    [<TestCase(9.09e+12<B>, 8.267306839116)>]
+    [<TestCase(3.3e+12<B>, 3.001332515851)>]
+    let ``Convert known Bytes to Tebibytes`` (input, expectation) = 
+        B.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Petabytes and back`` () =
+        let property value =
+            let convertTo = B.toPetabytes (B.create value)
+            let convertBack = PB.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.555e+15<B>, 5.555)>]
+    [<TestCase(9.876e+15<B>, 9.876)>]
+    [<TestCase(1.7e+15<B>, 1.7)>]
+    let ``Convert known Bytes to Petabytes`` (input, expectation) = 
+        B.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Bytes to Pebibytes and back`` () =
+        let property value =
+            let convertTo = B.toPebibytes (B.create value)
+            let convertBack = PiB.toBytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4e+15<B>, 5.684341886081)>]
+    [<TestCase(8.1e+15<B>, 7.194245199571)>]
+    [<TestCase(1.5e+15<B>, 1.33226762955)>]
+    let ``Convert known Bytes to Pebibytes`` (input, expectation) = 
+        B.toPebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Bits and back`` () =
+        let property value =
+            let convertTo = Gib.toBits (Gib.create value)
+            let convertBack = b.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0001<Gib>, 107374.182)>]
+    [<TestCase(0.838936027139<Gib>, 900800700.0)>]
+    [<TestCase(0.00033<Gib>, 354334.80192)>]
+    let ``Convert known Gibibits to Bits`` (input, expectation) = 
+        Gib.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Kilobits and back`` () =
+        let property value =
+            let convertTo = Gib.toKilobits (Gib.create value)
+            let convertBack = kb.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.08381912485<Gib>, 90000.1)>]
+    [<TestCase(0.366<Gib>, 392989.507584)>]
+    [<TestCase(0.12<Gib>, 128849.01888)>]
+    let ``Convert known Gibibits to Kilobits`` (input, expectation) = 
+        Gib.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Kibibits and back`` () =
+        let property value =
+            let convertTo = Gib.toKibibits (Gib.create value)
+            let convertBack = Kib.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.07<Gib>, 73400.32)>]
+    [<TestCase(0.25<Gib>, 262144.0)>]
+    [<TestCase(0.333<Gib>, 349175.808)>]
+    let ``Convert known Gibibits to Kibibits`` (input, expectation) = 
+        Gib.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Megabits and back`` () =
+        let property value =
+            let convertTo = Gib.toMegabits (Gib.create value)
+            let convertBack = Mb.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.7<Gib>, 751.619)>]
+    [<TestCase(0.09<Gib>, 96.63676)>]
+    [<TestCase(6.7<Gib>, 7194.0702208)>]
+    let ``Convert known Gibibits to Megabits`` (input, expectation) = 
+        Gib.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Mebibits and back`` () =
+        let property value =
+            let convertTo = Gib.toMebibits (Gib.create value)
+            let convertBack = Mib.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.1<Gib>, 102.4)>]
+    [<TestCase(2.9<Gib>, 2969.6)>]
+    [<TestCase(17.1<Gib>, 17510.4)>]
+    let ``Convert known Gibibits to Mebibits`` (input, expectation) = 
+        Gib.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Gigabits and back`` () =
+        let property value =
+            let convertTo = Gib.toGigabits (Gib.create value)
+            let convertBack = Gb.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17.1<Gib>, 18.36099)>]
+    [<TestCase(1.2<Gib>, 1.28849)>]
+    [<TestCase(10.0<Gib>, 10.7374)>]
+    let ``Convert known Gibibits to Gigabits`` (input, expectation) = 
+        Gib.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Terabits and back`` () =
+        let property value =
+            let convertTo = Gib.toTerabits (Gib.create value)
+            let convertBack = Tb.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900.0<Gib>, 0.966368)>]
+    [<TestCase(7357.45<Gib>, 7.9)>]
+    [<TestCase(80.9<Gib>, 0.08686571)>]
+    let ``Convert known Gibibits to Terabits`` (input, expectation) = 
+        Gib.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Tebibits and back`` () =
+        let property value =
+            let convertTo = Gib.toTebibits (Gib.create value)
+            let convertBack = Tib.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(80.0<Gib>, 0.078125)>]
+    [<TestCase(100900.0<Gib>, 98.5351563)>]
+    [<TestCase(34304.0<Gib>, 33.5)>]
+    let ``Convert known Gibibits to Tebibits`` (input, expectation) = 
+        Gib.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Petabits and back`` () =
+        let property value =
+            let convertTo = Gib.toPetabits (Gib.create value)
+            let convertBack = Pb.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(34304.0<Gib>, 0.03683364)>]
+    [<TestCase(20000.1<Gib>, 0.02147494385)>]
+    [<TestCase(745058.0<Gib>, 0.8)>]
+    let ``Convert known Gibibits to Petabits`` (input, expectation) = 
+        Gib.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Pebibits and back`` () =
+        let property value =
+            let convertTo = Gib.toPebibits (Gib.create value)
+            let convertBack = Pib.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(745058.0<Gib>, 0.710542679)>]
+    [<TestCase(2.202e+6<Gib>, 2.1)>]
+    [<TestCase(134900.0<Gib>, 0.128650665)>]
+    let ``Convert known Gibibits to Pebibits`` (input, expectation) = 
+        Gib.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Bytes and back`` () =
+        let property value =
+            let convertTo = Gib.toBytes (Gib.create value)
+            let convertBack = B.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.812790609896<Gib>, 109090909.0)>]
+    [<TestCase(0.06705522537<Gib>, 9000000.0)>]
+    [<TestCase(0.00081<Gib>, 108716.35968)>]
+    let ``Convert known Gibibits to Bytes`` (input, expectation) = 
+        Gib.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Kilobytes and back`` () =
+        let property value =
+            let convertTo = Gib.toKilobytes (Gib.create value)
+            let convertBack = KB.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.789<Gib>, 105897.787392)>]
+    [<TestCase(4.2195<Gib>, 566331.703296)>]
+    [<TestCase(1.7<Gib>, 228170.1376)>]
+    let ``Convert known Gibibits to Kilobytes`` (input, expectation) = 
+        Gib.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Kibibytes and back`` () =
+        let property value =
+            let convertTo = Gib.toKibibytes (Gib.create value)
+            let convertBack = KiB.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.76981277466<Gib>, 100900.9)>]
+    [<TestCase(0.5<Gib>, 65536.0)>]
+    [<TestCase(1.5<Gib>, 196608.0)>]
+    let ``Convert known Gibibits to Kibibytes`` (input, expectation) = 
+        Gib.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Megabytes and back`` () =
+        let property value =
+            let convertTo = Gib.toMegabytes (Gib.create value)
+            let convertBack = MB.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.5<Gib>, 67.1089)>]
+    [<TestCase(2.9<Gib>, 389.231)>]
+    [<TestCase(0.09611249<Gib>, 12.9)>]
+    let ``Convert known Gibibits to Megabytes`` (input, expectation) = 
+        Gib.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Mebibytes and back`` () =
+        let property value =
+            let convertTo = Gib.toMebibytes (Gib.create value)
+            let convertBack = MiB.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<Gib>, 857.6)>]
+    [<TestCase(90.9<Gib>, 11635.2)>]
+    [<TestCase(98.76<Gib>, 12641.28)>]
+    let ``Convert known Gibibits to Mebibytes`` (input, expectation) = 
+        Gib.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Gigabytes and back`` () =
+        let property value =
+            let convertTo = Gib.toGigabytes (Gib.create value)
+            let convertBack = GB.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17.0<Gib>, 2.281701376)>]
+    [<TestCase(42.195<Gib>, 5.66331703296)>]
+    [<TestCase(25.0<Gib>, 3.3554432)>]
+    let ``Convert known Gibibits to Gigabytes`` (input, expectation) = 
+        Gib.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Gibibytes and back`` () =
+        let property value =
+            let convertTo = Gib.toGibibytes (Gib.create value)
+            let convertBack = GiB.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<Gib>, 11.3625)>]
+    [<TestCase(42.195<Gib>, 5.274375)>]
+    [<TestCase(98.76<Gib>, 12.345)>]
+    let ``Convert known Gibibits to Gibibytes`` (input, expectation) = 
+        Gib.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Terabytes and back`` () =
+        let property value =
+            let convertTo = Gib.toTerabytes (Gib.create value)
+            let convertBack = TB.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(33000.0<Gib>, 4.429185024)>]
+    [<TestCase(15000.0<Gib>, 2.01326592)>]
+    [<TestCase(11000.0<Gib>, 1.476395008)>]
+    let ``Convert known Gibibits to Terabytes`` (input, expectation) = 
+        Gib.toTerabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Tebibytes and back`` () =
+        let property value =
+            let convertTo = Gib.toTebibytes (Gib.create value)
+            let convertBack = TiB.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71300.0<Gib>, 8.70361328125)>]
+    [<TestCase(19990.0<Gib>, 2.440185546875)>]
+    [<TestCase(81250.0<Gib>, 9.918212890625)>]
+    let ``Convert known Gibibits to Tebibytes`` (input, expectation) = 
+        Gib.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Petabytes and back`` () =
+        let property value =
+            let convertTo = Gib.toPetabytes (Gib.create value)
+            let convertBack = PB.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+7<Gib>, 3.3554432)>]
+    [<TestCase(7.0e+7<Gib>, 9.39524096)>]
+    [<TestCase(1.2e+7<Gib>, 1.610612736)>]
+    let ``Convert known Gibibits to Petabytes`` (input, expectation) = 
+        Gib.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibits to Pebibytes and back`` () =
+        let property value =
+            let convertTo = Gib.toPebibytes (Gib.create value)
+            let convertBack = PiB.toGibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4e+7<Gib>, 7.62939453125)>]
+    [<TestCase(7.13e+7<Gib>, 8.499622344971)>]
+    [<TestCase(42195000.0<Gib>, 5.030035972595)>]
+    let ``Convert known Gibibits to Pebibytes`` (input, expectation) = 
+        Gib.toPebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Bits and back`` () =
+        let property value =
+            let convertTo = GiB.toBits (GiB.create value)
+            let convertBack = b.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0000789<GiB>, 677745.8393088)>]
+    [<TestCase(0.000042195<GiB>, 362452.2901094)>]
+    [<TestCase(0.000012<GiB>, 103079.215104)>]
+    let ``Convert known Gibibytes to Bits`` (input, expectation) = 
+        GiB.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Kilobits and back`` () =
+        let property value =
+            let convertTo = GiB.toKilobits (GiB.create value)
+            let convertBack = kb.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.067<GiB>, 575525.617664)>]
+    [<TestCase(0.0508<GiB>, 436368.6772736)>]
+    [<TestCase(0.017<GiB>, 146028.888064)>]
+    let ``Convert known Gibibytes to Kilobits`` (input, expectation) = 
+        GiB.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Kibibits and back`` () =
+        let property value =
+            let convertTo = GiB.toKibibits (GiB.create value)
+            let convertBack = Kib.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.01999<GiB>, 167688.27392)>]
+    [<TestCase(0.01234<GiB>, 103515.42272)>]
+    [<TestCase(0.08125<GiB>, 681574.4)>]
+    let ``Convert known Gibibytes to Kibibits`` (input, expectation) = 
+        GiB.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Megabits and back`` () =
+        let property value =
+            let convertTo = GiB.toMegabits (GiB.create value)
+            let convertBack = Mb.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.7<GiB>, 6012.9542144)>]
+    [<TestCase(36.6<GiB>, 314391.6060672)>]
+    [<TestCase(55.55<GiB>, 477170.8665856)>]
+    let ``Convert known Gibibytes to Megabits`` (input, expectation) = 
+        GiB.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Mebibits and back`` () =
+        let property value =
+            let convertTo = GiB.toMebibits (GiB.create value)
+            let convertBack = Mib.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89<GiB>, 64634.88)>]
+    [<TestCase(3.3<GiB>, 27033.6)>]
+    [<TestCase(55.55<GiB>, 455065.6)>]
+    let ``Convert known Gibibytes to Mebibits`` (input, expectation) = 
+        GiB.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Gigabits and back`` () =
+        let property value =
+            let convertTo = GiB.toGigabits (GiB.create value)
+            let convertBack = Gb.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<GiB>, 21.47483648)>]
+    [<TestCase(812.5<GiB>, 6979.321856)>]
+    [<TestCase(8.1<GiB>, 69.5784701952)>]
+    let ``Convert known Gibibytes to Gigabits`` (input, expectation) = 
+        GiB.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Gibibits and back`` () =
+        let property value =
+            let convertTo = GiB.toGibibits (GiB.create value)
+            let convertBack = Gib.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123.4<GiB>, 987.2)>]
+    [<TestCase(4.5<GiB>, 36.0)>]
+    [<TestCase(0.7<GiB>, 5.6)>]
+    let ``Convert known Gibibytes to Gibibits`` (input, expectation) = 
+        GiB.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Terabits and back`` () =
+        let property value =
+            let convertTo = GiB.toTerabits (GiB.create value)
+            let convertBack = Tb.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(508.0<GiB>, 4.363686772736)>]
+    [<TestCase(700.0<GiB>, 6.0129542144)>]
+    [<TestCase(789.0<GiB>, 6.777458393088)>]
+    let ``Convert known Gibibytes to Terabits`` (input, expectation) = 
+        GiB.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Tebibits and back`` () =
+        let property value =
+            let convertTo = GiB.toTebibits (GiB.create value)
+            let convertBack = Tib.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1200.0<GiB>, 9.375)>]
+    [<TestCase(713.0<GiB>, 5.5703125)>]
+    [<TestCase(150.0<GiB>, 1.171875)>]
+    let ``Convert known Gibibytes to Tebibits`` (input, expectation) = 
+        GiB.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Petabits and back`` () =
+        let property value =
+            let convertTo = GiB.toPetabits (GiB.create value)
+            let convertBack = Pb.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(555500.0<GiB>, 4.771708665856)>]
+    [<TestCase(909000.0<GiB>, 7.808250544128)>]
+    [<TestCase(812500.0<GiB>, 6.979321856)>]
+    let ``Convert known Gibibytes to Petabits`` (input, expectation) = 
+        GiB.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Pebibits and back`` () =
+        let property value =
+            let convertTo = GiB.toPebibits (GiB.create value)
+            let convertBack = Pib.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(508000.0<GiB>, 3.875732421875)>]
+    [<TestCase(909000.0<GiB>, 6.935119628906)>]
+    [<TestCase(1.1e+6<GiB>, 8.392333984375)>]
+    let ``Convert known Gibibytes to Pebibits`` (input, expectation) = 
+        GiB.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Bytes and back`` () =
+        let property value =
+            let convertTo = GiB.toBytes (GiB.create value)
+            let convertBack = B.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.000713<GiB>, 765577.920512)>]
+    [<TestCase(0.00025<GiB>, 268435.456)>]
+    [<TestCase(0.00015<GiB>, 161061.2736)>]
+    let ``Convert known Gibibytes to Bytes`` (input, expectation) = 
+        GiB.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Kilobytes and back`` () =
+        let property value =
+            let convertTo = GiB.toKilobytes (GiB.create value)
+            let convertBack = KB.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.81<GiB>, 869730.87744)>]
+    [<TestCase(0.1999<GiB>, 214640.9906176)>]
+    [<TestCase(0.909<GiB>, 976031.318016)>]
+    let ``Convert known Gibibytes to Kilobytes`` (input, expectation) = 
+        GiB.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Kibibytes and back`` () =
+        let property value =
+            let convertTo = GiB.toKibibytes (GiB.create value)
+            let convertBack = KiB.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.17<GiB>, 178257.92)>]
+    [<TestCase(0.25<GiB>, 262144.0)>]
+    [<TestCase(0.09876<GiB>, 103557.36576)>]
+    let ``Convert known Gibibytes to Kibibytes`` (input, expectation) = 
+        GiB.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Megabytes and back`` () =
+        let property value =
+            let convertTo = GiB.toMegabytes (GiB.create value)
+            let convertBack = MB.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<GiB>, 21464.09906176)>]
+    [<TestCase(3.3<GiB>, 3543.3480192)>]
+    [<TestCase(42.195<GiB>, 45306.53626368)>]
+    let ``Convert known Gibibytes to Megabytes`` (input, expectation) = 
+        GiB.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Mebibytes and back`` () =
+        let property value =
+            let convertTo = GiB.toMebibytes (GiB.create value)
+            let convertBack = MiB.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<GiB>, 6860.8)>]
+    [<TestCase(8.1<GiB>, 8294.4)>]
+    [<TestCase(17.0<GiB>, 17408.0)>]
+    let ``Convert known Gibibytes to Mebibytes`` (input, expectation) = 
+        GiB.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Gigabytes and back`` () =
+        let property value =
+            let convertTo = GiB.toGigabytes (GiB.create value)
+            let convertBack = GB.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1<GiB>, 1.1811160064)>]
+    [<TestCase(17.0<GiB>, 18.253611008)>]
+    [<TestCase(19.99<GiB>, 21.46409906176)>]
+    let ``Convert known Gibibytes to Gigabytes`` (input, expectation) = 
+        GiB.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Terabytes and back`` () =
+        let property value =
+            let convertTo = GiB.toTerabytes (GiB.create value)
+            let convertBack = TB.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3660.0<GiB>, 3.92989507584)>]
+    [<TestCase(9090.0<GiB>, 9.76031318016)>]
+    [<TestCase(4500.0<GiB>, 4.831838208)>]
+    let ``Convert known Gibibytes to Terabytes`` (input, expectation) = 
+        GiB.toTerabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Tebibytes and back`` () =
+        let property value =
+            let convertTo = GiB.toTebibytes (GiB.create value)
+            let convertBack = TiB.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9876.0<GiB>, 9.64453125)>]
+    [<TestCase(6400.0<GiB>, 6.25)>]
+    [<TestCase(1999.0<GiB>, 1.9521484375)>]
+    let ``Convert known Gibibytes to Tebibytes`` (input, expectation) = 
+        GiB.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Petabytes and back`` () =
+        let property value =
+            let convertTo = GiB.toPetabytes (GiB.create value)
+            let convertBack = PB.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.09e+6<GiB>, 9.76031318016)>]
+    [<TestCase(6.7e+6<GiB>, 7.1940702208)>]
+    [<TestCase(2.5e+6<GiB>, 2.68435456)>]
+    let ``Convert known Gibibytes to Petabytes`` (input, expectation) = 
+        GiB.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gibibytes to Pebibytes and back`` () =
+        let property value =
+            let convertTo = GiB.toPebibytes (GiB.create value)
+            let convertBack = PiB.toGibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e+6<GiB>, 6.389617919922)>]
+    [<TestCase(1.7e+6<GiB>, 1.621246337891)>]
+    [<TestCase(8.1e+6<GiB>, 7.724761962891)>]
+    let ``Convert known Gibibytes to Pebibytes`` (input, expectation) = 
+        GiB.toPebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -218,7 +1550,7 @@ module DataStorageTests =
     let ``From Gigabits to Kilobits and back`` () =
         let property value =
             let convertTo = Gb.toKilobits (Gb.create value)
-            let convertBack = k.toGigabits convertTo
+            let convertBack = kb.toGigabits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -230,6 +1562,25 @@ module DataStorageTests =
     [<TestCase(6.1<Gb>, 6.1e+6)>]
     let ``Convert known Gigabits to Kilobits`` (input, expectation) = 
         Gb.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabits to Kibibits and back`` () =
+        let property value =
+            let convertTo = Gb.toKibibits (Gb.create value)
+            let convertBack = Kib.toGigabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.1026048<Gb>, 100200.0)>]
+    [<TestCase(0.8<Gb>, 781250.0)>]
+    [<TestCase(0.012<Gb>, 11718.75)>]
+    [<TestCase(0.002<Gb>, 1953.125)>]
+    let ``Convert known Gigabits to Kibibits`` (input, expectation) = 
+        Gb.toKibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -251,6 +1602,42 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Gigabits to Mebibits and back`` () =
+        let property value =
+            let convertTo = Gb.toMebibits (Gb.create value)
+            let convertBack = Mib.toGigabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.002<Gb>, 1.9073486)>]
+    [<TestCase(0.9<Gb>, 858.30688476562)>]
+    [<TestCase(6.1<Gb>, 5817.413330078125)>]
+    let ``Convert known Gigabits to Mebibits`` (input, expectation) = 
+        Gb.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabits to Gibibits and back`` () =
+        let property value =
+            let convertTo = Gb.toGibibits (Gb.create value)
+            let convertBack = Gib.toGigabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<Gb>, 4.19095158577)>]
+    [<TestCase(98.76<Gb>, 91.97741746902)>]
+    [<TestCase(333.0<Gb>, 310.130417347)>]
+    let ``Convert known Gigabits to Gibibits`` (input, expectation) = 
+        Gb.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Gigabits to Terabits and back`` () =
         let property value =
             let convertTo = Gb.toTerabits (Gb.create value)
@@ -266,6 +1653,78 @@ module DataStorageTests =
     [<TestCase(8000.0<Gb>, 8.0)>]
     let ``Convert known Gigabits to Terabits`` (input, expectation) = 
         Gb.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabits to Tebibits and back`` () =
+        let property value =
+            let convertTo = Gb.toTebibits (Gb.create value)
+            let convertBack = Tib.toGigabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(600.5<Gb>, 0.54615157)>]
+    [<TestCase(1319.41<Gb>, 1.2)>]
+    [<TestCase(900.0<Gb>, 0.818545)>]
+    let ``Convert known Gigabits to Tebibits`` (input, expectation) = 
+        Gb.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabits to Petabits and back`` () =
+        let property value =
+            let convertTo = Gb.toPetabits (Gb.create value)
+            let convertBack = Pb.toGigabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90000.0<Gb>, 0.09)>]
+    [<TestCase(1234567.0<Gb>, 1.234567)>]
+    [<TestCase(2.4e+6<Gb>, 2.4)>]
+    let ``Convert known Gigabits to Petabits`` (input, expectation) = 
+        Gb.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabits to Pebibits and back`` () =
+        let property value =
+            let convertTo = Gb.toPebibits (Gb.create value)
+            let convertBack = Pib.toGigabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4000099.0<Gb>, 3.552801608)>]
+    [<TestCase(123456.0<Gb>, 0.109650955)>]
+    [<TestCase(1.7e+6<Gb>, 1.50990331349)>]
+    let ``Convert known Gigabits to Pebibits`` (input, expectation) = 
+        Gb.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabits to Bytes and back`` () =
+        let property value =
+            let convertTo = Gb.toBytes (Gb.create value)
+            let convertBack = B.toGigabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.44e-8<Gb>, 1.8)>]
+    [<TestCase(0.98765<Gb>, 123456250.0)>]
+    [<TestCase(11.1<Gb>, 1.3875e+9)>]
+    let ``Convert known Gigabits to Bytes`` (input, expectation) = 
+        Gb.toBytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -287,6 +1746,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Gigabits to Kibibytes and back`` () =
+        let property value =
+            let convertTo = Gb.toKibibytes (Gb.create value)
+            let convertBack = KiB.toGigabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<Gb>, 305175.78125)>]
+    [<TestCase(3.66<Gb>, 446777.34375)>]
+    [<TestCase(6.4<Gb>, 781250.0)>]
+    let ``Convert known Gigabits to Kibibytes`` (input, expectation) = 
+        Gb.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Gigabits to Megabytes and back`` () =
         let property value =
             let convertTo = Gb.toMegabytes (Gb.create value)
@@ -302,6 +1779,24 @@ module DataStorageTests =
     [<TestCase(80.1<Gb>, 10012.5)>]
     let ``Convert known Gigabits to Megabytes`` (input, expectation) = 
         Gb.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabits to Mebibytes and back`` () =
+        let property value =
+            let convertTo = Gb.toMebibytes (Gb.create value)
+            let convertBack = MiB.toGigabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0562037<Gb>, 6.7)>]
+    [<TestCase(2.3<Gb>, 274.181)>]
+    [<TestCase(14.8<Gb>, 1764.297)>]
+    let ``Convert known Gigabits to Mebibytes`` (input, expectation) = 
+        Gb.toMebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -323,6 +1818,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Gigabits to Gibibytes and back`` () =
+        let property value =
+            let convertTo = Gb.toGibibytes (Gb.create value)
+            let convertBack = GiB.toGigabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(56.9<Gb>, 6.624032)>]
+    [<TestCase(123.0<Gb>, 14.3191)>]
+    [<TestCase(7730.94<Gb>, 900.0)>]
+    let ``Convert known Gigabits to Gibibytes`` (input, expectation) = 
+        Gb.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Gigabits to Terabytes and back`` () =
         let property value =
             let convertTo = Gb.toTerabytes (Gb.create value)
@@ -341,39 +1854,57 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Gigabits to Kibibits and back`` () =
+    let ``From Gigabits to Tebibytes and back`` () =
         let property value =
-            let convertTo = Gb.toKibibits (Gb.create value)
-            let convertBack = kibibit.toGigabits convertTo
+            let convertTo = Gb.toTebibytes (Gb.create value)
+            let convertBack = TiB.toGigabits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.8<Gb>, 781250.0)>]
-    [<TestCase(0.012<Gb>, 11718.75)>]
-    [<TestCase(0.002<Gb>, 1953.125)>]
-    let ``Convert known Gigabits to Kibibits`` (input, expectation) = 
-        Gb.toKibibits input
+    [<TestCase(7730.0<Gb>, 0.8787993)>]
+    [<TestCase(800.0<Gb>, 0.0909495)>]
+    [<TestCase(10555.3<Gb>, 1.2)>]
+    let ``Convert known Gigabits to Tebibytes`` (input, expectation) = 
+        Gb.toTebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Gigabits to Mebibits and back`` () =
+    let ``From Gigabits to Petabytes and back`` () =
         let property value =
-            let convertTo = Gb.toMebibits (Gb.create value)
-            let convertBack = mebibit.toGigabits convertTo
+            let convertTo = Gb.toPetabytes (Gb.create value)
+            let convertBack = PB.toGigabits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.002<Gb>, 1.9073486)>]
-    [<TestCase(0.9<Gb>, 858.30688476562)>]
-    [<TestCase(6.1<Gb>, 5817.413330078125)>]
-    let ``Convert known Gigabits to Mebibits`` (input, expectation) = 
-        Gb.toMebibits input
+    [<TestCase(1.6e+6<Gb>, 0.2)>]
+    [<TestCase(480909.5<Gb>, 0.0601136875)>]
+    [<TestCase(900890.0<Gb>, 0.11261125)>]
+    let ``Convert known Gigabits to Petabytes`` (input, expectation) = 
+        Gb.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabits to Pebibytes and back`` () =
+        let property value =
+            let convertTo = Gb.toPebibytes (Gb.create value)
+            let convertBack = PiB.toGigabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900890.0<Gb>, 0.100018882)>]
+    [<TestCase(100200300.0<Gb>, 11.1244680134)>]
+    [<TestCase(810648.0<Gb>, 0.09)>]
+    let ``Convert known Gigabits to Pebibytes`` (input, expectation) = 
+        Gb.toPebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -389,7 +1920,7 @@ module DataStorageTests =
 
     [<TestCase(0.004<GB>, 32000000.0)>]
     [<TestCase(0.012<GB>, 96000000.0)>]
-    [<TestCase(3e-9<GB>, 24.0)>]
+    [<TestCase(3.0e-9<GB>, 24.0)>]
     let ``Convert known Gigabytes to Bits`` (input, expectation) = 
         GB.toBits input
         |> should (equalWithin 0.01) expectation
@@ -398,7 +1929,7 @@ module DataStorageTests =
     let ``From Gigabytes to Kilobits and back`` () =
         let property value =
             let convertTo = GB.toKilobits (GB.create value)
-            let convertBack = k.toGigabytes convertTo
+            let convertBack = kb.toGigabytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -410,6 +1941,24 @@ module DataStorageTests =
     [<TestCase(0.0078<GB>, 62400.0)>]
     let ``Convert known Gigabytes to Kilobits`` (input, expectation) = 
         GB.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabytes to Kibibits and back`` () =
+        let property value =
+            let convertTo = GB.toKibibits (GB.create value)
+            let convertBack = Kib.toGigabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.05<GB>, 390625.0)>]
+    [<TestCase(0.008<GB>, 62500.0)>]
+    [<TestCase(0.00123<GB>, 9609.375)>]
+    let ``Convert known Gigabytes to Kibibits`` (input, expectation) = 
+        GB.toKibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -431,6 +1980,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Gigabytes to Mebibits and back`` () =
+        let property value =
+            let convertTo = GB.toMebibits (GB.create value)
+            let convertBack = Mib.toGigabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.009<GB>, 68.66451)>]
+    [<TestCase(15.0<GB>, 114440.9179688)>]
+    [<TestCase(5.08<GB>, 38757.32421875)>]
+    let ``Convert known Gigabytes to Mebibits`` (input, expectation) = 
+        GB.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Gigabytes to Gigabits and back`` () =
         let property value =
             let convertTo = GB.toGigabits (GB.create value)
@@ -446,6 +2013,24 @@ module DataStorageTests =
     [<TestCase(0.01<GB>, 0.08)>]
     let ``Convert known Gigabytes to Gigabits`` (input, expectation) = 
         GB.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabytes to Gibibits and back`` () =
+        let property value =
+            let convertTo = GB.toGibibits (GB.create value)
+            let convertBack = Gib.toGigabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<GB>, 24.58691596985)>]
+    [<TestCase(5.08<GB>, 37.84894943237)>]
+    [<TestCase(7.89<GB>, 58.78508090973)>]
+    let ``Convert known Gigabytes to Gibibits`` (input, expectation) = 
+        GB.toGibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -467,6 +2052,78 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Gigabytes to Tebibits and back`` () =
+        let property value =
+            let convertTo = GB.toTebibits (GB.create value)
+            let convertBack = Tib.toGigabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(713.0<GB>, 5.187757778913)>]
+    [<TestCase(909.0<GB>, 6.613845471293)>]
+    [<TestCase(1200.0<GB>, 8.73114913702)>]
+    let ``Convert known Gigabytes to Tebibits`` (input, expectation) = 
+        GB.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabytes to Petabits and back`` () =
+        let property value =
+            let convertTo = GB.toPetabits (GB.create value)
+            let convertBack = Pb.toGigabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(250000.0<GB>, 2.0)>]
+    [<TestCase(366000.0<GB>, 2.928)>]
+    [<TestCase(421950.0<GB>, 3.3756)>]
+    let ``Convert known Gigabytes to Petabits`` (input, expectation) = 
+        GB.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabytes to Pebibits and back`` () =
+        let property value =
+            let convertTo = GB.toPebibits (GB.create value)
+            let convertBack = Pib.toGigabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(713000.0<GB>, 5.06616970597)>]
+    [<TestCase(508000.0<GB>, 3.609557097661)>]
+    [<TestCase(670000.0<GB>, 4.760636329593)>]
+    let ``Convert known Gigabytes to Pebibits`` (input, expectation) = 
+        GB.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabytes to Bytes and back`` () =
+        let property value =
+            let convertTo = GB.toBytes (GB.create value)
+            let convertBack = B.toGigabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00012<GB>, 120000.0)>]
+    [<TestCase(0.000333<GB>, 333000.0)>]
+    [<TestCase(0.000508<GB>, 508000.0)>]
+    let ``Convert known Gigabytes to Bytes`` (input, expectation) = 
+        GB.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Gigabytes to Kilobytes and back`` () =
         let property value =
             let convertTo = GB.toKilobytes (GB.create value)
@@ -482,6 +2139,24 @@ module DataStorageTests =
     [<TestCase(0.00123<GB>, 1230.0)>]
     let ``Convert known Gigabytes to Kilobytes`` (input, expectation) = 
         GB.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabytes to Kibibytes and back`` () =
+        let property value =
+            let convertTo = GB.toKibibytes (GB.create value)
+            let convertBack = KiB.toGigabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.15<GB>, 146484.375)>]
+    [<TestCase(0.17<GB>, 166015.625)>]
+    [<TestCase(0.789<GB>, 770507.8125)>]
+    let ``Convert known Gigabytes to Kibibytes`` (input, expectation) = 
+        GB.toKibibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -503,6 +2178,42 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Gigabytes to Mebibytes and back`` () =
+        let property value =
+            let convertTo = GB.toMebibytes (GB.create value)
+            let convertBack = MiB.toGigabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<GB>, 2384.185791016)>]
+    [<TestCase(17.0<GB>, 16212.46337891)>]
+    [<TestCase(8.1<GB>, 7724.761962891)>]
+    let ``Convert known Gigabytes to Mebibytes`` (input, expectation) = 
+        GB.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabytes to Gibibytes and back`` () =
+        let property value =
+            let convertTo = GB.toGibibytes (GB.create value)
+            let convertBack = GiB.toGigabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812.5<GB>, 756.6995918751)>]
+    [<TestCase(55.55<GB>, 51.73496901989)>]
+    [<TestCase(90.9<GB>, 84.65722203255)>]
+    let ``Convert known Gigabytes to Gibibytes`` (input, expectation) = 
+        GB.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Gigabytes to Terabytes and back`` () =
         let property value =
             let convertTo = GB.toTerabytes (GB.create value)
@@ -521,45 +2232,63 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Gigabytes to Kibibits and back`` () =
+    let ``From Gigabytes to Tebibytes and back`` () =
         let property value =
-            let convertTo = GB.toKibibits (GB.create value)
-            let convertBack = kibibit.toGigabytes convertTo
+            let convertTo = GB.toTebibytes (GB.create value)
+            let convertBack = TiB.toGigabytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.05<GB>, 390625.0)>]
-    [<TestCase(0.008<GB>, 62500.0)>]
-    [<TestCase(0.00123<GB>, 9609.375)>]
-    let ``Convert known Gigabytes to Kibibits`` (input, expectation) = 
-        GB.toKibibits input
+    [<TestCase(7000.0<GB>, 6.36646291241)>]
+    [<TestCase(3330.0<GB>, 3.028617356904)>]
+    [<TestCase(4219.5<GB>, 3.837612894131)>]
+    let ``Convert known Gigabytes to Tebibytes`` (input, expectation) = 
+        GB.toTebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Gigabytes to Mebibits and back`` () =
+    let ``From Gigabytes to Petabytes and back`` () =
         let property value =
-            let convertTo = GB.toMebibits (GB.create value)
-            let convertBack = mebibit.toGigabytes convertTo
+            let convertTo = GB.toPetabytes (GB.create value)
+            let convertBack = PB.toGigabytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.009<GB>, 68.66451)>]
-    [<TestCase(1.2<GB>, 9155.268)>]
-    [<TestCase(19.2<GB>, 146484.288)>]
-    let ``Convert known Gigabytes to Mebibits`` (input, expectation) = 
-        GB.toMebibits input
+    [<TestCase(3.3e+6<GB>, 3.3)>]
+    [<TestCase(1.5e+6<GB>, 1.5)>]
+    [<TestCase(1.7e+6<GB>, 1.7)>]
+    let ``Convert known Gigabytes to Petabytes`` (input, expectation) = 
+        GB.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Gigabytes to Pebibytes and back`` () =
+        let property value =
+            let convertTo = GB.toPebibytes (GB.create value)
+            let convertBack = PiB.toGigabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.555e+6<GB>, 4.933831121434)>]
+    [<TestCase(3.3e+6<GB>, 2.93098878501)>]
+    [<TestCase(7.0e+6<GB>, 6.217248937901)>]
+    let ``Convert known Gigabytes to Pebibytes`` (input, expectation) = 
+        GB.toPebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kibibits to Bits and back`` () =
         let property value =
-            let convertTo = kibibit.toBits (kibibit.create value)
+            let convertTo = Kib.toBits (Kib.create value)
             let convertBack = b.toKibibits convertTo
 
             convertBack
@@ -567,35 +2296,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(2.0<kibibit>, 2048.0)>]
-    [<TestCase(9.0<kibibit>, 9216.0)>]
-    [<TestCase(17.8<kibibit>, 18227.2)>]
+    [<TestCase(2.0<Kib>, 2048.0)>]
+    [<TestCase(9.0<Kib>, 9216.0)>]
+    [<TestCase(17.8<Kib>, 18227.2)>]
     let ``Convert known Kibibits to Bits`` (input, expectation) = 
-        kibibit.toBits input
+        Kib.toBits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kibibits to Kilobits and back`` () =
         let property value =
-            let convertTo = kibibit.toKilobits (kibibit.create value)
-            let convertBack = k.toKibibits convertTo
+            let convertTo = Kib.toKilobits (Kib.create value)
+            let convertBack = kb.toKibibits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(6.2<kibibit>, 6.3488)>]
-    [<TestCase(0.9<kibibit>, 0.9216)>]
-    [<TestCase(87.0<kibibit>, 89.088)>]
+    [<TestCase(6.2<Kib>, 6.3488)>]
+    [<TestCase(0.9<Kib>, 0.9216)>]
+    [<TestCase(87.0<Kib>, 89.088)>]
     let ``Convert known Kibibits to Kilobits`` (input, expectation) = 
-        kibibit.toKilobits input
+        Kib.toKilobits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kibibits to Megabits and back`` () =
         let property value =
-            let convertTo = kibibit.toMegabits (kibibit.create value)
+            let convertTo = Kib.toMegabits (Kib.create value)
             let convertBack = Mb.toKibibits convertTo
 
             convertBack
@@ -603,17 +2332,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(87.0<kibibit>, 0.089088)>]
-    [<TestCase(12.34<kibibit>, 0.01263616)>]
-    [<TestCase(123456.0<kibibit>, 126.418879)>]
+    [<TestCase(87.0<Kib>, 0.089088)>]
+    [<TestCase(12.34<Kib>, 0.01263616)>]
+    [<TestCase(123456.0<Kib>, 126.418879)>]
     let ``Convert known Kibibits to Megabits`` (input, expectation) = 
-        kibibit.toMegabits input
+        Kib.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits to Mebibits and back`` () =
+        let property value =
+            let convertTo = Kib.toMebibits (Kib.create value)
+            let convertBack = Mib.toKibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(454.4<Kib>, 0.44375)>]
+    [<TestCase(90.1<Kib>, 0.08798828)>]
+    [<TestCase(2969.6<Kib>, 2.9)>]
+    let ``Convert known Kibibits to Mebibits`` (input, expectation) = 
+        Kib.toMebibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kibibits to Gigabits and back`` () =
         let property value =
-            let convertTo = kibibit.toGigabits (kibibit.create value)
+            let convertTo = Kib.toGigabits (Kib.create value)
             let convertBack = Gb.toKibibits convertTo
 
             convertBack
@@ -621,17 +2368,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(123456.0<kibibit>, 0.126418944)>]
-    [<TestCase(8000000.0<kibibit>, 8.192)>]
-    [<TestCase(1276876.0<kibibit>, 1.307521024)>]
+    [<TestCase(123456.0<Kib>, 0.126418944)>]
+    [<TestCase(8000000.0<Kib>, 8.192)>]
+    [<TestCase(1276876.0<Kib>, 1.307521024)>]
     let ``Convert known Kibibits to Gigabits`` (input, expectation) = 
-        kibibit.toGigabits input
+        Kib.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits to Gibibits and back`` () =
+        let property value =
+            let convertTo = Kib.toGibibits (Kib.create value)
+            let convertBack = Gib.toKibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900900.0<Kib>, 0.859165192)>]
+    [<TestCase(838861.0<Kib>, 0.8)>]
+    [<TestCase(1020304.0<Kib>, 0.9730377197)>]
+    let ``Convert known Kibibits to Gibibits`` (input, expectation) = 
+        Kib.toGibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kibibits to Terabits and back`` () =
         let property value =
-            let convertTo = kibibit.toTerabits (kibibit.create value)
+            let convertTo = Kib.toTerabits (Kib.create value)
             let convertBack = Tb.toKibibits convertTo
 
             convertBack
@@ -639,17 +2404,89 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(800000000.0<kibibit>, 0.8192)>]
-    [<TestCase(1.5e12<kibibit>, 1536.0)>]
-    [<TestCase(9999999.0<kibibit>, 0.01023999898)>]
+    [<TestCase(800000000.0<Kib>, 0.8192)>]
+    [<TestCase(1.5e12<Kib>, 1536.0)>]
+    [<TestCase(9999999.0<Kib>, 0.01023999898)>]
     let ``Convert known Kibibits to Terabits`` (input, expectation) = 
-        kibibit.toTerabits input
+        Kib.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits to Tebibits and back`` () =
+        let property value =
+            let convertTo = Kib.toTebibits (Kib.create value)
+            let convertBack = Tib.toKibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(23456789.0<Kib>, 0.021845837124)>]
+    [<TestCase(9.6637e+7<Kib>, 0.09)>]
+    [<TestCase(123456789.0<Kib>, 0.114978094585)>]
+    let ``Convert known Kibibits to Tebibits`` (input, expectation) = 
+        Kib.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits to Petabits and back`` () =
+        let property value =
+            let convertTo = Kib.toPetabits (Kib.create value)
+            let convertBack = Pb.toKibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(100200300400.0<Kib>, 0.1026051076096)>]
+    [<TestCase(9988776.0<Kib>, 1.02285066e-5)>]
+    [<TestCase(986190828767.0<Kib>, 1.00985940865741)>]
+    let ``Convert known Kibibits to Petabits`` (input, expectation) = 
+        Kib.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits to Pebibits and back`` () =
+        let property value =
+            let convertTo = Kib.toPebibits (Kib.create value)
+            let convertBack = Pib.toKibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(986190828767.0<Kib>, 0.896935333700643)>]
+    [<TestCase(50090010.0<Kib>, 4.555659871e-5)>]
+    [<TestCase(123490087657.0<Kib>, 0.112313580445516)>]
+    let ``Convert known Kibibits to Pebibits`` (input, expectation) = 
+        Kib.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits to Bytes and back`` () =
+        let property value =
+            let convertTo = Kib.toBytes (Kib.create value)
+            let convertBack = B.toKibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900.0<Kib>, 115200.0)>]
+    [<TestCase(8.9<Kib>, 1139.2)>]
+    [<TestCase(1.6<Kib>, 204.8)>]
+    let ``Convert known Kibibits to Bytes`` (input, expectation) = 
+        Kib.toBytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kibibits to Kilobytes and back`` () =
         let property value =
-            let convertTo = kibibit.toKilobytes (kibibit.create value)
+            let convertTo = Kib.toKilobytes (Kib.create value)
             let convertBack = KB.toKibibits convertTo
 
             convertBack
@@ -657,17 +2494,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(919.0<kibibit>, 117.632)>]
-    [<TestCase(77.4<kibibit>, 9.9072)>]
-    [<TestCase(109.109<kibibit>, 13.965952)>]
+    [<TestCase(919.0<Kib>, 117.632)>]
+    [<TestCase(77.4<Kib>, 9.9072)>]
+    [<TestCase(109.109<Kib>, 13.965952)>]
     let ``Convert known Kibibits to Kilobytes`` (input, expectation) = 
-        kibibit.toKilobytes input
+        Kib.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits to Kibibytes and back`` () =
+        let property value =
+            let convertTo = Kib.toKibibytes (Kib.create value)
+            let convertBack = KiB.toKibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.12<Kib>, 11.265)>]
+    [<TestCase(45.6<Kib>, 5.7)>]
+    [<TestCase(900.0<Kib>, 112.5)>]
+    let ``Convert known Kibibits to Kibibytes`` (input, expectation) = 
+        Kib.toKibibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kibibits to Megabytes and back`` () =
         let property value =
-            let convertTo = kibibit.toMegabytes (kibibit.create value)
+            let convertTo = Kib.toMegabytes (Kib.create value)
             let convertBack = MB.toKibibits convertTo
 
             convertBack
@@ -675,17 +2530,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(1000.0<kibibit>, 0.128)>]
-    [<TestCase(800.123<kibibit>, 0.102415744)>]
-    [<TestCase(123456.0<kibibit>, 15.802368)>]
+    [<TestCase(1000.0<Kib>, 0.128)>]
+    [<TestCase(800.123<Kib>, 0.102415744)>]
+    [<TestCase(123456.0<Kib>, 15.802368)>]
     let ``Convert known Kibibits to Megabytes`` (input, expectation) = 
-        kibibit.toMegabytes input
+        Kib.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits to Mebibytes and back`` () =
+        let property value =
+            let convertTo = Kib.toMebibytes (Kib.create value)
+            let convertBack = MiB.toKibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900.0<Kib>, 0.109863)>]
+    [<TestCase(500.9<Kib>, 0.06114502)>]
+    [<TestCase(8000.8<Kib>, 0.976660156)>]
+    let ``Convert known Kibibits to Mebibytes`` (input, expectation) = 
+        Kib.toMebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kibibits to Gigabytes and back`` () =
         let property value =
-            let convertTo = kibibit.toGigabytes (kibibit.create value)
+            let convertTo = Kib.toGigabytes (Kib.create value)
             let convertBack = GB.toKibibits convertTo
 
             convertBack
@@ -693,17 +2566,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(12345678.0<kibibit>, 1.580347926)>]
-    [<TestCase(8e12<kibibit>, 1024000.00)>]
-    [<TestCase(1.2e5<kibibit>, 0.01536)>]
+    [<TestCase(12345678.0<Kib>, 1.580347926)>]
+    [<TestCase(8.0e12<Kib>, 1024000.00)>]
+    [<TestCase(1.2e5<Kib>, 0.01536)>]
     let ``Convert known Kibibits to Gigabytes`` (input, expectation) = 
-        kibibit.toGigabytes input
+        Kib.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits to Gibibytes and back`` () =
+        let property value =
+            let convertTo = Kib.toGibibytes (Kib.create value)
+            let convertBack = GiB.toKibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900000.0<Kib>, 0.107288361)>]
+    [<TestCase(5.872e+6<Kib>, 0.7)>]
+    [<TestCase(1234567.0<Kib>, 0.147171855)>]
+    let ``Convert known Kibibits to Gibibytes`` (input, expectation) = 
+        Kib.toGibibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kibibits to Terabytes and back`` () =
         let property value =
-            let convertTo = kibibit.toTerabytes (kibibit.create value)
+            let convertTo = Kib.toTerabytes (Kib.create value)
             let convertBack = TB.toKibibits convertTo
 
             convertBack
@@ -711,35 +2602,449 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(120000000.0<kibibit>, 0.01536)>]
-    [<TestCase(88e12<kibibit>, 11264.0)>]
-    [<TestCase(9000000.0<kibibit>, 0.001152)>]
+    [<TestCase(120000000.0<Kib>, 0.01536)>]
+    [<TestCase(88.0e12<Kib>, 11264.0)>]
+    [<TestCase(9000000.0<Kib>, 0.001152)>]
     let ``Convert known Kibibits to Terabytes`` (input, expectation) = 
-        kibibit.toTerabytes input
+        Kib.toTerabytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Kibibits to Mebibits and back`` () =
+    let ``From Kibibits to Tebibytes and back`` () =
         let property value =
-            let convertTo = kibibit.toMebibits (kibibit.create value)
-            let convertBack = mebibit.toKibibits convertTo
+            let convertTo = Kib.toTebibytes (Kib.create value)
+            let convertBack = TiB.toKibibits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(600.0<kibibit>, 0.5859375)>]
-    [<TestCase(12345.0<kibibit>, 12.055664)>]
-    [<TestCase(101.0<kibibit>, 0.0986328)>]
-    let ``Convert known Kibibits to Mebibits`` (input, expectation) = 
-        kibibit.toMebibits input
+    [<TestCase(90000000.0<Kib>, 0.010477378964)>]
+    [<TestCase(77309411.0<Kib>, 0.009)>]
+    [<TestCase(123456.0<Kib>, 1.437217e-5)>]
+    let ``Convert known Kibibits to Tebibytes`` (input, expectation) = 
+        Kib.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits to Petabytes and back`` () =
+        let property value =
+            let convertTo = Kib.toPetabytes (Kib.create value)
+            let convertBack = PB.toKibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900080007000.0<Kib>, 0.115210240896)>]
+    [<TestCase(90001000888.0<Kib>, 0.011520128113664)>]
+    [<TestCase(5.08e+13<Kib>, 6.5024)>]
+    let ``Convert known Kibibits to Petabytes`` (input, expectation) = 
+        Kib.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibits to Pebibytes and back`` () =
+        let property value =
+            let convertTo = Kib.toPebibytes (Kib.create value)
+            let convertBack = PiB.toKibibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90001000888.0<Kib>, 0.010231929182737)>]
+    [<TestCase(7.036874e+9<Kib>, 0.0008)>]
+    [<TestCase(5679183278655678.0<Kib>, 645.6483877918433336)>]
+    let ``Convert known Kibibits to Pebibytes`` (input, expectation) = 
+        Kib.toPebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Bits and back`` () =
+        let property value =
+            let convertTo = KiB.toBits (KiB.create value)
+            let convertBack = b.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<KiB>, 98304.0)>]
+    [<TestCase(15.0<KiB>, 122880.0)>]
+    [<TestCase(1.1<KiB>, 9011.2)>]
+    let ``Convert known Kibibytes to Bits`` (input, expectation) = 
+        KiB.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Kilobits and back`` () =
+        let property value =
+            let convertTo = KiB.toKilobits (KiB.create value)
+            let convertBack = kb.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<KiB>, 2727.936)>]
+    [<TestCase(36.6<KiB>, 299.8272)>]
+    [<TestCase(150.0<KiB>, 1228.8)>]
+    let ``Convert known Kibibytes to Kilobits`` (input, expectation) = 
+        KiB.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Kibibits and back`` () =
+        let property value =
+            let convertTo = KiB.toKibibits (KiB.create value)
+            let convertBack = Kib.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<KiB>, 96.0)>]
+    [<TestCase(8.1<KiB>, 64.8)>]
+    [<TestCase(150.0<KiB>, 1200.0)>]
+    let ``Convert known Kibibytes to Kibibits`` (input, expectation) = 
+        KiB.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Megabits and back`` () =
+        let property value =
+            let convertTo = KiB.toMegabits (KiB.create value)
+            let convertBack = Mb.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1100.0<KiB>, 9.0112)>]
+    [<TestCase(450.0<KiB>, 3.6864)>]
+    [<TestCase(640.0<KiB>, 5.24288)>]
+    let ``Convert known Kibibytes to Megabits`` (input, expectation) = 
+        KiB.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Mebibits and back`` () =
+        let property value =
+            let convertTo = KiB.toMebibits (KiB.create value)
+            let convertBack = Mib.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(508.0<KiB>, 3.96875)>]
+    [<TestCase(450.0<KiB>, 3.515625)>]
+    [<TestCase(199.9<KiB>, 1.56171875)>]
+    let ``Convert known Kibibytes to Mebibits`` (input, expectation) = 
+        KiB.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Gigabits and back`` () =
+        let property value =
+            let convertTo = KiB.toGigabits (KiB.create value)
+            let convertBack = Gb.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(150000.0<KiB>, 1.2288)>]
+    [<TestCase(250000.0<KiB>, 2.048)>]
+    [<TestCase(330000.0<KiB>, 2.70336)>]
+    let ``Convert known Kibibytes to Gigabits`` (input, expectation) = 
+        KiB.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Gibibits and back`` () =
+        let property value =
+            let convertTo = KiB.toGibibits (KiB.create value)
+            let convertBack = Gib.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(450000.0<KiB>, 3.433227539063)>]
+    [<TestCase(150000.0<KiB>, 1.144409179688)>]
+    [<TestCase(1.234e+6<KiB>, 9.414672851563)>]
+    let ``Convert known Kibibytes to Gibibits`` (input, expectation) = 
+        KiB.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Terabits and back`` () =
+        let property value =
+            let convertTo = KiB.toTerabits (KiB.create value)
+            let convertBack = Tb.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.876e+8<KiB>, 8.0904192)>]
+    [<TestCase(3.33e+8<KiB>, 2.727936)>]
+    [<TestCase(3.3e+8<KiB>, 2.70336)>]
+    let ``Convert known Kibibytes to Terabits`` (input, expectation) = 
+        KiB.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Tebibits and back`` () =
+        let property value =
+            let convertTo = KiB.toTebibits (KiB.create value)
+            let convertBack = Tib.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.7e+8<KiB>, 1.266598701477)>]
+    [<TestCase(6.7e+8<KiB>, 4.991888999939)>]
+    [<TestCase(1.234e+9<KiB>, 9.194016456604)>]
+    let ``Convert known Kibibytes to Tebibits`` (input, expectation) = 
+        KiB.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Petabits and back`` () =
+        let property value =
+            let convertTo = KiB.toPetabits (KiB.create value)
+            let convertBack = Pb.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(421950000000.0<KiB>, 3.4566144)>]
+    [<TestCase(6.7e+11<KiB>, 5.48864)>]
+    [<TestCase(9.09e+11<KiB>, 7.446528)>]
+    let ``Convert known Kibibytes to Petabits`` (input, expectation) = 
+        KiB.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Pebibits and back`` () =
+        let property value =
+            let convertTo = KiB.toPebibits (KiB.create value)
+            let convertBack = Pib.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1e+11<KiB>, 5.893525667489)>]
+    [<TestCase(7.0e+11<KiB>, 5.093170329928)>]
+    [<TestCase(2.5e+11<KiB>, 1.818989403546)>]
+    let ``Convert known Kibibytes to Pebibits`` (input, expectation) = 
+        KiB.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Bytes and back`` () =
+        let property value =
+            let convertTo = KiB.toBytes (KiB.create value)
+            let convertBack = B.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<KiB>, 20469.76)>]
+    [<TestCase(12.0<KiB>, 12288.0)>]
+    [<TestCase(98.76<KiB>, 101130.24)>]
+    let ``Convert known Kibibytes to Bytes`` (input, expectation) = 
+        KiB.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Kilobytes and back`` () =
+        let property value =
+            let convertTo = KiB.toKilobytes (KiB.create value)
+            let convertBack = KB.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0<KiB>, 7.168)>]
+    [<TestCase(64.0<KiB>, 65.536)>]
+    [<TestCase(333.0<KiB>, 340.992)>]
+    let ``Convert known Kibibytes to Kilobytes`` (input, expectation) = 
+        KiB.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Megabytes and back`` () =
+        let property value =
+            let convertTo = KiB.toMegabytes (KiB.create value)
+            let convertBack = MB.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5555.0<KiB>, 5.68832)>]
+    [<TestCase(4500.0<KiB>, 4.608)>]
+    [<TestCase(987.6<KiB>, 1.0113024)>]
+    let ``Convert known Kibibytes to Megabytes`` (input, expectation) = 
+        KiB.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Mebibytes and back`` () =
+        let property value =
+            let convertTo = KiB.toMebibytes (KiB.create value)
+            let convertBack = MiB.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3300.0<KiB>, 3.22265625)>]
+    [<TestCase(7000.0<KiB>, 6.8359375)>]
+    [<TestCase(1700.0<KiB>, 1.66015625)>]
+    let ``Convert known Kibibytes to Mebibytes`` (input, expectation) = 
+        KiB.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Gigabytes and back`` () =
+        let property value =
+            let convertTo = KiB.toGigabytes (KiB.create value)
+            let convertBack = GB.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e+6<KiB>, 3.40992)>]
+    [<TestCase(5.555e+6<KiB>, 5.68832)>]
+    [<TestCase(7.89e+6<KiB>, 8.07936)>]
+    let ``Convert known Kibibytes to Gigabytes`` (input, expectation) = 
+        KiB.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Gibibytes and back`` () =
+        let property value =
+            let convertTo = KiB.toGibibytes (KiB.create value)
+            let convertBack = GiB.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0e+6<KiB>, 6.675720214844)>]
+    [<TestCase(9.09e+6<KiB>, 8.668899536133)>]
+    [<TestCase(4219500.0<KiB>, 4.024028778076)>]
+    let ``Convert known Kibibytes to Gibibytes`` (input, expectation) = 
+        KiB.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Terabytes and back`` () =
+        let property value =
+            let convertTo = KiB.toTerabytes (KiB.create value)
+            let convertBack = TB.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.7e+9<KiB>, 1.7408)>]
+    [<TestCase(9.876e+8<KiB>, 1.0113024)>]
+    [<TestCase(1.234e+9<KiB>, 1.263616)>]
+    let ``Convert known Kibibytes to Terabytes`` (input, expectation) = 
+        KiB.toTerabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Tebibytes and back`` () =
+        let property value =
+            let convertTo = KiB.toTebibytes (KiB.create value)
+            let convertBack = TiB.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4e+9<KiB>, 5.960464477539)>]
+    [<TestCase(4219500000.0<KiB>, 3.92971560359)>]
+    [<TestCase(3.33e+9<KiB>, 3.10130417347)>]
+    let ``Convert known Kibibytes to Tebibytes`` (input, expectation) = 
+        KiB.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Petabytes and back`` () =
+        let property value =
+            let convertTo = KiB.toPetabytes (KiB.create value)
+            let convertBack = PB.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08e+12<KiB>, 5.20192)>]
+    [<TestCase(2.5e+12<KiB>, 2.56)>]
+    [<TestCase(1.5e+12<KiB>, 1.536)>]
+    let ``Convert known Kibibytes to Petabytes`` (input, expectation) = 
+        KiB.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kibibytes to Pebibytes and back`` () =
+        let property value =
+            let convertTo = KiB.toPebibytes (KiB.create value)
+            let convertBack = PiB.toKibibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.09e+12<KiB>, 8.267306839116)>]
+    [<TestCase(3.3e+12<KiB>, 3.001332515851)>]
+    [<TestCase(7.0e+12<KiB>, 6.36646291241)>]
+    let ``Convert known Kibibytes to Pebibytes`` (input, expectation) = 
+        KiB.toPebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kilobits to Bits and back`` () =
         let property value =
-            let convertTo = k.toBits (k.create value)
+            let convertTo = kb.toBits (kb.create value)
             let convertBack = b.toKilobits convertTo
 
             convertBack
@@ -747,17 +3052,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(9.0<k>, 9000.0)>]
-    [<TestCase(6.7<k>, 6700.0)>]
-    [<TestCase(1.2345<k>, 1234.5)>]
+    [<TestCase(9.0<kb>, 9000.0)>]
+    [<TestCase(6.7<kb>, 6700.0)>]
+    [<TestCase(1.2345<kb>, 1234.5)>]
     let ``Convert known Kilobits to Bits`` (input, expectation) = 
-        k.toBits input
+        kb.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobits to Kibibits and back`` () =
+        let property value =
+            let convertTo = kb.toKibibits (kb.create value)
+            let convertBack = Kib.toKilobits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.0<kb>, 5.85938)>]
+    [<TestCase(0.9<kb>, 0.878906)>]
+    [<TestCase(1.23<kb>, 1.201172)>]
+    let ``Convert known Kilobits to Kibibits`` (input, expectation) = 
+        kb.toKibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kilobits to Megabits and back`` () =
         let property value =
-            let convertTo = k.toMegabits (k.create value)
+            let convertTo = kb.toMegabits (kb.create value)
             let convertBack = Mb.toKilobits convertTo
 
             convertBack
@@ -765,17 +3088,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(900.0<k>, 0.9)>]
-    [<TestCase(12345.0<k>, 12.345)>]
-    [<TestCase(9988.0<k>, 9.988)>]
+    [<TestCase(900.0<kb>, 0.9)>]
+    [<TestCase(12345.0<kb>, 12.345)>]
+    [<TestCase(9988.0<kb>, 9.988)>]
     let ``Convert known Kilobits to Megabits`` (input, expectation) = 
-        k.toMegabits input
+        kb.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobits to Mebibits and back`` () =
+        let property value =
+            let convertTo = kb.toMebibits (kb.create value)
+            let convertBack = Mib.toKilobits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1234.0<kb>, 1.176834)>]
+    [<TestCase(943.718<kb>, 0.9)>]
+    [<TestCase(80.0<kb>, 0.0762939)>]
+    let ``Convert known Kilobits to Mebibits`` (input, expectation) = 
+        kb.toMebibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kilobits to Gigabits and back`` () =
         let property value =
-            let convertTo = k.toGigabits (k.create value)
+            let convertTo = kb.toGigabits (kb.create value)
             let convertBack = Gb.toKilobits convertTo
 
             convertBack
@@ -783,17 +3124,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(123456.0<k>, 0.123456)>]
-    [<TestCase(8000700.0<k>, 8.0007)>]
-    [<TestCase(191987578.0<k>, 191.987578)>]
+    [<TestCase(123456.0<kb>, 0.123456)>]
+    [<TestCase(8000700.0<kb>, 8.0007)>]
+    [<TestCase(191987578.0<kb>, 191.987578)>]
     let ``Convert known Kilobits to Gigabits`` (input, expectation) = 
-        k.toGigabits input
+        kb.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobits to Gibibits and back`` () =
+        let property value =
+            let convertTo = kb.toGibibits (kb.create value)
+            let convertBack = Gib.toKilobits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(128849.0<kb>, 0.12)>]
+    [<TestCase(800900.0<kb>, 0.74589625)>]
+    [<TestCase(837.5186227<kb>, 0.00078)>]
+    let ``Convert known Kilobits to Gibibits`` (input, expectation) = 
+        kb.toGibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kilobits to Terabits and back`` () =
         let property value =
-            let convertTo = k.toTerabits (k.create value)
+            let convertTo = kb.toTerabits (kb.create value)
             let convertBack = Tb.toKilobits convertTo
 
             convertBack
@@ -801,17 +3160,89 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(191987578.0<k>, 0.191987578)>]
-    [<TestCase(9010081903.0<k>, 9.010081903)>]
-    [<TestCase(123456789.0<k>, 0.123456789)>]
+    [<TestCase(191987578.0<kb>, 0.191987578)>]
+    [<TestCase(9010081903.0<kb>, 9.010081903)>]
+    [<TestCase(123456789.0<kb>, 0.123456789)>]
     let ``Convert known Kilobits to Terabits`` (input, expectation) = 
-        k.toTerabits input
+        kb.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobits to Tebibits and back`` () =
+        let property value =
+            let convertTo = kb.toTebibits (kb.create value)
+            let convertBack = Tib.toKilobits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(989560.465<kb>, 0.0009)>]
+    [<TestCase(123456789.123<kb>, 0.1122832956052662)>]
+    [<TestCase(135679735.0<kb>, 0.1234)>]
+    let ``Convert known Kilobits to Tebibits`` (input, expectation) = 
+        kb.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobits to Petabits and back`` () =
+        let property value =
+            let convertTo = kb.toPetabits (kb.create value)
+            let convertBack = Pb.toKilobits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900800700600.0<kb>, 0.9008007006)>]
+    [<TestCase(12345678900.0<kb>, 0.0123456789)>]
+    [<TestCase(90000000.0<kb>, 0.00009)>]
+    let ``Convert known Kilobits to Petabits`` (input, expectation) = 
+        kb.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobits to Pebibits and back`` () =
+        let property value =
+            let convertTo = kb.toPebibits (kb.create value)
+            let convertBack = Pib.toKilobits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900900900900.0<kb>, 0.800160738467784)>]
+    [<TestCase(100000999001.0<kb>, 0.0888187292611423)>]
+    [<TestCase(50090060.0<kb>, 4.448891033e-5)>]
+    let ``Convert known Kilobits to Pebibits`` (input, expectation) = 
+        kb.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobits to Bytes and back`` () =
+        let property value =
+            let convertTo = kb.toBytes (kb.create value)
+            let convertBack = B.toKilobits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.0<kb>, 1000.0)>]
+    [<TestCase(0.9<kb>, 112.5)>]
+    [<TestCase(77.9<kb>, 9737.5)>]
+    let ``Convert known Kilobits to Bytes`` (input, expectation) = 
+        kb.toBytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kilobits to Kilobytes and back`` () =
         let property value =
-            let convertTo = k.toKilobytes (k.create value)
+            let convertTo = kb.toKilobytes (kb.create value)
             let convertBack = KB.toKilobits convertTo
 
             convertBack
@@ -819,17 +3250,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(80.0<k>, 10.0)>]
-    [<TestCase(15.67<k>, 1.95875)>]
-    [<TestCase(8007.09<k>, 1000.88625)>]
+    [<TestCase(80.0<kb>, 10.0)>]
+    [<TestCase(15.67<kb>, 1.95875)>]
+    [<TestCase(8007.09<kb>, 1000.88625)>]
     let ``Convert known Kilobits to Kilobytes`` (input, expectation) = 
-        k.toKilobytes input
+        kb.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobits to Kibibytes and back`` () =
+        let property value =
+            let convertTo = kb.toKibibytes (kb.create value)
+            let convertBack = KiB.toKilobits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(100.0<kb>, 12.207)>]
+    [<TestCase(1.2<kb>, 0.146484)>]
+    [<TestCase(7.3728<kb>, 0.9)>]
+    let ``Convert known Kilobits to Kibibytes`` (input, expectation) = 
+        kb.toKibibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kilobits to Megabytes and back`` () =
         let property value =
-            let convertTo = k.toMegabytes (k.create value)
+            let convertTo = kb.toMegabytes (kb.create value)
             let convertBack = MB.toKilobits convertTo
 
             convertBack
@@ -837,17 +3286,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(123456.0<k>, 15.432)>]
-    [<TestCase(998877.0<k>, 124.859625)>]
-    [<TestCase(10090.0<k>, 1.26125)>]
+    [<TestCase(123456.0<kb>, 15.432)>]
+    [<TestCase(998877.0<kb>, 124.859625)>]
+    [<TestCase(10090.0<kb>, 1.26125)>]
     let ``Convert known Kilobits to Megabytes`` (input, expectation) = 
-        k.toMegabytes input
+        kb.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobits to Mebibytes and back`` () =
+        let property value =
+            let convertTo = kb.toMebibytes (kb.create value)
+            let convertBack = MiB.toKilobits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(600.6<kb>, 0.071597099)>]
+    [<TestCase(6710.89<kb>, 0.8)>]
+    [<TestCase(24327.0<kb>, 2.9)>]
+    let ``Convert known Kilobits to Mebibytes`` (input, expectation) = 
+        kb.toMebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kilobits to Gigabytes and back`` () =
         let property value =
-            let convertTo = k.toGigabytes (k.create value)
+            let convertTo = kb.toGigabytes (kb.create value)
             let convertBack = GB.toKilobits convertTo
 
             convertBack
@@ -855,17 +3322,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(1828972.0<k>, 0.2286215)>]
-    [<TestCase(879860.8<k>, 0.1099826)>]
-    [<TestCase(78178971.0<k>, 9.772371375)>]
+    [<TestCase(1828972.0<kb>, 0.2286215)>]
+    [<TestCase(879860.8<kb>, 0.1099826)>]
+    [<TestCase(78178971.0<kb>, 9.772371375)>]
     let ``Convert known Kilobits to Gigabytes`` (input, expectation) = 
-        k.toGigabytes input
+        kb.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobits to Gibibytes and back`` () =
+        let property value =
+            let convertTo = kb.toGibibytes (kb.create value)
+            let convertBack = GiB.toKilobits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(24326.0<kb>, 0.00283191910)>]
+    [<TestCase(687194.8<kb>, 0.08)>]
+    [<TestCase(60009.0<kb>, 0.006985967)>]
+    let ``Convert known Kilobits to Gibibytes`` (input, expectation) = 
+        kb.toGibibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Kilobits to Terabytes and back`` () =
         let property value =
-            let convertTo = k.toTerabytes (k.create value)
+            let convertTo = kb.toTerabytes (kb.create value)
             let convertBack = TB.toKilobits convertTo
 
             convertBack
@@ -873,47 +3358,65 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(1234567891.0<k>, 0.154320986375)>]
-    [<TestCase(999999098.0<k>, 0.12499988725)>]
-    [<TestCase(84618364142.0<k>, 10.57729551775)>]
+    [<TestCase(1234567891.0<kb>, 0.154320986375)>]
+    [<TestCase(999999098.0<kb>, 0.12499988725)>]
+    [<TestCase(84618364142.0<kb>, 10.57729551775)>]
     let ``Convert known Kilobits to Terabytes`` (input, expectation) = 
-        k.toTerabytes input
+        kb.toTerabytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Kilobits to Kibibits and back`` () =
+    let ``From Kilobits to Tebibytes and back`` () =
         let property value =
-            let convertTo = k.toKibibits (k.create value)
-            let convertBack = kibibit.toKilobits convertTo
+            let convertTo = kb.toTebibytes (kb.create value)
+            let convertBack = TiB.toKilobits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(89.1<k>, 87.01172)>]
-    [<TestCase(7.1<k>, 6.93359)>]
-    [<TestCase(438.0<k>, 427.734)>]
-    let ``Convert known Kilobits to Kibibits`` (input, expectation) = 
-        k.toKibibits input
+    [<TestCase(79164837.0<kb>, 0.009)>]
+    [<TestCase(900000000.0<kb>, 0.102318153949)>]
+    [<TestCase(8796093.0<kb>, 0.001)>]
+    let ``Convert known Kilobits to Tebibytes`` (input, expectation) = 
+        kb.toTebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Kilobits to Mebibits and back`` () =
+    let ``From Kilobits to Petabytes and back`` () =
         let property value =
-            let convertTo = k.toMebibits (k.create value)
-            let convertBack = mebibit.toKilobits convertTo
+            let convertTo = kb.toPetabytes (kb.create value)
+            let convertBack = PB.toKilobits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(77790.0<k>, 74.186325)>]
-    [<TestCase(123456.0<k>, 117.736816)>]
-    [<TestCase(23972.0<k>, 22.861481)>]
-    let ``Convert known Kilobits to Mebibits`` (input, expectation) = 
-        k.toMebibits input
+    [<TestCase(100900700800.0<kb>, 0.0126125876)>]
+    [<TestCase(7920000000.0<kb>, 0.00099)>]
+    [<TestCase(112233445566.0<kb>, 0.01402918069575)>]
+    let ``Convert known Kilobits to Petabytes`` (input, expectation) = 
+        kb.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobits to Pebibytes and back`` () =
+        let property value =
+            let convertTo = kb.toPebibytes (kb.create value)
+            let convertBack = PiB.toKilobits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0e+13<kb>, 7.771561172376)>]
+    [<TestCase(1.999e+13<kb>, 2.219335826226)>]
+    [<TestCase(2.5e+13<kb>, 2.775557561563)>]
+    let ``Convert known Kilobits to Pebibytes`` (input, expectation) = 
+        kb.toPebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -938,7 +3441,7 @@ module DataStorageTests =
     let ``From Kilobytes to Kilobits and back`` () =
         let property value =
             let convertTo = KB.toKilobits (KB.create value)
-            let convertBack = k.toKilobytes convertTo
+            let convertBack = kb.toKilobytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -950,6 +3453,24 @@ module DataStorageTests =
     [<TestCase(88.1<KB>, 704.8)>]
     let ``Convert known Kilobytes to Kilobits`` (input, expectation) = 
         KB.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobytes to Kibibits and back`` () =
+        let property value =
+            let convertTo = KB.toKibibits (KB.create value)
+            let convertBack = Kib.toKilobytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.009<KB>, 0.0703125)>]
+    [<TestCase(6.0e+3<KB>, 46875.0)>]
+    [<TestCase(1.23<KB>, 9.609375)>]
+    let ``Convert known Kilobytes to Kibibits`` (input, expectation) = 
+        KB.toKibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -971,6 +3492,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Kilobytes to Mebibits and back`` () =
+        let property value =
+            let convertTo = KB.toMebibits (KB.create value)
+            let convertBack = Mib.toKilobytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(70.0<KB>, 0.534058)>]
+    [<TestCase(9.0<KB>, 0.0686646)>]
+    [<TestCase(10022.0<KB>, 76.461792)>]
+    let ``Convert known Kilobytes to Mebibits`` (input, expectation) = 
+        KB.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Kilobytes to Gigabits and back`` () =
         let property value =
             let convertTo = KB.toGigabits (KB.create value)
@@ -986,6 +3525,24 @@ module DataStorageTests =
     [<TestCase(271279.0<KB>, 2.170232)>]
     let ``Convert known Kilobytes to Gigabits`` (input, expectation) = 
         KB.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobytes to Gibibits and back`` () =
+        let property value =
+            let convertTo = KB.toGibibits (KB.create value)
+            let convertBack = Gib.toKilobytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812500.0<KB>, 6.053596735001)>]
+    [<TestCase(987600.0<KB>, 7.358193397522)>]
+    [<TestCase(250000.0<KB>, 1.862645149231)>]
+    let ``Convert known Kilobytes to Gibibits`` (input, expectation) = 
+        KB.toGibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1007,6 +3564,96 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Kilobytes to Tebibits and back`` () =
+        let property value =
+            let convertTo = KB.toTebibits (KB.create value)
+            let convertBack = Tib.toKilobytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.876e+8<KB>, 7.185735739768)>]
+    [<TestCase(7.13e+8<KB>, 5.187757778913)>]
+    [<TestCase(1.2e+9<KB>, 8.73114913702)>]
+    let ``Convert known Kilobytes to Tebibits`` (input, expectation) = 
+        KB.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobytes to Petabits and back`` () =
+        let property value =
+            let convertTo = KB.toPetabits (KB.create value)
+            let convertBack = Pb.toKilobytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+11<KB>, 2.0)>]
+    [<TestCase(3.33e+11<KB>, 2.664)>]
+    [<TestCase(8.1e+11<KB>, 6.48)>]
+    let ``Convert known Kilobytes to Petabits`` (input, expectation) = 
+        KB.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobytes to Pebibits and back`` () =
+        let property value =
+            let convertTo = KB.toPebibits (KB.create value)
+            let convertBack = Pib.toKilobytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.09e+11<KB>, 6.458833468059)>]
+    [<TestCase(3.66e+11<KB>, 2.600586412882)>]
+    [<TestCase(9.876e+11<KB>, 7.017320058367)>]
+    let ``Convert known Kilobytes to Pebibits`` (input, expectation) = 
+        KB.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobytes to Bytes and back`` () =
+        let property value =
+            let convertTo = KB.toBytes (KB.create value)
+            let convertBack = B.toKilobytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(64.0<KB>, 64000.0)>]
+    [<TestCase(812.5<KB>, 812500.0)>]
+    [<TestCase(36.6<KB>, 36600.0)>]
+    let ``Convert known Kilobytes to Bytes`` (input, expectation) = 
+        KB.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobytes to Kibibytes and back`` () =
+        let property value =
+            let convertTo = KB.toKibibytes (KB.create value)
+            let convertBack = KiB.toKilobytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<KB>, 69.62890625)>]
+    [<TestCase(123.4<KB>, 120.5078125)>]
+    [<TestCase(8.1<KB>, 7.91015625)>]
+    let ``Convert known Kilobytes to Kibibytes`` (input, expectation) = 
+        KB.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Kilobytes to Megabytes and back`` () =
         let property value =
             let convertTo = KB.toMegabytes (KB.create value)
@@ -1022,6 +3669,24 @@ module DataStorageTests =
     [<TestCase(619.0<KB>, 0.619)>]
     let ``Convert known Kilobytes to Megabytes`` (input, expectation) = 
         KB.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobytes to Mebibytes and back`` () =
+        let property value =
+            let convertTo = KB.toMebibytes (KB.create value)
+            let convertBack = MiB.toKilobytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1100.0<KB>, 1.049041748047)>]
+    [<TestCase(3660.0<KB>, 3.490447998047)>]
+    [<TestCase(1700.0<KB>, 1.621246337891)>]
+    let ``Convert known Kilobytes to Mebibytes`` (input, expectation) = 
+        KB.toMebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1043,6 +3708,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Kilobytes to Gibibytes and back`` () =
+        let property value =
+            let convertTo = KB.toGibibytes (KB.create value)
+            let convertBack = GiB.toKilobytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7e+6<KB>, 6.239861249924)>]
+    [<TestCase(3.33e+6<KB>, 3.10130417347)>]
+    [<TestCase(5.08e+6<KB>, 4.731118679047)>]
+    let ``Convert known Kilobytes to Gibibytes`` (input, expectation) = 
+        KB.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Kilobytes to Terabytes and back`` () =
         let property value =
             let convertTo = KB.toTerabytes (KB.create value)
@@ -1053,53 +3736,71 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.9<KB>, 9e-10)>]
+    [<TestCase(0.9<KB>, 9.0e-10)>]
     [<TestCase(140000000.0<KB>, 0.14)>]
-    [<TestCase(7.0<KB>, 7e-9)>]
+    [<TestCase(7.0<KB>, 7.0e-9)>]
     let ``Convert known Kilobytes to Terabytes`` (input, expectation) = 
         KB.toTerabytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Kilobytes to Kibibits and back`` () =
+    let ``From Kilobytes to Tebibytes and back`` () =
         let property value =
-            let convertTo = KB.toKibibits (KB.create value)
-            let convertBack = kibibit.toKilobytes convertTo
+            let convertTo = KB.toTebibytes (KB.create value)
+            let convertBack = TiB.toKilobytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.009<KB>, 0.0703125)>]
-    [<TestCase(6e+3<KB>, 46875.0)>]
-    [<TestCase(1.23<KB>, 9.609375)>]
-    let ``Convert known Kilobytes to Kibibits`` (input, expectation) = 
-        KB.toKibibits input
+    [<TestCase(3.33e+9<KB>, 3.028617356904)>]
+    [<TestCase(4.5e+9<KB>, 4.092726157978)>]
+    [<TestCase(1.2e+9<KB>, 1.091393642128)>]
+    let ``Convert known Kilobytes to Tebibytes`` (input, expectation) = 
+        KB.toTebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Kilobytes to Mebibits and back`` () =
+    let ``From Kilobytes to Petabytes and back`` () =
         let property value =
-            let convertTo = KB.toMebibits (KB.create value)
-            let convertBack = mebibit.toKilobytes convertTo
+            let convertTo = KB.toPetabytes (KB.create value)
+            let convertBack = PB.toKilobytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(70.0<KB>, 0.534058)>]
-    [<TestCase(9.0<KB>, 0.0686646)>]
-    [<TestCase(10022.0<KB>, 76.461792)>]
-    let ``Convert known Kilobytes to Mebibits`` (input, expectation) = 
-        KB.toMebibits input
+    [<TestCase(8.1e+12<KB>, 8.1)>]
+    [<TestCase(2.5e+12<KB>, 2.5)>]
+    [<TestCase(8.125e+12<KB>, 8.125)>]
+    let ``Convert known Kilobytes to Petabytes`` (input, expectation) = 
+        KB.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilobytes to Pebibytes and back`` () =
+        let property value =
+            let convertTo = KB.toPebibytes (KB.create value)
+            let convertBack = PiB.toKilobytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234e+12<KB>, 1.09601216991)>]
+    [<TestCase(5.08e+12<KB>, 4.511946372077)>]
+    [<TestCase(8.1e+12<KB>, 7.194245199571)>]
+    let ``Convert known Kilobytes to Pebibytes`` (input, expectation) = 
+        KB.toPebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits to Bits and back`` () =
         let property value =
-            let convertTo = mebibit.toBits (mebibit.create value)
+            let convertTo = Mib.toBits (Mib.create value)
             let convertBack = b.toMebibits convertTo
 
             convertBack
@@ -1107,35 +3808,53 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.9<mebibit>, 943718.4)>]
-    [<TestCase(0.006<mebibit>, 6291.456)>]
-    [<TestCase(2.0<mebibit>, 2097152.0)>]
+    [<TestCase(0.9<Mib>, 943718.4)>]
+    [<TestCase(0.006<Mib>, 6291.456)>]
+    [<TestCase(2.0<Mib>, 2097152.0)>]
     let ``Convert known Mebibits to Bits`` (input, expectation) = 
-        mebibit.toBits input
+        Mib.toBits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits to Kilobits and back`` () =
         let property value =
-            let convertTo = mebibit.toKilobits (mebibit.create value)
-            let convertBack = k.toMebibits convertTo
+            let convertTo = Mib.toKilobits (Mib.create value)
+            let convertBack = kb.toMebibits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.8<mebibit>, 838.861)>]
-    [<TestCase(2.0<mebibit>, 2097.15)>]
-    [<TestCase(0.23<mebibit>, 241.1725)>]
+    [<TestCase(0.8<Mib>, 838.861)>]
+    [<TestCase(2.0<Mib>, 2097.15)>]
+    [<TestCase(0.23<Mib>, 241.1725)>]
     let ``Convert known Mebibits to Kilobits`` (input, expectation) = 
-        mebibit.toKilobits input
+        Mib.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits to Kibibits and back`` () =
+        let property value =
+            let convertTo = Mib.toKibibits (Mib.create value)
+            let convertBack = Kib.toMebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.9<Mib>, 921.6)>]
+    [<TestCase(67.1<Mib>, 68710.4)>]
+    [<TestCase(7.625977<Mib>, 7809.0)>]
+    let ``Convert known Mebibits to Kibibits`` (input, expectation) = 
+        Mib.toKibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits to Megabits and back`` () =
         let property value =
-            let convertTo = mebibit.toMegabits (mebibit.create value)
+            let convertTo = Mib.toMegabits (Mib.create value)
             let convertBack = Mb.toMebibits convertTo
 
             convertBack
@@ -1143,17 +3862,17 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.9<mebibit>, 0.943718)>]
-    [<TestCase(12.3<mebibit>, 12.89748)>]
-    [<TestCase(8.1<mebibit>, 8.49347)>]
+    [<TestCase(0.9<Mib>, 0.943718)>]
+    [<TestCase(12.3<Mib>, 12.89748)>]
+    [<TestCase(8.1<Mib>, 8.49347)>]
     let ``Convert known Mebibits to Megabits`` (input, expectation) = 
-        mebibit.toMegabits input
+        Mib.toMegabits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits to Gigabits and back`` () =
         let property value =
-            let convertTo = mebibit.toGigabits (mebibit.create value)
+            let convertTo = Mib.toGigabits (Mib.create value)
             let convertBack = Gb.toMebibits convertTo
 
             convertBack
@@ -1161,17 +3880,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(12345.0<mebibit>, 12.944671)>]
-    [<TestCase(100.0<mebibit>, 0.104858)>]
-    [<TestCase(999.9<mebibit>, 1.0484711)>]
+    [<TestCase(12345.0<Mib>, 12.944671)>]
+    [<TestCase(100.0<Mib>, 0.104858)>]
+    [<TestCase(999.9<Mib>, 1.0484711)>]
     let ``Convert known Mebibits to Gigabits`` (input, expectation) = 
-        mebibit.toGigabits input
+        Mib.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits to Gibibits and back`` () =
+        let property value =
+            let convertTo = Mib.toGibibits (Mib.create value)
+            let convertBack = Gib.toMebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7270.4<Mib>, 7.1)>]
+    [<TestCase(800.0<Mib>, 0.78125)>]
+    [<TestCase(9318.4<Mib>, 9.1)>]
+    let ``Convert known Mebibits to Gibibits`` (input, expectation) = 
+        Mib.toGibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits to Terabits and back`` () =
         let property value =
-            let convertTo = mebibit.toTerabits (mebibit.create value)
+            let convertTo = Mib.toTerabits (Mib.create value)
             let convertBack = Tb.toMebibits convertTo
 
             convertBack
@@ -1179,17 +3916,89 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(100009.0<mebibit>, 0.104867037)>]
-    [<TestCase(9876543.0<mebibit>, 10.35630595)>]
-    [<TestCase(1000900.0<mebibit>, 1.049519718)>]
+    [<TestCase(100009.0<Mib>, 0.104867037)>]
+    [<TestCase(9876543.0<Mib>, 10.35630595)>]
+    [<TestCase(1000900.0<Mib>, 1.049519718)>]
     let ``Convert known Mebibits to Terabits`` (input, expectation) = 
-        mebibit.toTerabits input
+        Mib.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits to Tebibits and back`` () =
+        let property value =
+            let convertTo = Mib.toTebibits (Mib.create value)
+            let convertBack = Tib.toMebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(943718.0<Mib>, 0.9)>]
+    [<TestCase(900100.0<Mib>, 0.858402252)>]
+    [<TestCase(1234567.0<Mib>, 1.17737484)>]
+    let ``Convert known Mebibits to Tebibits`` (input, expectation) = 
+        Mib.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits to Petabits and back`` () =
+        let property value =
+            let convertTo = Mib.toPetabits (Mib.create value)
+            let convertBack = Pb.toMebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900100900.0<Mib>, 0.943824201318)>]
+    [<TestCase(8583068.8<Mib>, 0.009)>]
+    [<TestCase(5.555e+9<Mib>, 5.82483968)>]
+    let ``Convert known Mebibits to Petabits`` (input, expectation) = 
+        Mib.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits to Pebibits and back`` () =
+        let property value =
+            let convertTo = Mib.toPebibits (Mib.create value)
+            let convertBack = Pib.toMebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900100900.0<Mib>, 0.838284287602)>]
+    [<TestCase(8589934.6<Mib>, 0.008)>]
+    [<TestCase(98765432.0<Mib>, 0.091982476413)>]
+    let ``Convert known Mebibits to Pebibits`` (input, expectation) = 
+        Mib.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits to Bytes and back`` () =
+        let property value =
+            let convertTo = Mib.toBytes (Mib.create value)
+            let convertBack = B.toMebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.87332153<Mib>, 900900.0)>]
+    [<TestCase(5.08<Mib>, 665845.76)>]
+    [<TestCase(0.9876<Mib>, 129446.7072)>]
+    let ``Convert known Mebibits to Bytes`` (input, expectation) = 
+        Mib.toBytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits to Kilobytes and back`` () =
         let property value =
-            let convertTo = mebibit.toKilobytes (mebibit.create value)
+            let convertTo = Mib.toKilobytes (Mib.create value)
             let convertBack = KB.toMebibits convertTo
 
             convertBack
@@ -1197,17 +4006,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(4.0<mebibit>, 524.288)>]
-    [<TestCase(1.45<mebibit>, 190.0544)>]
-    [<TestCase(88.11<mebibit>, 11548.754)>]
+    [<TestCase(4.0<Mib>, 524.288)>]
+    [<TestCase(1.45<Mib>, 190.0544)>]
+    [<TestCase(88.11<Mib>, 11548.754)>]
     let ``Convert known Mebibits to Kilobytes`` (input, expectation) = 
-        mebibit.toKilobytes input
+        Mib.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits to Kibibytes and back`` () =
+        let property value =
+            let convertTo = Mib.toKibibytes (Mib.create value)
+            let convertBack = KiB.toMebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2<Mib>, 153.6)>]
+    [<TestCase(0.8<Mib>, 102.4)>]
+    [<TestCase(109.0<Mib>, 13952.0)>]
+    let ``Convert known Mebibits to Kibibytes`` (input, expectation) = 
+        Mib.toKibibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits to Megabytes and back`` () =
         let property value =
-            let convertTo = mebibit.toMegabytes (mebibit.create value)
+            let convertTo = Mib.toMegabytes (Mib.create value)
             let convertBack = MB.toMebibits convertTo
 
             convertBack
@@ -1215,17 +4042,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(109.0<mebibit>, 14.2868)>]
-    [<TestCase(55.67<mebibit>, 7.2967782)>]
-    [<TestCase(45678.0<mebibit>, 5987.1068)>]
+    [<TestCase(109.0<Mib>, 14.2868)>]
+    [<TestCase(55.67<Mib>, 7.2967782)>]
+    [<TestCase(45678.0<Mib>, 5987.1068)>]
     let ``Convert known Mebibits to Megabytes`` (input, expectation) = 
-        mebibit.toMegabytes input
+        Mib.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits to Mebibytes and back`` () =
+        let property value =
+            let convertTo = Mib.toMebibytes (Mib.create value)
+            let convertBack = MiB.toMebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(109.0<Mib>, 13.625)>]
+    [<TestCase(8001.0<Mib>, 1000.125)>]
+    [<TestCase(123.456<Mib>, 15.432)>]
+    let ``Convert known Mebibits to Mebibytes`` (input, expectation) = 
+        Mib.toMebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits to Gigabytes and back`` () =
         let property value =
-            let convertTo = mebibit.toGigabytes (mebibit.create value)
+            let convertTo = Mib.toGigabytes (Mib.create value)
             let convertBack = GB.toMebibits convertTo
 
             convertBack
@@ -1233,17 +4078,35 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(4000.0<mebibit>, 0.524288311)>]
-    [<TestCase(90100.0<mebibit>, 11.80959421)>]
-    [<TestCase(1009.0<mebibit>, 0.132251727)>]
+    [<TestCase(4000.0<Mib>, 0.524288311)>]
+    [<TestCase(90100.0<Mib>, 11.80959421)>]
+    [<TestCase(1009.0<Mib>, 0.132251727)>]
     let ``Convert known Mebibits to Gigabytes`` (input, expectation) = 
-        mebibit.toGigabytes input
+        Mib.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits to Gibibytes and back`` () =
+        let property value =
+            let convertTo = Mib.toGibibytes (Mib.create value)
+            let convertBack = GiB.toMebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9000.0<Mib>, 1.098633)>]
+    [<TestCase(49152.0<Mib>, 6.0)>]
+    [<TestCase(80123.0<Mib>, 9.7806396)>]
+    let ``Convert known Mebibits to Gibibytes`` (input, expectation) = 
+        Mib.toGibibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
     let ``From Mebibits to Terabytes and back`` () =
         let property value =
-            let convertTo = mebibit.toTerabytes (mebibit.create value)
+            let convertTo = Mib.toTerabytes (Mib.create value)
             let convertBack = TB.toMebibits convertTo
 
             convertBack
@@ -1251,29 +4114,443 @@ module DataStorageTests =
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(1000009.0<mebibit>, 0.1310731796)>]
-    [<TestCase(90808080.0<mebibit>, 11.902396662)>]
-    [<TestCase(5.2e12<mebibit>, 681574.4)>]
+    [<TestCase(1000009.0<Mib>, 0.1310731796)>]
+    [<TestCase(90808080.0<Mib>, 11.902396662)>]
+    [<TestCase(5.2e12<Mib>, 681574.4)>]
     let ``Convert known Mebibits to Terabytes`` (input, expectation) = 
-        mebibit.toTerabytes input
+        Mib.toTerabytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Mebibits to Kibibits and back`` () =
+    let ``From Mebibits to Tebibytes and back`` () =
         let property value =
-            let convertTo = mebibit.toKibibits (mebibit.create value)
-            let convertBack = kibibit.toMebibits convertTo
+            let convertTo = Mib.toTebibytes (Mib.create value)
+            let convertBack = TiB.toMebibits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(5.0<mebibit>, 5120.0)>]
-    [<TestCase(1234.56<mebibit>, 1264189.44)>]
-    [<TestCase(505.0<mebibit>, 517120.0)>]
-    let ``Convert known Mebibits to Kibibits`` (input, expectation) = 
-        mebibit.toKibibits input
+    [<TestCase(754974.7<Mib>, 0.09)>]
+    [<TestCase(910839.1<Mib>, 0.10858048201)>]
+    [<TestCase(11223344.0<Mib>, 1.3379268646)>]
+    let ``Convert known Mebibits to Tebibytes`` (input, expectation) = 
+        Mib.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits to Petabytes and back`` () =
+        let property value =
+            let convertTo = Mib.toPetabytes (Mib.create value)
+            let convertBack = PB.toMebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(68664551.0<Mib>, 0.009)>]
+    [<TestCase(12345678.9<Mib>, 0.001618172824781)>]
+    [<TestCase(7.6294e+7<Mib>, 0.01)>]
+    let ``Convert known Mebibits to Petabytes`` (input, expectation) = 
+        Mib.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibits to Pebibytes and back`` () =
+        let property value =
+            let convertTo = Mib.toPebibytes (Mib.create value)
+            let convertBack = PiB.toMebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1009009987.0<Mib>, 0.1174642223632)>]
+    [<TestCase(999888777.0<Mib>, 0.116402373766)>]
+    [<TestCase(1.718e+9<Mib>, 0.2)>]
+    let ``Convert known Mebibits to Pebibytes`` (input, expectation) = 
+        Mib.toPebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Bits and back`` () =
+        let property value =
+            let convertTo = MiB.toBits (MiB.create value)
+            let convertBack = b.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.033<MiB>, 276824.064)>]
+    [<TestCase(0.0909<MiB>, 762524.4672)>]
+    [<TestCase(0.09876<MiB>, 828458.92608)>]
+    let ``Convert known Mebibytes to Bits`` (input, expectation) = 
+        MiB.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Kilobits and back`` () =
+        let property value =
+            let convertTo = MiB.toKilobits (MiB.create value)
+            let convertBack = kb.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55.55<MiB>, 465987.1744)>]
+    [<TestCase(12.34<MiB>, 103515.42272)>]
+    [<TestCase(71.3<MiB>, 598107.7504)>]
+    let ``Convert known Mebibytes to Kilobits`` (input, expectation) = 
+        MiB.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Kibibits and back`` () =
+        let property value =
+            let convertTo = MiB.toKibibits (MiB.create value)
+            let convertBack = Kib.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<MiB>, 744652.8)>]
+    [<TestCase(55.55<MiB>, 455065.6)>]
+    [<TestCase(19.99<MiB>, 163758.08)>]
+    let ``Convert known Mebibytes to Kibibits`` (input, expectation) = 
+        MiB.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Megabits and back`` () =
+        let property value =
+            let convertTo = MiB.toMegabits (MiB.create value)
+            let convertBack = Mb.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1<MiB>, 67.9477248)>]
+    [<TestCase(90.9<MiB>, 762.5244672)>]
+    [<TestCase(98.76<MiB>, 828.45892608)>]
+    let ``Convert known Mebibytes to Megabits`` (input, expectation) = 
+        MiB.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Mebibits and back`` () =
+        let property value =
+            let convertTo = MiB.toMebibits (MiB.create value)
+            let convertBack = Mib.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(98.76<MiB>, 790.08)>]
+    [<TestCase(7.89<MiB>, 63.12)>]
+    [<TestCase(71.3<MiB>, 570.4)>]
+    let ``Convert known Mebibytes to Mebibits`` (input, expectation) = 
+        MiB.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Gigabits and back`` () =
+        let property value =
+            let convertTo = MiB.toGigabits (MiB.create value)
+            let convertBack = Gb.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(150.0<MiB>, 1.2582912)>]
+    [<TestCase(909.0<MiB>, 7.625244672)>]
+    [<TestCase(700.0<MiB>, 5.8720256)>]
+    let ``Convert known Mebibytes to Gigabits`` (input, expectation) = 
+        MiB.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Gibibits and back`` () =
+        let property value =
+            let convertTo = MiB.toGibibits (MiB.create value)
+            let convertBack = Gib.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(670.0<MiB>, 5.234375)>]
+    [<TestCase(700.0<MiB>, 5.46875)>]
+    [<TestCase(199.9<MiB>, 1.56171875)>]
+    let ``Convert known Mebibytes to Gibibits`` (input, expectation) = 
+        MiB.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Terabits and back`` () =
+        let property value =
+            let convertTo = MiB.toTerabits (MiB.create value)
+            let convertBack = Tb.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(555500.0<MiB>, 4.659871744)>]
+    [<TestCase(508000.0<MiB>, 4.261412864)>]
+    [<TestCase(812500.0<MiB>, 6.815744)>]
+    let ``Convert known Mebibytes to Terabits`` (input, expectation) = 
+        MiB.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Tebibits and back`` () =
+        let property value =
+            let convertTo = MiB.toTebibits (MiB.create value)
+            let convertBack = Tib.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(909000.0<MiB>, 6.935119628906)>]
+    [<TestCase(1.2e+6<MiB>, 9.1552734375)>]
+    [<TestCase(366000.0<MiB>, 2.792358398438)>]
+    let ``Convert known Mebibytes to Tebibits`` (input, expectation) = 
+        MiB.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Petabits and back`` () =
+        let property value =
+            let convertTo = MiB.toPetabits (MiB.create value)
+            let convertBack = Pb.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234e+8<MiB>, 1.0351542272)>]
+    [<TestCase(9.876e+8<MiB>, 8.2845892608)>]
+    [<TestCase(2.5e+8<MiB>, 2.097152)>]
+    let ``Convert known Mebibytes to Petabits`` (input, expectation) = 
+        MiB.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Pebibits and back`` () =
+        let property value =
+            let convertTo = MiB.toPebibits (MiB.create value)
+            let convertBack = Pib.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4e+8<MiB>, 4.768371582031)>]
+    [<TestCase(3.66e+8<MiB>, 2.726912498474)>]
+    [<TestCase(1.1e+9<MiB>, 8.195638656616)>]
+    let ``Convert known Mebibytes to Pebibits`` (input, expectation) = 
+        MiB.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Bytes and back`` () =
+        let property value =
+            let convertTo = MiB.toBytes (MiB.create value)
+            let convertBack = B.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.67<MiB>, 702545.92)>]
+    [<TestCase(0.09876<MiB>, 103557.36576)>]
+    [<TestCase(0.15<MiB>, 157286.4)>]
+    let ``Convert known Mebibytes to Bytes`` (input, expectation) = 
+        MiB.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Kilobytes and back`` () =
+        let property value =
+            let convertTo = MiB.toKilobytes (MiB.create value)
+            let convertBack = KB.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1<MiB>, 1153.4336)>]
+    [<TestCase(6.7<MiB>, 7025.4592)>]
+    [<TestCase(36.6<MiB>, 38377.8816)>]
+    let ``Convert known Mebibytes to Kilobytes`` (input, expectation) = 
+        MiB.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Kibibytes and back`` () =
+        let property value =
+            let convertTo = MiB.toKibibytes (MiB.create value)
+            let convertBack = KiB.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(98.76<MiB>, 101130.24)>]
+    [<TestCase(7.89<MiB>, 8079.36)>]
+    [<TestCase(71.3<MiB>, 73011.2)>]
+    let ``Convert known Mebibytes to Kibibytes`` (input, expectation) = 
+        MiB.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Megabytes and back`` () =
+        let property value =
+            let convertTo = MiB.toMegabytes (MiB.create value)
+            let convertBack = MB.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<MiB>, 3.4603008)>]
+    [<TestCase(8.1<MiB>, 8.4934656)>]
+    [<TestCase(42.195<MiB>, 44.24466432)>]
+    let ``Convert known Mebibytes to Megabytes`` (input, expectation) = 
+        MiB.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Gigabytes and back`` () =
+        let property value =
+            let convertTo = MiB.toGigabytes (MiB.create value)
+            let convertBack = GB.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6700.0<MiB>, 7.0254592)>]
+    [<TestCase(1999.0<MiB>, 2.096103424)>]
+    [<TestCase(9090.0<MiB>, 9.53155584)>]
+    let ``Convert known Mebibytes to Gigabytes`` (input, expectation) = 
+        MiB.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Gibibytes and back`` () =
+        let property value =
+            let convertTo = MiB.toGibibytes (MiB.create value)
+            let convertBack = GiB.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9876.0<MiB>, 9.64453125)>]
+    [<TestCase(1500.0<MiB>, 1.46484375)>]
+    [<TestCase(4500.0<MiB>, 4.39453125)>]
+    let ``Convert known Mebibytes to Gibibytes`` (input, expectation) = 
+        MiB.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Terabytes and back`` () =
+        let property value =
+            let convertTo = MiB.toTerabytes (MiB.create value)
+            let convertBack = TB.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+6<MiB>, 2.62144)>]
+    [<TestCase(5.555e+6<MiB>, 5.82483968)>]
+    [<TestCase(7.0e+6<MiB>, 7.340032)>]
+    let ``Convert known Mebibytes to Terabytes`` (input, expectation) = 
+        MiB.toTerabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Tebibytes and back`` () =
+        let property value =
+            let convertTo = MiB.toTebibytes (MiB.create value)
+            let convertBack = TiB.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5e+6<MiB>, 4.291534423828)>]
+    [<TestCase(5.08e+6<MiB>, 4.844665527344)>]
+    [<TestCase(1.7e+6<MiB>, 1.621246337891)>]
+    let ``Convert known Mebibytes to Tebibytes`` (input, expectation) = 
+        MiB.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Petabytes and back`` () =
+        let property value =
+            let convertTo = MiB.toPetabytes (MiB.create value)
+            let convertBack = PB.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.09e+9<MiB>, 9.53155584)>]
+    [<TestCase(1.999e+9<MiB>, 2.096103424)>]
+    [<TestCase(9.876e+8<MiB>, 1.0355736576)>]
+    let ``Convert known Mebibytes to Petabytes`` (input, expectation) = 
+        MiB.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mebibytes to Pebibytes and back`` () =
+        let property value =
+            let convertTo = MiB.toPebibytes (MiB.create value)
+            let convertBack = PiB.toMebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08e+9<MiB>, 4.731118679047)>]
+    [<TestCase(4.5e+9<MiB>, 4.19095158577)>]
+    [<TestCase(2.5e+9<MiB>, 2.328306436539)>]
+    let ``Convert known Mebibytes to Pebibytes`` (input, expectation) = 
+        MiB.toPebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1298,7 +4575,7 @@ module DataStorageTests =
     let ``From Megabits to Kilobits and back`` () =
         let property value =
             let convertTo = Mb.toKilobits (Mb.create value)
-            let convertBack = k.toMegabits convertTo
+            let convertBack = kb.toMegabits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -1310,6 +4587,42 @@ module DataStorageTests =
     [<TestCase(0.987<Mb>, 987.0)>]
     let ``Convert known Megabits to Kilobits`` (input, expectation) = 
         Mb.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabits to Kibibits and back`` () =
+        let property value =
+            let convertTo = Mb.toKibibits (Mb.create value)
+            let convertBack = Kib.toMegabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(150.0<Mb>, 146484.375)>]
+    [<TestCase(17.0<Mb>, 16601.5625)>]
+    [<TestCase(5.08<Mb>, 4960.9375)>]
+    let ``Convert known Megabits to Kibibits`` (input, expectation) = 
+        Mb.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabits to Mebibits and back`` () =
+        let property value =
+            let convertTo = Mb.toMebibits (Mb.create value)
+            let convertBack = Mib.toMegabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(80.9<Mb>, 77.15225)>]
+    [<TestCase(12.34<Mb>, 11.768341)>]
+    [<TestCase(900.0<Mb>, 858.307)>]
+    let ``Convert known Megabits to Mebibits`` (input, expectation) = 
+        Mb.toMebibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1331,6 +4644,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Megabits to Gibibits and back`` () =
+        let property value =
+            let convertTo = Mb.toGibibits (Mb.create value)
+            let convertBack = Gib.toMegabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.0<Mb>, 0.083819)>]
+    [<TestCase(100.4<Mb>, 0.093504786)>]
+    [<TestCase(1288.49<Mb>, 1.2)>]
+    let ``Convert known Megabits to Gibibits`` (input, expectation) = 
+        Mb.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Megabits to Terabits and back`` () =
         let property value =
             let convertTo = Mb.toTerabits (Mb.create value)
@@ -1346,6 +4677,78 @@ module DataStorageTests =
     [<TestCase(80009.0<Mb>, 0.080009)>]
     let ``Convert known Megabits to Terabits`` (input, expectation) = 
         Mb.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabits to Tebibits and back`` () =
+        let property value =
+            let convertTo = Mb.toTebibits (Mb.create value)
+            let convertBack = Tib.toMegabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(18990.0<Mb>, 0.017271304)>]
+    [<TestCase(600900.0<Mb>, 0.546515366)>]
+    [<TestCase(989560.0<Mb>, 0.9)>]
+    let ``Convert known Megabits to Tebibits`` (input, expectation) = 
+        Mb.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabits to Petabits and back`` () =
+        let property value =
+            let convertTo = Mb.toPetabits (Mb.create value)
+            let convertBack = Pb.toMegabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(10090000.0<Mb>, 0.01009)>]
+    [<TestCase(100900666.0<Mb>, 0.100900666)>]
+    [<TestCase(8.1e+9<Mb>, 8.1)>]
+    let ``Convert known Megabits to Petabits`` (input, expectation) = 
+        Mb.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabits to Pebibits and back`` () =
+        let property value =
+            let convertTo = Mb.toPebibits (Mb.create value)
+            let convertBack = Pib.toMegabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(100900666.0<Mb>, 0.0896177940746)>]
+    [<TestCase(50012345.0<Mb>, 0.044419885548)>]
+    [<TestCase(3.33e+9<Mb>, 2.957634137601)>]
+    let ``Convert known Megabits to Pebibits`` (input, expectation) = 
+        Mb.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabits to Bytes and back`` () =
+        let property value =
+            let convertTo = Mb.toBytes (Mb.create value)
+            let convertBack = B.toMegabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2<Mb>, 150000.0)>]
+    [<TestCase(0.3<Mb>, 37500.0)>]
+    [<TestCase(0.0987664<Mb>, 12345.8)>]
+    let ``Convert known Megabits to Bytes`` (input, expectation) = 
+        Mb.toBytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1367,6 +4770,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Megabits to Kibibytes and back`` () =
+        let property value =
+            let convertTo = Mb.toKibibytes (Mb.create value)
+            let convertBack = KiB.toMegabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.09876639999999999<Mb>, 12.0564453125)>]
+    [<TestCase(3.2<Mb>, 390.625)>]
+    [<TestCase(5.08<Mb>, 620.1171875)>]
+    let ``Convert known Megabits to Kibibytes`` (input, expectation) = 
+        Mb.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Megabits to Megabytes and back`` () =
         let property value =
             let convertTo = Mb.toMegabytes (Mb.create value)
@@ -1382,6 +4803,24 @@ module DataStorageTests =
     [<TestCase(888.123<Mb>, 111.015375)>]
     let ``Convert known Megabits to Megabytes`` (input, expectation) = 
         Mb.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabits to Mebibytes and back`` () =
+        let property value =
+            let convertTo = Mb.toMebibytes (Mb.create value)
+            let convertBack = MiB.toMegabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.1<Mb>, 10.74076)>]
+    [<TestCase(123.0<Mb>, 14.6627)>]
+    [<TestCase(800.0<Mb>, 95.3674)>]
+    let ``Convert known Megabits to Mebibytes`` (input, expectation) = 
+        Mb.toMebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1403,6 +4842,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Megabits to Gibibytes and back`` () =
+        let property value =
+            let convertTo = Mb.toGibibytes (Mb.create value)
+            let convertBack = GiB.toMegabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1002.0<Mb>, 0.1166482)>]
+    [<TestCase(1717.99<Mb>, 0.2)>]
+    [<TestCase(900.0<Mb>, 0.104774)>]
+    let ``Convert known Megabits to Gibibytes`` (input, expectation) = 
+        Mb.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Megabits to Terabytes and back`` () =
         let property value =
             let convertTo = Mb.toTerabytes (Mb.create value)
@@ -1421,39 +4878,57 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Megabits to Kibibits and back`` () =
+    let ``From Megabits to Tebibytes and back`` () =
         let property value =
-            let convertTo = Mb.toKibibits (Mb.create value)
-            let convertBack = kibibit.toMegabits convertTo
+            let convertTo = Mb.toTebibytes (Mb.create value)
+            let convertBack = TiB.toMegabits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(12.0<Mb>, 11718.756)>]
-    [<TestCase(0.9<Mb>, 878.906)>]
-    [<TestCase(1.23<Mb>, 1201.172)>]
-    let ``Convert known Megabits to Kibibits`` (input, expectation) = 
-        Mb.toKibibits input
+    [<TestCase(100900.0<Mb>, 0.0114710019)>]
+    [<TestCase(90.0<Mb>, 1.0232e-5)>]
+    [<TestCase(703687.4<Mb>, 0.08)>]
+    let ``Convert known Megabits to Tebibytes`` (input, expectation) = 
+        Mb.toTebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Megabits to Mebibits and back`` () =
+    let ``From Megabits to Petabytes and back`` () =
         let property value =
-            let convertTo = Mb.toMebibits (Mb.create value)
-            let convertBack = mebibit.toMegabits convertTo
+            let convertTo = Mb.toPetabytes (Mb.create value)
+            let convertBack = PB.toMegabits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(4.5<Mb>, 4.29153)>]
-    [<TestCase(0.8<Mb>, 0.762939)>]
-    [<TestCase(900.0<Mb>, 858.307)>]
-    let ``Convert known Megabits to Mebibits`` (input, expectation) = 
-        Mb.toMebibits input
+    [<TestCase(90000800.0<Mb>, 0.0112501)>]
+    [<TestCase(123456789.0<Mb>, 0.015432098625)>]
+    [<TestCase(64000000.0<Mb>, 0.008)>]
+    let ``Convert known Megabits to Petabytes`` (input, expectation) = 
+        Mb.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabits to Pebibytes and back`` () =
+        let property value =
+            let convertTo = Mb.toPebibytes (Mb.create value)
+            let convertBack = PiB.toMegabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(640000000.0<Mb>, 0.071054273576)>]
+    [<TestCase(81064793.0<Mb>, 0.009)>]
+    [<TestCase(9201232876.0<Mb>, 1.021542059387)>]
+    let ``Convert known Megabits to Pebibytes`` (input, expectation) = 
+        Mb.toPebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1469,7 +4944,7 @@ module DataStorageTests =
 
     [<TestCase(0.04<MB>, 320000.0)>]
     [<TestCase(0.0091<MB>, 72800.0)>]
-    [<TestCase(3e-5<MB>, 240.0)>]
+    [<TestCase(3.0e-5<MB>, 240.0)>]
     let ``Convert known Megabytes to Bits`` (input, expectation) = 
         MB.toBits input
         |> should (equalWithin 0.01) expectation
@@ -1478,7 +4953,7 @@ module DataStorageTests =
     let ``From Megabytes to Kilobits and back`` () =
         let property value =
             let convertTo = MB.toKilobits (MB.create value)
-            let convertBack = k.toMegabytes convertTo
+            let convertBack = kb.toMegabytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -1490,6 +4965,24 @@ module DataStorageTests =
     [<TestCase(0.009<MB>, 72.0)>]
     let ``Convert known Megabytes to Kilobits`` (input, expectation) = 
         MB.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabytes to Kibibits and back`` () =
+        let property value =
+            let convertTo = MB.toKibibits (MB.create value)
+            let convertBack = Kib.toMegabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.0<MB>, 46875.0)>]
+    [<TestCase(0.9<MB>, 7031.25)>]
+    [<TestCase(0.03<MB>, 234.375)>]
+    let ``Convert known Megabytes to Kibibits`` (input, expectation) = 
+        MB.toKibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1511,6 +5004,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Megabytes to Mebibits and back`` () =
+        let property value =
+            let convertTo = MB.toMebibits (MB.create value)
+            let convertBack = Mib.toMegabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.03<MB>, 0.2288818)>]
+    [<TestCase(4.5<MB>, 34.3323)>]
+    [<TestCase(80.1<MB>, 611.1145)>]
+    let ``Convert known Megabytes to Mebibits`` (input, expectation) = 
+        MB.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Megabytes to Gigabits and back`` () =
         let property value =
             let convertTo = MB.toGigabits (MB.create value)
@@ -1529,6 +5040,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Megabytes to Gibibits and back`` () =
+        let property value =
+            let convertTo = MB.toGibibits (MB.create value)
+            let convertBack = Gib.toMegabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(250.0<MB>, 1.862645149231)>]
+    [<TestCase(987.6<MB>, 7.358193397522)>]
+    [<TestCase(330.0<MB>, 2.458691596985)>]
+    let ``Convert known Megabytes to Gibibits`` (input, expectation) = 
+        MB.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Megabytes to Terabits and back`` () =
         let property value =
             let convertTo = MB.toTerabits (MB.create value)
@@ -1541,9 +5070,81 @@ module DataStorageTests =
 
     [<TestCase(18000.0<MB>, 0.144)>]
     [<TestCase(9718290.0<MB>, 77.74632)>]
-    [<TestCase(9e12<MB>, 72000000.0)>]
+    [<TestCase(9.0e12<MB>, 72000000.0)>]
     let ``Convert known Megabytes to Terabits`` (input, expectation) = 
         MB.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabytes to Tebibits and back`` () =
+        let property value =
+            let convertTo = MB.toTebibits (MB.create value)
+            let convertBack = Tib.toMegabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(700000.0<MB>, 5.093170329928)>]
+    [<TestCase(1.234e+6<MB>, 8.978531695902)>]
+    [<TestCase(1.2e+6<MB>, 8.73114913702)>]
+    let ``Convert known Megabytes to Tebibits`` (input, expectation) = 
+        MB.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabytes to Petabits and back`` () =
+        let property value =
+            let convertTo = MB.toPetabits (MB.create value)
+            let convertBack = Pb.toMegabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89e+8<MB>, 6.312)>]
+    [<TestCase(2.5e+8<MB>, 2.0)>]
+    [<TestCase(7.0e+8<MB>, 5.6)>]
+    let ``Convert known Megabytes to Petabits`` (input, expectation) = 
+        MB.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabytes to Pebibits and back`` () =
+        let property value =
+            let convertTo = MB.toPebibits (MB.create value)
+            let convertBack = Pib.toMegabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.876e+8<MB>, 7.017320058367)>]
+    [<TestCase(8.1e+8<MB>, 5.755396159657)>]
+    [<TestCase(8.125e+8<MB>, 5.773159728051)>]
+    let ``Convert known Megabytes to Pebibits`` (input, expectation) = 
+        MB.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabytes to Bytes and back`` () =
+        let property value =
+            let convertTo = MB.toBytes (MB.create value)
+            let convertBack = B.toMegabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.64<MB>, 640000.0)>]
+    [<TestCase(0.1234<MB>, 123400.0)>]
+    [<TestCase(0.5555<MB>, 555500.0)>]
+    let ``Convert known Megabytes to Bytes`` (input, expectation) = 
+        MB.toBytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1565,6 +5166,42 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Megabytes to Kibibytes and back`` () =
+        let property value =
+            let convertTo = MB.toKibibytes (MB.create value)
+            let convertBack = KiB.toMegabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(36.6<MB>, 35742.1875)>]
+    [<TestCase(8.1<MB>, 7910.15625)>]
+    [<TestCase(90.9<MB>, 88769.53125)>]
+    let ``Convert known Megabytes to Kibibytes`` (input, expectation) = 
+        MB.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabytes to Mebibytes and back`` () =
+        let property value =
+            let convertTo = MB.toMebibytes (MB.create value)
+            let convertBack = MiB.toMegabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89<MB>, 7.524490356445)>]
+    [<TestCase(333.0<MB>, 317.5735473633)>]
+    [<TestCase(7.0<MB>, 6.675720214844)>]
+    let ``Convert known Megabytes to Mebibytes`` (input, expectation) = 
+        MB.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Megabytes to Gigabytes and back`` () =
         let property value =
             let convertTo = MB.toGigabytes (MB.create value)
@@ -1577,9 +5214,27 @@ module DataStorageTests =
 
     [<TestCase(123.4<MB>, 0.1234)>]
     [<TestCase(900.0<MB>, 0.9)>]
-    [<TestCase(8e6<MB>, 8000.0)>]
+    [<TestCase(8.0e6<MB>, 8000.0)>]
     let ``Convert known Megabytes to Gigabytes`` (input, expectation) = 
         MB.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabytes to Gibibytes and back`` () =
+        let property value =
+            let convertTo = MB.toGibibytes (MB.create value)
+            let convertBack = GiB.toMegabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1700.0<MB>, 1.583248376846)>]
+    [<TestCase(1500.0<MB>, 1.396983861923)>]
+    [<TestCase(4219.5<MB>, 3.92971560359)>]
+    let ``Convert known Megabytes to Gibibytes`` (input, expectation) = 
+        MB.toGibibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1601,39 +5256,2325 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Megabytes to Kibibits and back`` () =
+    let ``From Megabytes to Tebibytes and back`` () =
         let property value =
-            let convertTo = MB.toKibibits (MB.create value)
-            let convertBack = kibibit.toMegabytes convertTo
+            let convertTo = MB.toTebibytes (MB.create value)
+            let convertBack = TiB.toMegabytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(6.0<MB>, 46875.0)>]
-    [<TestCase(0.9<MB>, 7031.25)>]
-    [<TestCase(0.03<MB>, 234.375)>]
-    let ``Convert known Megabytes to Kibibits`` (input, expectation) = 
-        MB.toKibibits input
+    [<TestCase(7.89e+6<MB>, 7.175913196988)>]
+    [<TestCase(5.08e+6<MB>, 4.620233085006)>]
+    [<TestCase(1.7e+6<MB>, 1.546140993014)>]
+    let ``Convert known Megabytes to Tebibytes`` (input, expectation) = 
+        MB.toTebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Megabytes to Mebibits and back`` () =
+    let ``From Megabytes to Petabytes and back`` () =
         let property value =
-            let convertTo = MB.toMebibits (MB.create value)
-            let convertBack = mebibit.toMegabytes convertTo
+            let convertTo = MB.toPetabytes (MB.create value)
+            let convertBack = PB.toMegabytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.03<MB>, 0.2288818)>]
-    [<TestCase(4.5<MB>, 34.3323)>]
-    [<TestCase(80.1<MB>, 611.1145)>]
-    let ``Convert known Megabytes to Mebibits`` (input, expectation) = 
-        MB.toMebibits input
+    [<TestCase(4.5e+9<MB>, 4.5)>]
+    [<TestCase(3.33e+9<MB>, 3.33)>]
+    [<TestCase(1.5e+9<MB>, 1.5)>]
+    let ``Convert known Megabytes to Petabytes`` (input, expectation) = 
+        MB.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megabytes to Pebibytes and back`` () =
+        let property value =
+            let convertTo = MB.toPebibytes (MB.create value)
+            let convertBack = PiB.toMegabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.66e+9<MB>, 3.250733016102)>]
+    [<TestCase(1.1e+10<MB>, 9.769962616701)>]
+    [<TestCase(1.234e+9<MB>, 1.09601216991)>]
+    let ``Convert known Megabytes to Pebibytes`` (input, expectation) = 
+        MB.toPebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Bits and back`` () =
+        let property value =
+            let convertTo = Pib.toBits (Pib.create value)
+            let convertBack = b.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.125e-10<Pib>, 914793.6743096)>]
+    [<TestCase(9.09e-11<Pib>, 102344.301532)>]
+    [<TestCase(3.33e-10<Pib>, 374924.6689786)>]
+    let ``Convert known Pebibits to Bits`` (input, expectation) = 
+        Pib.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Kilobits and back`` () =
+        let property value =
+            let convertTo = Pib.toKilobits (Pib.create value)
+            let convertBack = kb.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.555e-7<Pib>, 625437.3982511)>]
+    [<TestCase(1.999e-7<Pib>, 225067.3913778)>]
+    [<TestCase(1.2e-7<Pib>, 135107.9888211)>]
+    let ``Convert known Pebibits to Kilobits`` (input, expectation) = 
+        Pib.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Kibibits and back`` () =
+        let property value =
+            let convertTo = Pib.toKibibits (Pib.create value)
+            let convertBack = Kib.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.555e-7<Pib>, 610778.7092296)>]
+    [<TestCase(4.2195e-7<Pib>, 463938.9313401)>]
+    [<TestCase(7.13e-7<Pib>, 783951.7906043)>]
+    let ``Convert known Pebibits to Kibibits`` (input, expectation) = 
+        Pib.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Megabits and back`` () =
+        let property value =
+            let convertTo = Pib.toMegabits (Pib.create value)
+            let convertBack = Mb.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0001999<Pib>, 225067.3913778)>]
+    [<TestCase(0.00025<Pib>, 281474.9767107)>]
+    [<TestCase(0.0007<Pib>, 788129.9347898)>]
+    let ``Convert known Pebibits to Megabits`` (input, expectation) = 
+        Pib.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Mebibits and back`` () =
+        let property value =
+            let convertTo = Pib.toMebibits (Pib.create value)
+            let convertBack = Mib.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00009876<Pib>, 106042.7425382)>]
+    [<TestCase(0.0008125<Pib>, 872415.232)>]
+    [<TestCase(0.00025<Pib>, 268435.456)>]
+    let ``Convert known Pebibits to Mebibits`` (input, expectation) = 
+        Pib.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Gigabits and back`` () =
+        let property value =
+            let convertTo = Pib.toGigabits (Pib.create value)
+            let convertBack = Gb.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.366<Pib>, 412079.3659044)>]
+    [<TestCase(0.25<Pib>, 281474.9767107)>]
+    [<TestCase(0.67<Pib>, 754352.9375846)>]
+    let ``Convert known Pebibits to Gigabits`` (input, expectation) = 
+        Pib.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Gibibits and back`` () =
+        let property value =
+            let convertTo = Pib.toGibibits (Pib.create value)
+            let convertBack = Gib.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.5555<Pib>, 582483.968)>]
+    [<TestCase(0.508<Pib>, 532676.608)>]
+    [<TestCase(0.789<Pib>, 827326.464)>]
+    let ``Convert known Pebibits to Gibibits`` (input, expectation) = 
+        Pib.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Terabits and back`` () =
+        let property value =
+            let convertTo = Pib.toTerabits (Pib.create value)
+            let convertBack = Tb.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<Pib>, 7543.529375846)>]
+    [<TestCase(12.0<Pib>, 13510.79888211)>]
+    [<TestCase(71.3<Pib>, 80276.66335788)>]
+    let ``Convert known Pebibits to Terabits`` (input, expectation) = 
+        Pib.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Tebibits and back`` () =
+        let property value =
+            let convertTo = Pib.toTebibits (Pib.create value)
+            let convertBack = Tib.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08<Pib>, 5201.92)>]
+    [<TestCase(7.89<Pib>, 8079.36)>]
+    [<TestCase(71.3<Pib>, 73011.2)>]
+    let ``Convert known Pebibits to Tebibits`` (input, expectation) = 
+        Pib.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Petabits and back`` () =
+        let property value =
+            let convertTo = Pib.toPetabits (Pib.create value)
+            let convertBack = Pb.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<Pib>, 5.066549580792)>]
+    [<TestCase(55.55<Pib>, 62.54373982511)>]
+    [<TestCase(98.76<Pib>, 111.1938747998)>]
+    let ``Convert known Pebibits to Petabits`` (input, expectation) = 
+        Pib.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Bytes and back`` () =
+        let property value =
+            let convertTo = Pib.toBytes (Pib.create value)
+            let convertBack = B.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.5e-9<Pib>, 211106.232533)>]
+    [<TestCase(2.5e-9<Pib>, 351843.7208883)>]
+    [<TestCase(9.09e-10<Pib>, 127930.376915)>]
+    let ``Convert known Pebibits to Bytes`` (input, expectation) = 
+        Pib.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Kilobytes and back`` () =
+        let property value =
+            let convertTo = Pib.toKilobytes (Pib.create value)
+            let convertBack = KB.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.000001234<Pib>, 173670.0606305)>]
+    [<TestCase(0.0000042195<Pib>, 593841.8321153)>]
+    [<TestCase(7.13e-7<Pib>, 100345.8291973)>]
+    let ``Convert known Pebibits to Kilobytes`` (input, expectation) = 
+        Pib.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Kibibytes and back`` () =
+        let property value =
+            let convertTo = Pib.toKibibytes (Pib.create value)
+            let convertBack = KiB.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00000333<Pib>, 457671.7150618)>]
+    [<TestCase(0.0000012<Pib>, 164926.7441664)>]
+    [<TestCase(0.0000064<Pib>, 879609.3022208)>]
+    let ``Convert known Pebibits to Kibibytes`` (input, expectation) = 
+        Pib.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Megabytes and back`` () =
+        let property value =
+            let convertTo = Pib.toMegabytes (Pib.create value)
+            let convertBack = MB.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.007<Pib>, 985162.4184873)>]
+    [<TestCase(0.0017<Pib>, 239253.7302041)>]
+    [<TestCase(0.0025<Pib>, 351843.7208883)>]
+    let ``Convert known Pebibits to Megabytes`` (input, expectation) = 
+        Pib.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Mebibytes and back`` () =
+        let property value =
+            let convertTo = Pib.toMebibytes (Pib.create value)
+            let convertBack = MiB.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00081<Pib>, 108716.35968)>]
+    [<TestCase(0.0045<Pib>, 603979.776)>]
+    [<TestCase(0.0064<Pib>, 858993.4592)>]
+    let ``Convert known Pebibits to Mebibytes`` (input, expectation) = 
+        Pib.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Gigabytes and back`` () =
+        let property value =
+            let convertTo = Pib.toGigabytes (Pib.create value)
+            let convertBack = GB.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4<Pib>, 900719.9254741)>]
+    [<TestCase(2.5<Pib>, 351843.7208883)>]
+    [<TestCase(4.5<Pib>, 633318.697599)>]
+    let ``Convert known Pebibits to Gigabytes`` (input, expectation) = 
+        Pib.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Gibibytes and back`` () =
+        let property value =
+            let convertTo = Pib.toGibibytes (Pib.create value)
+            let convertBack = GiB.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.5<Pib>, 196608.0)>]
+    [<TestCase(3.66<Pib>, 479723.52)>]
+    [<TestCase(0.7<Pib>, 91750.4)>]
+    let ``Convert known Pebibits to Gibibytes`` (input, expectation) = 
+        Pib.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Terabytes and back`` () =
+        let property value =
+            let convertTo = Pib.toTerabytes (Pib.create value)
+            let convertBack = TB.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(42.195<Pib>, 5938.418321153)>]
+    [<TestCase(0.7<Pib>, 98.51624184873)>]
+    [<TestCase(17.0<Pib>, 2392.537302041)>]
+    let ``Convert known Pebibits to Terabytes`` (input, expectation) = 
+        Pib.toTerabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Tebibytes and back`` () =
+        let property value =
+            let convertTo = Pib.toTebibytes (Pib.create value)
+            let convertBack = TiB.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<Pib>, 857.6)>]
+    [<TestCase(812.5<Pib>, 104000.0)>]
+    [<TestCase(333.0<Pib>, 42624.0)>]
+    let ``Convert known Pebibits to Tebibytes`` (input, expectation) = 
+        Pib.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Petabytes and back`` () =
+        let property value =
+            let convertTo = Pib.toPetabytes (Pib.create value)
+            let convertBack = PB.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17.0<Pib>, 2.392537302041)>]
+    [<TestCase(25.0<Pib>, 3.518437208883)>]
+    [<TestCase(150.0<Pib>, 21.1106232533)>]
+    let ``Convert known Pebibits to Petabytes`` (input, expectation) = 
+        Pib.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibits to Pebibytes and back`` () =
+        let property value =
+            let convertTo = Pib.toPebibytes (Pib.create value)
+            let convertBack = PiB.toPebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(50.8<Pib>, 6.35)>]
+    [<TestCase(33.0<Pib>, 4.125)>]
+    [<TestCase(45.0<Pib>, 5.625)>]
+    let ``Convert known Pebibits to Pebibytes`` (input, expectation) = 
+        Pib.toPebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Bits and back`` () =
+        let property value =
+            let convertTo = PiB.toBits (PiB.create value)
+            let convertBack = b.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.876e-11<PiB>, 889550.9983982)>]
+    [<TestCase(1.999e-11<PiB>, 180053.9131023)>]
+    [<TestCase(5.08e-11<PiB>, 457565.7221408)>]
+    let ``Convert known Pebibytes to Bits`` (input, expectation) = 
+        PiB.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Kilobits and back`` () =
+        let property value =
+            let convertTo = PiB.toKilobits (PiB.create value)
+            let convertBack = kb.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.09e-8<PiB>, 818754.412256)>]
+    [<TestCase(9.876e-8<PiB>, 889550.9983982)>]
+    [<TestCase(4.2195e-8<PiB>, 380058.7725538)>]
+    let ``Convert known Pebibytes to Kilobits`` (input, expectation) = 
+        PiB.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Kibibits and back`` () =
+        let property value =
+            let convertTo = PiB.toKibibits (PiB.create value)
+            let convertBack = Kib.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e-8<PiB>, 627161.4324834)>]
+    [<TestCase(2.5e-8<PiB>, 219902.3255552)>]
+    [<TestCase(3.66e-8<PiB>, 321937.0046128)>]
+    let ``Convert known Pebibytes to Kibibits`` (input, expectation) = 
+        PiB.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Megabits and back`` () =
+        let property value =
+            let convertTo = PiB.toMegabits (PiB.create value)
+            let convertBack = Mb.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00005555<PiB>, 500349.9186009)>]
+    [<TestCase(0.0000713<PiB>, 642213.306863)>]
+    [<TestCase(0.0000909<PiB>, 818754.412256)>]
+    let ``Convert known Pebibytes to Megabits`` (input, expectation) = 
+        PiB.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Mebibits and back`` () =
+        let property value =
+            let convertTo = PiB.toMebibits (PiB.create value)
+            let convertBack = Mib.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0000789<PiB>, 677745.8393088)>]
+    [<TestCase(0.0000713<PiB>, 612462.3364096)>]
+    [<TestCase(0.000025<PiB>, 214748.3648)>]
+    let ``Convert known Pebibytes to Mebibits`` (input, expectation) = 
+        PiB.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Gigabits and back`` () =
+        let property value =
+            let convertTo = PiB.toGigabits (PiB.create value)
+            let convertBack = Gb.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0713<PiB>, 642213.306863)>]
+    [<TestCase(0.042195<PiB>, 380058.7725538)>]
+    [<TestCase(0.08125<PiB>, 731834.9394477)>]
+    let ``Convert known Pebibytes to Gigabits`` (input, expectation) = 
+        PiB.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Gibibits and back`` () =
+        let property value =
+            let convertTo = PiB.toGibibits (PiB.create value)
+            let convertBack = Gib.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.012<PiB>, 100663.296)>]
+    [<TestCase(0.017<PiB>, 142606.336)>]
+    [<TestCase(0.033<PiB>, 276824.064)>]
+    let ``Convert known Pebibytes to Gibibits`` (input, expectation) = 
+        PiB.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Terabits and back`` () =
+        let property value =
+            let convertTo = PiB.toTerabits (PiB.create value)
+            let convertBack = Tb.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<PiB>, 29723.75754065)>]
+    [<TestCase(0.7<PiB>, 6305.039478319)>]
+    [<TestCase(8.1<PiB>, 72958.3139634)>]
+    let ``Convert known Pebibytes to Terabits`` (input, expectation) = 
+        PiB.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Tebibits and back`` () =
+        let property value =
+            let convertTo = PiB.toTebibits (PiB.create value)
+            let convertBack = Tib.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<PiB>, 54886.4)>]
+    [<TestCase(33.3<PiB>, 272793.6)>]
+    [<TestCase(5.08<PiB>, 41615.36)>]
+    let ``Convert known Pebibytes to Tebibits`` (input, expectation) = 
+        PiB.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Petabits and back`` () =
+        let property value =
+            let convertTo = PiB.toPetabits (PiB.create value)
+            let convertBack = Pb.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<PiB>, 2999.397351829)>]
+    [<TestCase(98.76<PiB>, 889.5509983982)>]
+    [<TestCase(17.0<PiB>, 153.1223873306)>]
+    let ``Convert known Pebibytes to Petabits`` (input, expectation) = 
+        PiB.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Pebibits and back`` () =
+        let property value =
+            let convertTo = PiB.toPebibits (PiB.create value)
+            let convertBack = Pib.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(98.76<PiB>, 790.08)>]
+    [<TestCase(55.55<PiB>, 444.4)>]
+    [<TestCase(90.9<PiB>, 727.2)>]
+    let ``Convert known Pebibytes to Pebibits`` (input, expectation) = 
+        PiB.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Bytes and back`` () =
+        let property value =
+            let convertTo = PiB.toBytes (PiB.create value)
+            let convertBack = B.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.2195e-10<PiB>, 475073.4656922)>]
+    [<TestCase(8.125e-10<PiB>, 914793.6743096)>]
+    [<TestCase(3.3e-10<PiB>, 371546.9692581)>]
+    let ``Convert known Pebibytes to Bytes`` (input, expectation) = 
+        PiB.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Kilobytes and back`` () =
+        let property value =
+            let convertTo = PiB.toKilobytes (PiB.create value)
+            let convertBack = KB.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e-7<PiB>, 281474.9767107)>]
+    [<TestCase(1.2e-7<PiB>, 135107.9888211)>]
+    [<TestCase(6.7e-7<PiB>, 754352.9375846)>]
+    let ``Convert known Pebibytes to Kilobytes`` (input, expectation) = 
+        PiB.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Kibibytes and back`` () =
+        let property value =
+            let convertTo = PiB.toKibibytes (PiB.create value)
+            let convertBack = KiB.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e-7<PiB>, 274877.906944)>]
+    [<TestCase(9.876e-8<PiB>, 108587.7683592)>]
+    [<TestCase(5.555e-7<PiB>, 610778.7092296)>]
+    let ``Convert known Pebibytes to Kibibytes`` (input, expectation) = 
+        PiB.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Megabytes and back`` () =
+        let property value =
+            let convertTo = PiB.toMegabytes (PiB.create value)
+            let convertBack = MB.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.000713<PiB>, 802766.6335788)>]
+    [<TestCase(0.000366<PiB>, 412079.3659044)>]
+    [<TestCase(0.000508<PiB>, 571957.1526761)>]
+    let ``Convert known Pebibytes to Megabytes`` (input, expectation) = 
+        PiB.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Mebibytes and back`` () =
+        let property value =
+            let convertTo = PiB.toMebibytes (PiB.create value)
+            let convertBack = MiB.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00025<PiB>, 268435.456)>]
+    [<TestCase(0.00011<PiB>, 118111.60064)>]
+    [<TestCase(0.00012<PiB>, 128849.01888)>]
+    let ``Convert known Pebibytes to Mebibytes`` (input, expectation) = 
+        PiB.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Gigabytes and back`` () =
+        let property value =
+            let convertTo = PiB.toGigabytes (PiB.create value)
+            let convertBack = GB.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.17<PiB>, 191402.9841632)>]
+    [<TestCase(0.1234<PiB>, 138936.0485044)>]
+    [<TestCase(0.508<PiB>, 571957.1526761)>]
+    let ``Convert known Pebibytes to Gigabytes`` (input, expectation) = 
+        PiB.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Gibibytes and back`` () =
+        let property value =
+            let convertTo = PiB.toGibibytes (PiB.create value)
+            let convertBack = GiB.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.64<PiB>, 671088.64)>]
+    [<TestCase(0.17<PiB>, 178257.92)>]
+    [<TestCase(0.25<PiB>, 262144.0)>]
+    let ``Convert known Pebibytes to Gibibytes`` (input, expectation) = 
+        PiB.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Terabytes and back`` () =
+        let property value =
+            let convertTo = PiB.toTerabytes (PiB.create value)
+            let convertBack = TB.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<PiB>, 13510.79888211)>]
+    [<TestCase(64.0<PiB>, 72057.59403793)>]
+    [<TestCase(6.7<PiB>, 7543.529375846)>]
+    let ``Convert known Pebibytes to Terabytes`` (input, expectation) = 
+        PiB.toTerabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Tebibytes and back`` () =
+        let property value =
+            let convertTo = PiB.toTebibytes (PiB.create value)
+            let convertBack = TiB.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89<PiB>, 8079.36)>]
+    [<TestCase(0.7<PiB>, 716.8)>]
+    [<TestCase(333.0<PiB>, 340992.0)>]
+    let ``Convert known Pebibytes to Tebibytes`` (input, expectation) = 
+        PiB.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Pebibytes to Petabytes and back`` () =
+        let property value =
+            let convertTo = PiB.toPetabytes (PiB.create value)
+            let convertBack = PB.toPebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<PiB>, 374.9246689786)>]
+    [<TestCase(4.5<PiB>, 5.066549580792)>]
+    [<TestCase(17.0<PiB>, 19.14029841632)>]
+    let ``Convert known Pebibytes to Petabytes`` (input, expectation) = 
+        PiB.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Bits and back`` () =
+        let property value =
+            let convertTo = Pb.toBits (Pb.create value)
+            let convertBack = b.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08e-10<Pb>, 508000.0)>]
+    [<TestCase(4.2195e-10<Pb>, 421950.0)>]
+    [<TestCase(1.5e-10<Pb>, 150000.0)>]
+    let ``Convert known Petabits to Bits`` (input, expectation) = 
+        Pb.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Kilobits and back`` () =
+        let property value =
+            let convertTo = Pb.toKilobits (Pb.create value)
+            let convertBack = kb.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1e-7<Pb>, 110000.0)>]
+    [<TestCase(8.1e-7<Pb>, 810000.0)>]
+    [<TestCase(5.555e-7<Pb>, 555500.0)>]
+    let ``Convert known Petabits to Kilobits`` (input, expectation) = 
+        Pb.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Kibibits and back`` () =
+        let property value =
+            let convertTo = Pb.toKibibits (Pb.create value)
+            let convertBack = Kib.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e-7<Pb>, 325195.3125)>]
+    [<TestCase(9.876e-7<Pb>, 964453.125)>]
+    [<TestCase(3.3e-7<Pb>, 322265.625)>]
+    let ``Convert known Petabits to Kibibits`` (input, expectation) = 
+        Pb.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Megabits and back`` () =
+        let property value =
+            let convertTo = Pb.toMegabits (Pb.create value)
+            let convertBack = Mb.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00025<Pb>, 250000.0)>]
+    [<TestCase(0.00081<Pb>, 810000.0)>]
+    [<TestCase(0.00017<Pb>, 170000.0)>]
+    let ``Convert known Petabits to Megabits`` (input, expectation) = 
+        Pb.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Mebibits and back`` () =
+        let property value =
+            let convertTo = Pb.toMebibits (Pb.create value)
+            let convertBack = Mib.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0001234<Pb>, 117683.4106445)>]
+    [<TestCase(0.00025<Pb>, 238418.5791016)>]
+    [<TestCase(0.000333<Pb>, 317573.5473633)>]
+    let ``Convert known Petabits to Mebibits`` (input, expectation) = 
+        Pb.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Gigabits and back`` () =
+        let property value =
+            let convertTo = Pb.toGigabits (Pb.create value)
+            let convertBack = Gb.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.909<Pb>, 909000.0)>]
+    [<TestCase(0.33<Pb>, 330000.0)>]
+    [<TestCase(0.1999<Pb>, 199900.0)>]
+    let ``Convert known Petabits to Gigabits`` (input, expectation) = 
+        Pb.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Gibibits and back`` () =
+        let property value =
+            let convertTo = Pb.toGibibits (Pb.create value)
+            let convertBack = Gib.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.1234<Pb>, 114925.2057076)>]
+    [<TestCase(0.333<Pb>, 310130.417347)>]
+    [<TestCase(0.42195<Pb>, 392971.560359)>]
+    let ``Convert known Petabits to Gibibits`` (input, expectation) = 
+        Pb.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Terabits and back`` () =
+        let property value =
+            let convertTo = Pb.toTerabits (Pb.create value)
+            let convertBack = Tb.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.7<Pb>, 700.0)>]
+    [<TestCase(71.3<Pb>, 71300.0)>]
+    [<TestCase(55.55<Pb>, 55550.0)>]
+    let ``Convert known Petabits to Terabits`` (input, expectation) = 
+        Pb.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Tebibits and back`` () =
+        let property value =
+            let convertTo = Pb.toTebibits (Pb.create value)
+            let convertBack = Tib.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<Pb>, 64846.97223641)>]
+    [<TestCase(90.9<Pb>, 82673.06839116)>]
+    [<TestCase(12.0<Pb>, 10913.93642128)>]
+    let ``Convert known Petabits to Tebibits`` (input, expectation) = 
+        Pb.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Pebibits and back`` () =
+        let property value =
+            let convertTo = Pb.toPebibits (Pb.create value)
+            let convertBack = Pib.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<Pb>, 295.7634137601)>]
+    [<TestCase(4.5<Pb>, 3.996802888651)>]
+    [<TestCase(98.76<Pb>, 87.71650072958)>]
+    let ``Convert known Petabits to Pebibits`` (input, expectation) = 
+        Pb.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Bytes and back`` () =
+        let property value =
+            let convertTo = Pb.toBytes (Pb.create value)
+            let convertBack = B.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.33e-9<Pb>, 416250.0)>]
+    [<TestCase(1.7e-9<Pb>, 212500.0)>]
+    [<TestCase(3.3e-9<Pb>, 412500.0)>]
+    let ``Convert known Petabits to Bytes`` (input, expectation) = 
+        Pb.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Kilobytes and back`` () =
+        let property value =
+            let convertTo = Pb.toKilobytes (Pb.create value)
+            let convertBack = KB.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00000366<Pb>, 457500.0)>]
+    [<TestCase(0.0000015<Pb>, 187500.0)>]
+    [<TestCase(0.0000067<Pb>, 837500.0)>]
+    let ``Convert known Petabits to Kilobytes`` (input, expectation) = 
+        Pb.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Kibibytes and back`` () =
+        let property value =
+            let convertTo = Pb.toKibibytes (Pb.create value)
+            let convertBack = KiB.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0000081<Pb>, 988769.53125)>]
+    [<TestCase(0.0000017<Pb>, 207519.53125)>]
+    [<TestCase(9.09e-7<Pb>, 110961.9140625)>]
+    let ``Convert known Petabits to Kibibytes`` (input, expectation) = 
+        Pb.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Megabytes and back`` () =
+        let property value =
+            let convertTo = Pb.toMegabytes (Pb.create value)
+            let convertBack = MB.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0025<Pb>, 312500.0)>]
+    [<TestCase(0.007<Pb>, 875000.0)>]
+    [<TestCase(0.0042195<Pb>, 527437.5)>]
+    let ``Convert known Petabits to Megabytes`` (input, expectation) = 
+        Pb.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Mebibytes and back`` () =
+        let property value =
+            let convertTo = Pb.toMebibytes (Pb.create value)
+            let convertBack = MiB.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.001234<Pb>, 147104.2633057)>]
+    [<TestCase(0.0009876<Pb>, 117731.0943604)>]
+    [<TestCase(0.0081<Pb>, 965595.2453613)>]
+    let ``Convert known Petabits to Mebibytes`` (input, expectation) = 
+        Pb.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Gigabytes and back`` () =
+        let property value =
+            let convertTo = Pb.toGigabytes (Pb.create value)
+            let convertBack = GB.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.81<Pb>, 101250.0)>]
+    [<TestCase(1.2<Pb>, 150000.0)>]
+    [<TestCase(4.5<Pb>, 562500.0)>]
+    let ``Convert known Petabits to Gigabytes`` (input, expectation) = 
+        Pb.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Gibibytes and back`` () =
+        let property value =
+            let convertTo = Pb.toGibibytes (Pb.create value)
+            let convertBack = GiB.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08<Pb>, 591389.8348808)>]
+    [<TestCase(2.5<Pb>, 291038.3045673)>]
+    [<TestCase(1.999<Pb>, 232714.228332)>]
+    let ``Convert known Petabits to Gibibytes`` (input, expectation) = 
+        Pb.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Terabytes and back`` () =
+        let property value =
+            let convertTo = Pb.toTerabytes (Pb.create value)
+            let convertBack = TB.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<Pb>, 2498.75)>]
+    [<TestCase(150.0<Pb>, 18750.0)>]
+    [<TestCase(17.0<Pb>, 2125.0)>]
+    let ``Convert known Petabits to Terabytes`` (input, expectation) = 
+        Pb.toTerabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Tebibytes and back`` () =
+        let property value =
+            let convertTo = Pb.toTebibytes (Pb.create value)
+            let convertBack = TiB.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.7<Pb>, 79.58078640513)>]
+    [<TestCase(7.89<Pb>, 896.9891496236)>]
+    [<TestCase(1.1<Pb>, 125.0555214938)>]
+    let ``Convert known Petabits to Tebibytes`` (input, expectation) = 
+        Pb.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Petabytes and back`` () =
+        let property value =
+            let convertTo = Pb.toPetabytes (Pb.create value)
+            let convertBack = PB.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<Pb>, 2.49875)>]
+    [<TestCase(333.0<Pb>, 41.625)>]
+    [<TestCase(71.3<Pb>, 8.9125)>]
+    let ``Convert known Petabits to Petabytes`` (input, expectation) = 
+        Pb.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabits to Pebibytes and back`` () =
+        let property value =
+            let convertTo = Pb.toPebibytes (Pb.create value)
+            let convertBack = PiB.toPetabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<Pb>, 10.09192729384)>]
+    [<TestCase(70.0<Pb>, 7.771561172376)>]
+    [<TestCase(17.0<Pb>, 1.887379141863)>]
+    let ``Convert known Petabits to Pebibytes`` (input, expectation) = 
+        Pb.toPebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Bits and back`` () =
+        let property value =
+            let convertTo = PB.toBits (PB.create value)
+            let convertBack = b.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1e-10<PB>, 880000.0)>]
+    [<TestCase(8.125e-11<PB>, 650000.0)>]
+    [<TestCase(3.33e-11<PB>, 266400.0)>]
+    let ``Convert known Petabytes to Bits`` (input, expectation) = 
+        PB.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Kilobits and back`` () =
+        let property value =
+            let convertTo = PB.toKilobits (PB.create value)
+            let convertBack = kb.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.876e-8<PB>, 790080.0)>]
+    [<TestCase(7.0e-8<PB>, 560000.0)>]
+    [<TestCase(8.125e-8<PB>, 650000.0)>]
+    let ``Convert known Petabytes to Kilobits`` (input, expectation) = 
+        PB.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Kibibits and back`` () =
+        let property value =
+            let convertTo = PB.toKibibits (PB.create value)
+            let convertBack = Kib.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.66e-8<PB>, 285937.5)>]
+    [<TestCase(6.4e-8<PB>, 500000.0)>]
+    [<TestCase(2.5e-8<PB>, 195312.5)>]
+    let ``Convert known Petabytes to Kibibits`` (input, expectation) = 
+        PB.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Megabits and back`` () =
+        let property value =
+            let convertTo = PB.toMegabits (PB.create value)
+            let convertBack = Mb.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00011<PB>, 880000.0)>]
+    [<TestCase(0.0000333<PB>, 266400.0)>]
+    [<TestCase(0.000025<PB>, 200000.0)>]
+    let ``Convert known Petabytes to Megabits`` (input, expectation) = 
+        PB.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Mebibits and back`` () =
+        let property value =
+            let convertTo = PB.toMebibits (PB.create value)
+            let convertBack = Mib.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00005555<PB>, 423812.8662109)>]
+    [<TestCase(0.000017<PB>, 129699.7070313)>]
+    [<TestCase(0.0000713<PB>, 543975.8300781)>]
+    let ``Convert known Petabytes to Mebibits`` (input, expectation) = 
+        PB.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Gigabits and back`` () =
+        let property value =
+            let convertTo = PB.toGigabits (PB.create value)
+            let convertBack = Gb.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.12<PB>, 960000.0)>]
+    [<TestCase(0.081<PB>, 648000.0)>]
+    [<TestCase(0.042195<PB>, 337560.0)>]
+    let ``Convert known Petabytes to Gigabits`` (input, expectation) = 
+        PB.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Gibibits and back`` () =
+        let property value =
+            let convertTo = PB.toGibibits (PB.create value)
+            let convertBack = Gib.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.081<PB>, 603497.0283508)>]
+    [<TestCase(0.045<PB>, 335276.1268616)>]
+    [<TestCase(0.017<PB>, 126659.8701477)>]
+    let ``Convert known Petabytes to Gibibits`` (input, expectation) = 
+        PB.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Terabits and back`` () =
+        let property value =
+            let convertTo = PB.toTerabits (PB.create value)
+            let convertBack = Tb.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1<PB>, 64800.0)>]
+    [<TestCase(5.08<PB>, 40640.0)>]
+    [<TestCase(7.89<PB>, 63120.0)>]
+    let ``Convert known Petabytes to Terabits`` (input, expectation) = 
+        PB.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Tebibits and back`` () =
+        let property value =
+            let convertTo = PB.toTebibits (PB.create value)
+            let convertBack = Tib.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<PB>, 87311.4913702)>]
+    [<TestCase(0.7<PB>, 5093.170329928)>]
+    [<TestCase(55.55<PB>, 404179.4454679)>]
+    let ``Convert known Petabytes to Tebibits`` (input, expectation) = 
+        PB.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Petabits and back`` () =
+        let property value =
+            let convertTo = PB.toPetabits (PB.create value)
+            let convertBack = Pb.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.7<PB>, 5.6)>]
+    [<TestCase(333.0<PB>, 2664.0)>]
+    [<TestCase(98.76<PB>, 790.08)>]
+    let ``Convert known Petabytes to Petabits`` (input, expectation) = 
+        PB.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Pebibits and back`` () =
+        let property value =
+            let convertTo = PB.toPebibits (PB.create value)
+            let convertBack = Pib.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(98.76<PB>, 701.7320058367)>]
+    [<TestCase(812.5<PB>, 5773.159728051)>]
+    [<TestCase(17.0<PB>, 120.7922650792)>]
+    let ``Convert known Petabytes to Pebibits`` (input, expectation) = 
+        PB.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Bytes and back`` () =
+        let property value =
+            let convertTo = PB.toBytes (PB.create value)
+            let convertBack = B.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.999e-10<PB>, 199900.0)>]
+    [<TestCase(7.0e-10<PB>, 700000.0)>]
+    [<TestCase(3.3e-10<PB>, 330000.0)>]
+    let ``Convert known Petabytes to Bytes`` (input, expectation) = 
+        PB.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Kilobytes and back`` () =
+        let property value =
+            let convertTo = PB.toKilobytes (PB.create value)
+            let convertBack = KB.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.125e-7<PB>, 812500.0)>]
+    [<TestCase(6.4e-7<PB>, 640000.0)>]
+    [<TestCase(3.33e-7<PB>, 333000.0)>]
+    let ``Convert known Petabytes to Kilobytes`` (input, expectation) = 
+        PB.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Kibibytes and back`` () =
+        let property value =
+            let convertTo = PB.toKibibytes (PB.create value)
+            let convertBack = KiB.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89e-7<PB>, 770507.8125)>]
+    [<TestCase(1.999e-7<PB>, 195214.84375)>]
+    [<TestCase(8.125e-7<PB>, 793457.03125)>]
+    let ``Convert known Petabytes to Kibibytes`` (input, expectation) = 
+        PB.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Megabytes and back`` () =
+        let property value =
+            let convertTo = PB.toMegabytes (PB.create value)
+            let convertBack = MB.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0001999<PB>, 199900.0)>]
+    [<TestCase(0.000333<PB>, 333000.0)>]
+    [<TestCase(0.0008125<PB>, 812500.0)>]
+    let ``Convert known Petabytes to Megabytes`` (input, expectation) = 
+        PB.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Mebibytes and back`` () =
+        let property value =
+            let convertTo = PB.toMebibytes (PB.create value)
+            let convertBack = MiB.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00045<PB>, 429153.4423828)>]
+    [<TestCase(0.000366<PB>, 349044.7998047)>]
+    [<TestCase(0.00033<PB>, 314712.5244141)>]
+    let ``Convert known Petabytes to Mebibytes`` (input, expectation) = 
+        PB.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Gigabytes and back`` () =
+        let property value =
+            let convertTo = PB.toGigabytes (PB.create value)
+            let convertBack = GB.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.11<PB>, 110000.0)>]
+    [<TestCase(0.789<PB>, 789000.0)>]
+    [<TestCase(0.366<PB>, 366000.0)>]
+    let ``Convert known Petabytes to Gigabytes`` (input, expectation) = 
+        PB.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Gibibytes and back`` () =
+        let property value =
+            let convertTo = PB.toGibibytes (PB.create value)
+            let convertBack = GiB.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.366<PB>, 340864.0623093)>]
+    [<TestCase(0.8125<PB>, 756699.5918751)>]
+    [<TestCase(0.909<PB>, 846572.2203255)>]
+    let ``Convert known Petabytes to Gibibytes`` (input, expectation) = 
+        PB.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Terabytes and back`` () =
+        let property value =
+            let convertTo = PB.toTerabytes (PB.create value)
+            let convertBack = TB.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<PB>, 2500.0)>]
+    [<TestCase(8.1<PB>, 8100.0)>]
+    [<TestCase(90.9<PB>, 90900.0)>]
+    let ``Convert known Petabytes to Terabytes`` (input, expectation) = 
+        PB.toTerabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Tebibytes and back`` () =
+        let property value =
+            let convertTo = PB.toTebibytes (PB.create value)
+            let convertBack = TiB.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(98.76<PB>, 89821.69674709)>]
+    [<TestCase(4.5<PB>, 4092.726157978)>]
+    [<TestCase(1.1<PB>, 1000.44417195)>]
+    let ``Convert known Petabytes to Tebibytes`` (input, expectation) = 
+        PB.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Petabytes to Pebibytes and back`` () =
+        let property value =
+            let convertTo = PB.toPebibytes (PB.create value)
+            let convertBack = PiB.toPetabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<PB>, 295.7634137601)>]
+    [<TestCase(5.08<PB>, 4.511946372077)>]
+    [<TestCase(55.55<PB>, 49.33831121434)>]
+    let ``Convert known Petabytes to Pebibytes`` (input, expectation) = 
+        PB.toPebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Bits and back`` () =
+        let property value =
+            let convertTo = Tib.toBits (Tib.create value)
+            let convertBack = b.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0917687439132351<Tib>, 100900800999.0)>]
+    [<TestCase(0.00001<Tib>, 10995116.28)>]
+    [<TestCase(0.455293685081415<Tib>, 500600700800.0)>]
+    let ``Convert known Tebibits to Bits`` (input, expectation) = 
+        Tib.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Kilobits and back`` () =
+        let property value =
+            let convertTo = Tib.toKilobits (Tib.create value)
+            let convertBack = kb.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0006<Tib>, 659706.977)>]
+    [<TestCase(0.000333<Tib>, 366137.3720494)>]
+    [<TestCase(0.0001999<Tib>, 219792.3743924)>]
+    let ``Convert known Tebibits to Kilobits`` (input, expectation) = 
+        Tib.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Kibibits and back`` () =
+        let property value =
+            let convertTo = Tib.toKibibits (Tib.create value)
+            let convertBack = Kib.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00123<Tib>, 1320702.444)>]
+    [<TestCase(0.0006<Tib>, 644245.094)>]
+    [<TestCase(0.00012<Tib>, 128849.01888)>]
+    let ``Convert known Tebibits to Kibibits`` (input, expectation) = 
+        Tib.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Megabits and back`` () =
+        let property value =
+            let convertTo = Tib.toMegabits (Tib.create value)
+            let convertBack = Mb.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.07<Tib>, 76965.81)>]
+    [<TestCase(0.0023<Tib>, 2528.87674)>]
+    [<TestCase(0.1234<Tib>, 135679.7348676)>]
+    let ``Convert known Tebibits to Megabits`` (input, expectation) = 
+        Tib.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Mebibits and back`` () =
+        let property value =
+            let convertTo = Tib.toMebibits (Tib.create value)
+            let convertBack = Mib.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.09<Tib>, 94371.84)>]
+    [<TestCase(0.333<Tib>, 349175.808)>]
+    [<TestCase(0.909<Tib>, 953155.584)>]
+    let ``Convert known Tebibits to Mebibits`` (input, expectation) = 
+        Tib.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Gigabits and back`` () =
+        let property value =
+            let convertTo = Tib.toGigabits (Tib.create value)
+            let convertBack = Gb.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.3<Tib>, 329.853)>]
+    [<TestCase(0.01<Tib>, 10.99512)>]
+    [<TestCase(2.3<Tib>, 2528.88)>]
+    let ``Convert known Tebibits to Gigabits`` (input, expectation) = 
+        Tib.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Gibibits and back`` () =
+        let property value =
+            let convertTo = Tib.toGibibits (Tib.create value)
+            let convertBack = Gib.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.6<Tib>, 5734.4)>]
+    [<TestCase(0.8<Tib>, 819.2)>]
+    [<TestCase(12.4<Tib>, 12697.6)>]
+    let ``Convert known Tebibits to Gibibits`` (input, expectation) = 
+        Tib.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Terabits and back`` () =
+        let property value =
+            let convertTo = Tib.toTerabits (Tib.create value)
+            let convertBack = Tb.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(23.0<Tib>, 25.2888)>]
+    [<TestCase(1.9<Tib>, 2.08907)>]
+    [<TestCase(2090.8<Tib>, 2298.85891)>]
+    let ``Convert known Tebibits to Terabits`` (input, expectation) = 
+        Tib.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Petabits and back`` () =
+        let property value =
+            let convertTo = Tib.toPetabits (Tib.create value)
+            let convertBack = Pb.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6700.0<Tib>, 7.366728)>]
+    [<TestCase(1234.5<Tib>, 1.3573471)>]
+    [<TestCase(900.900<Tib>, 0.99055003)>]
+    let ``Convert known Tebibits to Petabits`` (input, expectation) = 
+        Tib.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Pebibits and back`` () =
+        let property value =
+            let convertTo = Tib.toPebibits (Tib.create value)
+            let convertBack = Pib.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(100.0<Tib>, 0.0976563)>]
+    [<TestCase(2048.0<Tib>, 2.0)>]
+    [<TestCase(199.3<Tib>, 0.19462891)>]
+    let ``Convert known Tebibits to Pebibits`` (input, expectation) = 
+        Tib.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Bytes and back`` () =
+        let property value =
+            let convertTo = Tib.toBytes (Tib.create value)
+            let convertBack = B.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0000011<Tib>, 151182.8488192)>]
+    [<TestCase(9.09e-7<Tib>, 124932.008706)>]
+    [<TestCase(0.0000025<Tib>, 343597.38368)>]
+    let ``Convert known Tebibits to Bytes`` (input, expectation) = 
+        Tib.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Kilobytes and back`` () =
+        let property value =
+            let convertTo = Tib.toKilobytes (Tib.create value)
+            let convertBack = KB.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.001<Tib>, 137438.95)>]
+    [<TestCase(0.0078<Tib>, 1072023.84)>]
+    [<TestCase(0.00988<Tib>, 1357896.86)>]
+    let ``Convert known Tebibits to Kilobytes`` (input, expectation) = 
+        Tib.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Kibibytes and back`` () =
+        let property value =
+            let convertTo = Tib.toKibibytes (Tib.create value)
+            let convertBack = KiB.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.001234<Tib>, 165624.676352)>]
+    [<TestCase(0.00366<Tib>, 491236.88448)>]
+    [<TestCase(0.0011<Tib>, 147639.5008)>]
+    let ``Convert known Tebibits to Kibibytes`` (input, expectation) = 
+        Tib.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Megabytes and back`` () =
+        let property value =
+            let convertTo = Tib.toMegabytes (Tib.create value)
+            let convertBack = MB.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234<Tib>, 169599.6685844)>]
+    [<TestCase(0.81<Tib>, 111325.5523123)>]
+    [<TestCase(6.7<Tib>, 920840.9882624)>]
+    let ``Convert known Tebibits to Megabytes`` (input, expectation) = 
+        Tib.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Mebibytes and back`` () =
+        let property value =
+            let convertTo = Tib.toMebibytes (Tib.create value)
+            let convertBack = MiB.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.08<Tib>, 10485.76)>]
+    [<TestCase(0.0002<Tib>, 26.2144)>]
+    [<TestCase(2.5<Tib>, 327680.0)>]
+    let ``Convert known Tebibits to Mebibytes`` (input, expectation) = 
+        Tib.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Gigabytes and back`` () =
+        let property value =
+            let convertTo = Tib.toGigabytes (Tib.create value)
+            let convertBack = GB.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0002<Tib>, 0.0274877907)>]
+    [<TestCase(3.4<Tib>, 467.292)>]
+    [<TestCase(1.9<Tib>, 261.134)>]
+    let ``Convert known Tebibits to Gigabytes`` (input, expectation) = 
+        Tib.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Gibibytes and back`` () =
+        let property value =
+            let convertTo = Tib.toGibibytes (Tib.create value)
+            let convertBack = GiB.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<Tib>, 1536.0)>]
+    [<TestCase(900.1<Tib>, 115212.8)>]
+    [<TestCase(78.3<Tib>, 10022.4)>]
+    let ``Convert known Tebibits to Gibibytes`` (input, expectation) = 
+        Tib.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Terabytes and back`` () =
+        let property value =
+            let convertTo = Tib.toTerabytes (Tib.create value)
+            let convertBack = TB.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(78.3<Tib>, 10.76147)>]
+    [<TestCase(7.1<Tib>, 0.975817)>]
+    [<TestCase(12.9<Tib>, 1.772962)>]
+    let ``Convert known Tebibits to Terabytes`` (input, expectation) = 
+        Tib.toTerabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Tebibytes and back`` () =
+        let property value =
+            let convertTo = Tib.toTebibytes (Tib.create value)
+            let convertBack = TiB.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(233.0<Tib>, 29.125)>]
+    [<TestCase(9.1<Tib>, 1.1375)>]
+    [<TestCase(17.92<Tib>, 2.24)>]
+    let ``Convert known Tebibits to Tebibytes`` (input, expectation) = 
+        Tib.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Petabytes and back`` () =
+        let property value =
+            let convertTo = Tib.toPetabytes (Tib.create value)
+            let convertBack = PB.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(178.0<Tib>, 0.0244641)>]
+    [<TestCase(100.8<Tib>, 0.013853847)>]
+    [<TestCase(90000.7<Tib>, 12.36960202)>]
+    let ``Convert known Tebibits to Petabytes`` (input, expectation) = 
+        Tib.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibits to Pebibytes and back`` () =
+        let property value =
+            let convertTo = Tib.toPebibytes (Tib.create value)
+            let convertBack = PiB.toTebibits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(900.1<Tib>, 0.10987549)>]
+    [<TestCase(56000.0<Tib>, 6.8359375)>]
+    [<TestCase(1234.56<Tib>, 0.150703125)>]
+    let ``Convert known Tebibits to Pebibytes`` (input, expectation) = 
+        Tib.toPebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Bits and back`` () =
+        let property value =
+            let convertTo = TiB.toBits (TiB.create value)
+            let convertBack = b.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89e-8<TiB>, 694011.7394522)>]
+    [<TestCase(7.0e-8<TiB>, 615726.5115546)>]
+    [<TestCase(5.08e-8<TiB>, 446841.5255282)>]
+    let ``Convert known Tebibytes to Bits`` (input, expectation) = 
+        TiB.toBits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Kilobits and back`` () =
+        let property value =
+            let convertTo = TiB.toKilobits (TiB.create value)
+            let convertBack = kb.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00001234<TiB>, 108543.787894)>]
+    [<TestCase(0.000012<TiB>, 105553.1162665)>]
+    [<TestCase(0.0000713<TiB>, 627161.4324834)>]
+    let ``Convert known Tebibytes to Kilobits`` (input, expectation) = 
+        TiB.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Kibibits and back`` () =
+        let property value =
+            let convertTo = TiB.toKibibits (TiB.create value)
+            let convertBack = Kib.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.000012<TiB>, 103079.215104)>]
+    [<TestCase(0.00001234<TiB>, 105999.7928653)>]
+    [<TestCase(0.0000333<TiB>, 286044.8219136)>]
+    let ``Convert known Tebibytes to Kibibits`` (input, expectation) = 
+        TiB.toKibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Megabits and back`` () =
+        let property value =
+            let convertTo = TiB.toMegabits (TiB.create value)
+            let convertBack = Mb.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.045<TiB>, 395824.1859994)>]
+    [<TestCase(0.07<TiB>, 615726.5115546)>]
+    [<TestCase(0.081<TiB>, 712483.5347988)>]
+    let ``Convert known Tebibytes to Megabits`` (input, expectation) = 
+        TiB.toMegabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Mebibits and back`` () =
+        let property value =
+            let convertTo = TiB.toMebibits (TiB.create value)
+            let convertBack = Mib.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0909<TiB>, 762524.4672)>]
+    [<TestCase(0.01234<TiB>, 103515.42272)>]
+    [<TestCase(0.0789<TiB>, 661861.1712)>]
+    let ``Convert known Tebibytes to Mebibits`` (input, expectation) = 
+        TiB.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Gigabits and back`` () =
+        let property value =
+            let convertTo = TiB.toGigabits (TiB.create value)
+            let convertBack = Gb.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<TiB>, 39582.41859994)>]
+    [<TestCase(71.3<TiB>, 627161.4324834)>]
+    [<TestCase(55.55<TiB>, 488622.9673837)>]
+    let ``Convert known Tebibytes to Gigabits`` (input, expectation) = 
+        TiB.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Gibibits and back`` () =
+        let property value =
+            let convertTo = TiB.toGibibits (TiB.create value)
+            let convertBack = Gib.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55.55<TiB>, 455065.6)>]
+    [<TestCase(81.25<TiB>, 665600.0)>]
+    [<TestCase(0.7<TiB>, 5734.4)>]
+    let ``Convert known Tebibytes to Gibibits`` (input, expectation) = 
+        TiB.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Terabits and back`` () =
+        let property value =
+            let convertTo = TiB.toTerabits (TiB.create value)
+            let convertBack = Tb.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.7<TiB>, 6.157265115546)>]
+    [<TestCase(98.76<TiB>, 868.7021468733)>]
+    [<TestCase(12.0<TiB>, 105.5531162665)>]
+    let ``Convert known Tebibytes to Terabits`` (input, expectation) = 
+        TiB.toTerabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Tebibits and back`` () =
+        let property value =
+            let convertTo = TiB.toTebibits (TiB.create value)
+            let convertBack = Tib.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(333.0<TiB>, 2664.0)>]
+    [<TestCase(5.08<TiB>, 40.64)>]
+    [<TestCase(6.7<TiB>, 53.6)>]
+    let ``Convert known Tebibytes to Tebibits`` (input, expectation) = 
+        TiB.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Petabits and back`` () =
+        let property value =
+            let convertTo = TiB.toPetabits (TiB.create value)
+            let convertBack = Pb.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(987.6<TiB>, 8.687021468733)>]
+    [<TestCase(713.0<TiB>, 6.271614324834)>]
+    [<TestCase(199.9<TiB>, 1.758338995139)>]
+    let ``Convert known Tebibytes to Petabits`` (input, expectation) = 
+        TiB.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Pebibits and back`` () =
+        let property value =
+            let convertTo = TiB.toPebibits (TiB.create value)
+            let convertBack = Pib.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(670.0<TiB>, 5.234375)>]
+    [<TestCase(1234.0<TiB>, 9.640625)>]
+    [<TestCase(250.0<TiB>, 1.953125)>]
+    let ``Convert known Tebibytes to Pebibits`` (input, expectation) = 
+        TiB.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Bytes and back`` () =
+        let property value =
+            let convertTo = TiB.toBytes (TiB.create value)
+            let convertBack = B.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e-7<TiB>, 274877.906944)>]
+    [<TestCase(7.0e-7<TiB>, 769658.1394432)>]
+    [<TestCase(9.09e-7<TiB>, 999456.0696484)>]
+    let ``Convert known Tebibytes to Bytes`` (input, expectation) = 
+        TiB.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Kilobytes and back`` () =
+        let property value =
+            let convertTo = TiB.toKilobytes (TiB.create value)
+            let convertBack = KB.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.000909<TiB>, 999456.0696484)>]
+    [<TestCase(0.00015<TiB>, 164926.7441664)>]
+    [<TestCase(0.000713<TiB>, 783951.7906043)>]
+    let ``Convert known Tebibytes to Kilobytes`` (input, expectation) = 
+        TiB.toKilobytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Kibibytes and back`` () =
+        let property value =
+            let convertTo = TiB.toKibibytes (TiB.create value)
+            let convertBack = KiB.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00012<TiB>, 128849.01888)>]
+    [<TestCase(0.0001234<TiB>, 132499.7410816)>]
+    [<TestCase(0.00067<TiB>, 719407.02208)>]
+    let ``Convert known Tebibytes to Kibibytes`` (input, expectation) = 
+        TiB.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Megabytes and back`` () =
+        let property value =
+            let convertTo = TiB.toMegabytes (TiB.create value)
+            let convertBack = MB.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.366<TiB>, 402421.255766)>]
+    [<TestCase(0.67<TiB>, 736672.7906099)>]
+    [<TestCase(0.25<TiB>, 274877.906944)>]
+    let ``Convert known Tebibytes to Megabytes`` (input, expectation) = 
+        TiB.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Mebibytes and back`` () =
+        let property value =
+            let convertTo = TiB.toMebibytes (TiB.create value)
+            let convertBack = MiB.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.7<TiB>, 734003.2)>]
+    [<TestCase(0.25<TiB>, 262144.0)>]
+    [<TestCase(0.909<TiB>, 953155.584)>]
+    let ``Convert known Tebibytes to Mebibytes`` (input, expectation) = 
+        TiB.toMebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Gigabytes and back`` () =
+        let property value =
+            let convertTo = TiB.toGigabytes (TiB.create value)
+            let convertBack = GB.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55.55<TiB>, 61077.87092296)>]
+    [<TestCase(812.5<TiB>, 893353.197568)>]
+    [<TestCase(333.0<TiB>, 366137.3720494)>]
+    let ``Convert known Tebibytes to Gigabytes`` (input, expectation) = 
+        TiB.toGigabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Gibibytes and back`` () =
+        let property value =
+            let convertTo = TiB.toGibibytes (TiB.create value)
+            let convertBack = GiB.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<TiB>, 73011.2)>]
+    [<TestCase(7.89<TiB>, 8079.36)>]
+    [<TestCase(123.4<TiB>, 126361.6)>]
+    let ``Convert known Tebibytes to Gibibytes`` (input, expectation) = 
+        TiB.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Terabytes and back`` () =
+        let property value =
+            let convertTo = TiB.toTerabytes (TiB.create value)
+            let convertBack = TB.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(42.195<TiB>, 46.39389313401)>]
+    [<TestCase(6.7<TiB>, 7.366727906099)>]
+    [<TestCase(17.0<TiB>, 18.69169767219)>]
+    let ``Convert known Tebibytes to Terabytes`` (input, expectation) = 
+        TiB.toTerabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Petabytes and back`` () =
+        let property value =
+            let convertTo = TiB.toPetabytes (TiB.create value)
+            let convertBack = PB.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6700.0<TiB>, 7.366727906099)>]
+    [<TestCase(3660.0<TiB>, 4.02421255766)>]
+    [<TestCase(7890.0<TiB>, 8.675146743153)>]
+    let ``Convert known Tebibytes to Petabytes`` (input, expectation) = 
+        TiB.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Tebibytes to Pebibytes and back`` () =
+        let property value =
+            let convertTo = TiB.toPebibytes (TiB.create value)
+            let convertBack = PiB.toTebibytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9090.0<TiB>, 8.876953125)>]
+    [<TestCase(7130.0<TiB>, 6.962890625)>]
+    [<TestCase(1100.0<TiB>, 1.07421875)>]
+    let ``Convert known Tebibytes to Pebibytes`` (input, expectation) = 
+        TiB.toPebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1658,7 +7599,7 @@ module DataStorageTests =
     let ``From Terabits to Kilobits and back`` () =
         let property value =
             let convertTo = Tb.toKilobits (Tb.create value)
-            let convertBack = k.toTerabits convertTo
+            let convertBack = kb.toTerabits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -1670,6 +7611,24 @@ module DataStorageTests =
     [<TestCase(0.00009<Tb>, 90000.0)>]
     let ``Convert known Terabits to Kilobits`` (input, expectation) = 
         Tb.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabits to Kibibits and back`` () =
+        let property value =
+            let convertTo = Tb.toKibibits (Tb.create value)
+            let convertBack = Kib.toTerabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0009<Tb>, 878906.25)>]
+    [<TestCase(6.1e-6<Tb>, 5957.031)>]
+    [<TestCase(12.0e-9<Tb>, 11.71875)>]
+    let ``Convert known Terabits to Kibibits`` (input, expectation) = 
+        Tb.toKibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1691,6 +7650,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Terabits to Mebibits and back`` () =
+        let property value =
+            let convertTo = Tb.toMebibits (Tb.create value)
+            let convertBack = Mib.toTerabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.6e-3<Tb>, 4386.9)>]
+    [<TestCase(0.00123<Tb>, 1173.0194092)>]
+    [<TestCase(0.1234<Tb>, 117683.4106445)>]
+    let ``Convert known Terabits to Mebibits`` (input, expectation) = 
+        Tb.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Terabits to Gigabits and back`` () =
         let property value =
             let convertTo = Tb.toGigabits (Tb.create value)
@@ -1706,6 +7683,96 @@ module DataStorageTests =
     [<TestCase(8.19<Tb>, 8190.0)>]
     let ``Convert known Terabits to Gigabits`` (input, expectation) = 
         Tb.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabits to Gibibits and back`` () =
+        let property value =
+            let convertTo = Tb.toGibibits (Tb.create value)
+            let convertBack = Gib.toTerabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812.5<Tb>, 756699.5918751)>]
+    [<TestCase(333.0<Tb>, 310130.417347)>]
+    [<TestCase(123.4<Tb>, 114925.2057076)>]
+    let ``Convert known Terabits to Gibibits`` (input, expectation) = 
+        Tb.toGibibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabits to Tebibits and back`` () =
+        let property value =
+            let convertTo = Tb.toTebibits (Tb.create value)
+            let convertBack = Tib.toTerabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1<Tb>, 7.366907084361)>]
+    [<TestCase(36.6<Tb>, 33.28750608489)>]
+    [<TestCase(150.0<Tb>, 136.4242052659)>]
+    let ``Convert known Terabits to Tebibits`` (input, expectation) = 
+        Tb.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabits to Petabits and back`` () =
+        let property value =
+            let convertTo = Tb.toPetabits (Tb.create value)
+            let convertBack = Pb.toTerabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5080.0<Tb>, 5.08)>]
+    [<TestCase(7130.0<Tb>, 7.13)>]
+    [<TestCase(3660.0<Tb>, 3.66)>]
+    let ``Convert known Terabits to Petabits`` (input, expectation) = 
+        Tb.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabits to Pebibits and back`` () =
+        let property value =
+            let convertTo = Tb.toPebibits (Tb.create value)
+            let convertBack = Pib.toTerabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7130.0<Tb>, 6.332712132462)>]
+    [<TestCase(3660.0<Tb>, 3.250733016102)>]
+    [<TestCase(1200.0<Tb>, 1.06581410364)>]
+    let ``Convert known Terabits to Pebibits`` (input, expectation) = 
+        Tb.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabits to Bytes and back`` () =
+        let property value =
+            let convertTo = Tb.toBytes (Tb.create value)
+            let convertBack = B.toTerabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.000005555<Tb>, 694375.0)>]
+    [<TestCase(0.00000333<Tb>, 416250.0)>]
+    [<TestCase(0.0000045<Tb>, 562500.0)>]
+    let ``Convert known Terabits to Bytes`` (input, expectation) = 
+        Tb.toBytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1727,6 +7794,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Terabits to Kibibytes and back`` () =
+        let property value =
+            let convertTo = Tb.toKibibytes (Tb.create value)
+            let convertBack = KiB.toTerabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.001234<Tb>, 150634.765625)>]
+    [<TestCase(0.0042195<Tb>, 515075.6835938)>]
+    [<TestCase(0.0017<Tb>, 207519.53125)>]
+    let ``Convert known Terabits to Kibibytes`` (input, expectation) = 
+        Tb.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Terabits to Megabytes and back`` () =
         let property value =
             let convertTo = Tb.toMegabytes (Tb.create value)
@@ -1742,6 +7827,24 @@ module DataStorageTests =
     [<TestCase(0.007<Tb>, 875.0)>]
     let ``Convert known Terabits to Megabytes`` (input, expectation) = 
         Tb.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabits to Mebibytes and back`` () =
+        let property value =
+            let convertTo = Tb.toMebibytes (Tb.create value)
+            let convertBack = MiB.toTerabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.9876<Tb>, 117731.0943604)>]
+    [<TestCase(3.33<Tb>, 396966.9342041)>]
+    [<TestCase(1.999<Tb>, 238299.369812)>]
+    let ``Convert known Terabits to Mebibytes`` (input, expectation) = 
+        Tb.toMebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1763,6 +7866,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Terabits to Gibibytes and back`` () =
+        let property value =
+            let convertTo = Tb.toGibibytes (Tb.create value)
+            let convertBack = GiB.toTerabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<Tb>, 779.9826562405)>]
+    [<TestCase(19.99<Tb>, 2327.14228332)>]
+    [<TestCase(90.9<Tb>, 10582.15275407)>]
+    let ``Convert known Terabits to Gibibytes`` (input, expectation) = 
+        Tb.toGibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Terabits to Terabytes and back`` () =
         let property value =
             let convertTo = Tb.toTerabytes (Tb.create value)
@@ -1781,39 +7902,57 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Terabits to Kibibits and back`` () =
+    let ``From Terabits to Tebibytes and back`` () =
         let property value =
-            let convertTo = Tb.toKibibits (Tb.create value)
-            let convertBack = kibibit.toTerabits convertTo
+            let convertTo = Tb.toTebibytes (Tb.create value)
+            let convertBack = TiB.toTerabits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.0009<Tb>, 878906.25)>]
-    [<TestCase(6.1e-6<Tb>, 5957.031)>]
-    [<TestCase(12e-9<Tb>, 11.71875)>]
-    let ``Convert known Terabits to Kibibits`` (input, expectation) = 
-        Tb.toKibibits input
+    [<TestCase(50.8<Tb>, 5.775291356258)>]
+    [<TestCase(42.195<Tb>, 4.797016117664)>]
+    [<TestCase(36.6<Tb>, 4.160938260611)>]
+    let ``Convert known Terabits to Tebibytes`` (input, expectation) = 
+        Tb.toTebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Terabits to Mebibits and back`` () =
+    let ``From Terabits to Petabytes and back`` () =
         let property value =
-            let convertTo = Tb.toMebibits (Tb.create value)
-            let convertBack = mebibit.toTerabits convertTo
+            let convertTo = Tb.toPetabytes (Tb.create value)
+            let convertBack = PB.toTerabits convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.9<Tb>, 858306.59999)>]
-    [<TestCase(4.6e-3<Tb>, 4386.9)>]
-    [<TestCase(0.00123<Tb>, 1173.0194092)>]
-    let ``Convert known Terabits to Mebibits`` (input, expectation) = 
-        Tb.toMebibits input
+    [<TestCase(78900.0<Tb>, 9.8625)>]
+    [<TestCase(9876.0<Tb>, 1.2345)>]
+    [<TestCase(25000.0<Tb>, 3.125)>]
+    let ``Convert known Terabits to Petabytes`` (input, expectation) = 
+        Tb.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabits to Pebibytes and back`` () =
+        let property value =
+            let convertTo = Tb.toPebibytes (Tb.create value)
+            let convertBack = PiB.toTerabits convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12340.0<Tb>, 1.370015212387)>]
+    [<TestCase(64000.0<Tb>, 7.105427357601)>]
+    [<TestCase(81250.0<Tb>, 9.020562075079)>]
+    let ``Convert known Terabits to Pebibytes`` (input, expectation) = 
+        Tb.toPebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1838,7 +7977,7 @@ module DataStorageTests =
     let ``From Terabytes to Kilobits and back`` () =
         let property value =
             let convertTo = TB.toKilobits (TB.create value)
-            let convertBack = k.toTerabytes convertTo
+            let convertBack = kb.toTerabytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
@@ -1850,6 +7989,24 @@ module DataStorageTests =
     [<TestCase(6.1e-5<TB>, 488000.0)>]
     let ``Convert known Terabytes to Kilobits`` (input, expectation) = 
         TB.toKilobits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabytes to Kibibits and back`` () =
+        let property value =
+            let convertTo = TB.toKibibits (TB.create value)
+            let convertBack = Kib.toTerabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0009<TB>, 7031250.0)>]
+    [<TestCase(1.23e-5<TB>, 96093.75)>]
+    [<TestCase(0.0001<TB>, 781250.0)>]
+    let ``Convert known Terabytes to Kibibits`` (input, expectation) = 
+        TB.toKibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1871,6 +8028,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Terabytes to Mebibits and back`` () =
+        let property value =
+            let convertTo = TB.toMebibits (TB.create value)
+            let convertBack = Mib.toTerabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.008<TB>, 61035.156)>]
+    [<TestCase(2.0<TB>, 15258789.0625)>]
+    [<TestCase(0.067<TB>, 511169.4335938)>]
+    let ``Convert known Terabytes to Mebibits`` (input, expectation) = 
+        TB.toMebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Terabytes to Gigabits and back`` () =
         let property value =
             let convertTo = TB.toGigabits (TB.create value)
@@ -1882,10 +8057,28 @@ module DataStorageTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(0.008<TB>, 64.0)>]
-    [<TestCase(3e-7<TB>, 0.0024)>]
+    [<TestCase(3.0e-7<TB>, 0.0024)>]
     [<TestCase(0.00023<TB>, 1.84)>]
     let ``Convert known Terabytes to Gigabits`` (input, expectation) = 
         TB.toGigabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabytes to Gibibits and back`` () =
+        let property value =
+            let convertTo = TB.toGibibits (TB.create value)
+            let convertBack = Gib.toTerabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3<TB>, 24586.91596985)>]
+    [<TestCase(12.0<TB>, 89406.96716309)>]
+    [<TestCase(2.5<TB>, 18626.45149231)>]
+    let ``Convert known Terabytes to Gibibits`` (input, expectation) = 
+        TB.toGibibits input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1907,6 +8100,78 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Terabytes to Tebibits and back`` () =
+        let property value =
+            let convertTo = TB.toTebibits (TB.create value)
+            let convertBack = Tib.toTerabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4.5<TB>, 32.74180926383)>]
+    [<TestCase(3.3<TB>, 24.01066012681)>]
+    [<TestCase(0.7<TB>, 5.093170329928)>]
+    let ``Convert known Terabytes to Tebibits`` (input, expectation) = 
+        TB.toTebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabytes to Petabits and back`` () =
+        let property value =
+            let convertTo = TB.toPetabits (TB.create value)
+            let convertBack = Pb.toTerabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1200.0<TB>, 9.6)>]
+    [<TestCase(812.5<TB>, 6.5)>]
+    [<TestCase(987.6<TB>, 7.9008)>]
+    let ``Convert known Terabytes to Petabits`` (input, expectation) = 
+        TB.toPetabits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabytes to Pebibits and back`` () =
+        let property value =
+            let convertTo = TB.toPebibits (TB.create value)
+            let convertBack = Pib.toTerabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(640.0<TB>, 4.547473508865)>]
+    [<TestCase(1234.0<TB>, 8.76809735928)>]
+    [<TestCase(199.9<TB>, 1.420374928784)>]
+    let ``Convert known Terabytes to Pebibits`` (input, expectation) = 
+        TB.toPebibits input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabytes to Bytes and back`` () =
+        let property value =
+            let convertTo = TB.toBytes (TB.create value)
+            let convertBack = B.toTerabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e-7<TB>, 713000.0)>]
+    [<TestCase(4.5e-7<TB>, 450000.0)>]
+    [<TestCase(2.5e-7<TB>, 250000.0)>]
+    let ``Convert known Terabytes to Bytes`` (input, expectation) = 
+        TB.toBytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Terabytes to Kilobytes and back`` () =
         let property value =
             let convertTo = TB.toKilobytes (TB.create value)
@@ -1925,6 +8190,24 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Terabytes to Kibibytes and back`` () =
+        let property value =
+            let convertTo = TB.toKibibytes (TB.create value)
+            let convertBack = KiB.toTerabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0001999<TB>, 195214.84375)>]
+    [<TestCase(0.0001234<TB>, 120507.8125)>]
+    [<TestCase(0.000789<TB>, 770507.8125)>]
+    let ``Convert known Terabytes to Kibibytes`` (input, expectation) = 
+        TB.toKibibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Terabytes to Megabytes and back`` () =
         let property value =
             let convertTo = TB.toMegabytes (TB.create value)
@@ -1937,9 +8220,27 @@ module DataStorageTests =
 
     [<TestCase(0.009<TB>, 9000.0)>]
     [<TestCase(0.234<TB>, 234000.0)>]
-    [<TestCase(2.0<TB>, 2e+6)>]
+    [<TestCase(2.0<TB>, 2.0e+6)>]
     let ``Convert known Terabytes to Megabytes`` (input, expectation) = 
         TB.toMegabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabytes to Mebibytes and back`` () =
+        let property value =
+            let convertTo = TB.toMebibytes (TB.create value)
+            let convertBack = MiB.toTerabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.25<TB>, 238418.5791016)>]
+    [<TestCase(0.11<TB>, 104904.1748047)>]
+    [<TestCase(0.909<TB>, 866889.9536133)>]
+    let ``Convert known Terabytes to Mebibytes`` (input, expectation) = 
+        TB.toMebibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1961,38 +8262,74 @@ module DataStorageTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Terabytes to Kibibits and back`` () =
+    let ``From Terabytes to Gibibytes and back`` () =
         let property value =
-            let convertTo = TB.toKibibits (TB.create value)
-            let convertBack = kibibit.toTerabytes convertTo
+            let convertTo = TB.toGibibytes (TB.create value)
+            let convertBack = GiB.toTerabytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.0009<TB>, 7031250.0)>]
-    [<TestCase(1.23e-5<TB>, 96093.75)>]
-    [<TestCase(0.0001<TB>, 781250.0)>]
-    let ``Convert known Terabytes to Kibibits`` (input, expectation) = 
-        TB.toKibibits input
+    [<TestCase(123.4<TB>, 114925.2057076)>]
+    [<TestCase(98.76<TB>, 91977.41746902)>]
+    [<TestCase(8.1<TB>, 7543.712854385)>]
+    let ``Convert known Terabytes to Gibibytes`` (input, expectation) = 
+        TB.toGibibytes input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
-    let ``From Terabytes to Mebibits and back`` () =
+    let ``From Terabytes to Tebibytes and back`` () =
         let property value =
-            let convertTo = TB.toMebibits (TB.create value)
-            let convertBack = mebibit.toTerabytes convertTo
+            let convertTo = TB.toTebibytes (TB.create value)
+            let convertBack = TiB.toTerabytes convertTo
 
             convertBack
             |> should (equalWithin 0.01) value
 
         Check.QuickThrowOnFailure (testRange property)
 
-    [<TestCase(0.01<TB>, 76293.95)>]
-    [<TestCase(0.008<TB>, 61035.156)>]
-    [<TestCase(2.0<TB>, 15258789.0625)>]
-    let ``Convert known Terabytes to Mebibits`` (input, expectation) = 
-        TB.toMebibits input
+    [<TestCase(12.0<TB>, 10.91393642128)>]
+    [<TestCase(5.08<TB>, 4.620233085006)>]
+    [<TestCase(7.0<TB>, 6.36646291241)>]
+    let ``Convert known Terabytes to Tebibytes`` (input, expectation) = 
+        TB.toTebibytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabytes to Petabytes and back`` () =
+        let property value =
+            let convertTo = TB.toPetabytes (TB.create value)
+            let convertBack = PB.toTerabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9090.0<TB>, 9.09)>]
+    [<TestCase(2500.0<TB>, 2.5)>]
+    [<TestCase(3660.0<TB>, 3.66)>]
+    let ``Convert known Terabytes to Petabytes`` (input, expectation) = 
+        TB.toPetabytes input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Terabytes to Pebibytes and back`` () =
+        let property value =
+            let convertTo = TB.toPebibytes (TB.create value)
+            let convertBack = PiB.toTerabytes convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4500.0<TB>, 3.996802888651)>]
+    [<TestCase(7130.0<TB>, 6.332712132462)>]
+    [<TestCase(5555.0<TB>, 4.933831121434)>]
+    let ``Convert known Terabytes to Pebibytes`` (input, expectation) = 
+        TB.toPebibytes input
         |> should (equalWithin 0.01) expectation
 

@@ -161,6 +161,42 @@ module LengthTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Centimetres to Micrometres and back`` () =
+        let property value =
+            let convertTo = cm.toMicrometres (cm.create value)
+            let convertBack = micrometre.toCentimetres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(64.0<cm>, 640000.0)>]
+    [<TestCase(12.0<cm>, 120000.0)>]
+    [<TestCase(55.55<cm>, 555500.0)>]
+    let ``Convert known Centimetres to Micrometres`` (input, expectation) = 
+        cm.toMicrometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Centimetres to Nanometres and back`` () =
+        let property value =
+            let convertTo = cm.toNanometres (cm.create value)
+            let convertBack = nanometre.toCentimetres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.011<cm>, 110000.0)>]
+    [<TestCase(0.0789<cm>, 789000.0)>]
+    [<TestCase(0.042195<cm>, 421950.0)>]
+    let ``Convert known Centimetres to Nanometres`` (input, expectation) = 
+        cm.toNanometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Feet to Millimetres and back`` () =
         let property value =
             let convertTo = ft.toMillimetres (ft.create value)
@@ -302,6 +338,42 @@ module LengthTests =
     [<TestCase(1000.0<ft>, 0.164579)>]
     let ``Convert known Feet to Nautical Miles`` (input, expectation) = 
         ft.toNauticalMiles input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Feet to Micrometres and back`` () =
+        let property value =
+            let convertTo = ft.toMicrometres (ft.create value)
+            let convertBack = micrometre.toFeet convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.713<ft>, 217322.4)>]
+    [<TestCase(2.5<ft>, 762000.0)>]
+    [<TestCase(0.42195<ft>, 128610.36)>]
+    let ``Convert known Feet to Micrometres`` (input, expectation) = 
+        ft.toMicrometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Feet to Nanometres and back`` () =
+        let property value =
+            let convertTo = ft.toNanometres (ft.create value)
+            let convertBack = nanometre.toFeet convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.0009876<ft>, 301020.48)>]
+    [<TestCase(0.00067<ft>, 204216.0)>]
+    [<TestCase(0.0005555<ft>, 169316.4)>]
+    let ``Convert known Feet to Nanometres`` (input, expectation) = 
+        ft.toNanometres input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -449,6 +521,42 @@ module LengthTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Inches to Micrometres and back`` () =
+        let property value =
+            let convertTo = inch.toMicrometres (inch.create value)
+            let convertBack = micrometre.toInches convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.09<inch>, 230886.0)>]
+    [<TestCase(4.2195<inch>, 107175.3)>]
+    [<TestCase(17.0<inch>, 431800.0)>]
+    let ``Convert known Inches to Micrometres`` (input, expectation) = 
+        inch.toMicrometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Inches to Nanometres and back`` () =
+        let property value =
+            let convertTo = inch.toNanometres (inch.create value)
+            let convertBack = nanometre.toInches convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00909<inch>, 230886.0)>]
+    [<TestCase(0.0081<inch>, 205740.0)>]
+    [<TestCase(0.0042195<inch>, 107175.3)>]
+    let ``Convert known Inches to Nanometres`` (input, expectation) = 
+        inch.toNanometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Kilometres to Millimetres and back`` () =
         let property value =
             let convertTo = km.toMillimetres (km.create value)
@@ -590,6 +698,42 @@ module LengthTests =
     [<TestCase(99.9<km>, 53.94168)>]
     let ``Convert known Kilometres to Nautical Miles`` (input, expectation) = 
         km.toNauticalMiles input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilometres to Micrometres and back`` () =
+        let property value =
+            let convertTo = km.toMicrometres (km.create value)
+            let convertBack = micrometre.toKilometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00045<km>, 450000.0)>]
+    [<TestCase(0.000909<km>, 909000.0)>]
+    [<TestCase(0.0008125<km>, 812500.0)>]
+    let ``Convert known Kilometres to Micrometres`` (input, expectation) = 
+        km.toMicrometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilometres to Nanometres and back`` () =
+        let property value =
+            let convertTo = km.toNanometres (km.create value)
+            let convertBack = nanometre.toKilometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1e-7<km>, 110000.0)>]
+    [<TestCase(3.3e-7<km>, 330000.0)>]
+    [<TestCase(3.66e-7<km>, 366000.0)>]
+    let ``Convert known Kilometres to Nanometres`` (input, expectation) = 
+        km.toNanometres input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -737,6 +881,222 @@ module LengthTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Metres to Micrometres and back`` () =
+        let property value =
+            let convertTo = m.toMicrometres (m.create value)
+            let convertBack = micrometre.toMetres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.64<m>, 640000.0)>]
+    [<TestCase(0.5555<m>, 555500.0)>]
+    [<TestCase(0.909<m>, 909000.0)>]
+    let ``Convert known Metres to Micrometres`` (input, expectation) = 
+        m.toMicrometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Metres to Nanometres and back`` () =
+        let property value =
+            let convertTo = m.toNanometres (m.create value)
+            let convertBack = nanometre.toMetres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00017<m>, 170000.0)>]
+    [<TestCase(0.00033<m>, 330000.0)>]
+    [<TestCase(0.00015<m>, 150000.0)>]
+    let ``Convert known Metres to Nanometres`` (input, expectation) = 
+        m.toNanometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Micrometres to Millimetres and back`` () =
+        let property value =
+            let convertTo = micrometre.toMillimetres (micrometre.create value)
+            let convertBack = mm.toMicrometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1200.0<micrometre>, 1.2)>]
+    [<TestCase(1100.0<micrometre>, 1.1)>]
+    [<TestCase(4500.0<micrometre>, 4.5)>]
+    let ``Convert known Micrometres to Millimetres`` (input, expectation) = 
+        micrometre.toMillimetres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Micrometres to Centimetres and back`` () =
+        let property value =
+            let convertTo = micrometre.toCentimetres (micrometre.create value)
+            let convertBack = cm.toMicrometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(70000.0<micrometre>, 7.0)>]
+    [<TestCase(12000.0<micrometre>, 1.2)>]
+    [<TestCase(98760.0<micrometre>, 9.876)>]
+    let ``Convert known Micrometres to Centimetres`` (input, expectation) = 
+        micrometre.toCentimetres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Micrometres to Metres and back`` () =
+        let property value =
+            let convertTo = micrometre.toMetres (micrometre.create value)
+            let convertBack = m.toMicrometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0e+6<micrometre>, 7.0)>]
+    [<TestCase(1.234e+6<micrometre>, 1.234)>]
+    [<TestCase(6.7e+6<micrometre>, 6.7)>]
+    let ``Convert known Micrometres to Metres`` (input, expectation) = 
+        micrometre.toMetres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Micrometres to Kilometres and back`` () =
+        let property value =
+            let convertTo = micrometre.toKilometres (micrometre.create value)
+            let convertBack = km.toMicrometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.09e+9<micrometre>, 9.09)>]
+    [<TestCase(7.89e+9<micrometre>, 7.89)>]
+    [<TestCase(7.13e+9<micrometre>, 7.13)>]
+    let ``Convert known Micrometres to Kilometres`` (input, expectation) = 
+        micrometre.toKilometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Micrometres to Inches and back`` () =
+        let property value =
+            let convertTo = micrometre.toInches (micrometre.create value)
+            let convertBack = inch.toMicrometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(55550.0<micrometre>, 2.187007874016)>]
+    [<TestCase(170000.0<micrometre>, 6.692913385827)>]
+    [<TestCase(36600.0<micrometre>, 1.44094488189)>]
+    let ``Convert known Micrometres to Inches`` (input, expectation) = 
+        micrometre.toInches input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Micrometres to Feet and back`` () =
+        let property value =
+            let convertTo = micrometre.toFeet (micrometre.create value)
+            let convertBack = ft.toMicrometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(421950.0<micrometre>, 1.384350393701)>]
+    [<TestCase(713000.0<micrometre>, 2.339238845144)>]
+    [<TestCase(987600.0<micrometre>, 3.240157480315)>]
+    let ``Convert known Micrometres to Feet`` (input, expectation) = 
+        micrometre.toFeet input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Micrometres to Yards and back`` () =
+        let property value =
+            let convertTo = micrometre.toYards (micrometre.create value)
+            let convertBack = yard.toMicrometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.13e+6<micrometre>, 7.797462817148)>]
+    [<TestCase(8.125e+6<micrometre>, 8.885608048994)>]
+    [<TestCase(6.4e+6<micrometre>, 6.999125109361)>]
+    let ``Convert known Micrometres to Yards`` (input, expectation) = 
+        micrometre.toYards input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Micrometres to Miles and back`` () =
+        let property value =
+            let convertTo = micrometre.toMiles (micrometre.create value)
+            let convertBack = mile.toMicrometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.3e+9<micrometre>, 2.050524934383)>]
+    [<TestCase(1.7e+9<micrometre>, 1.056331026803)>]
+    [<TestCase(4219500000.0<micrometre>, 2.621875745645)>]
+    let ``Convert known Micrometres to Miles`` (input, expectation) = 
+        micrometre.toMiles input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Micrometres to Nautical Miles and back`` () =
+        let property value =
+            let convertTo = micrometre.toNauticalMiles (micrometre.create value)
+            let convertBack = NM.toMicrometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5e+9<micrometre>, 1.349892008639)>]
+    [<TestCase(6.4e+9<micrometre>, 3.455723542117)>]
+    [<TestCase(8.125e+9<micrometre>, 4.387149028078)>]
+    let ``Convert known Micrometres to Nautical Miles`` (input, expectation) = 
+        micrometre.toNauticalMiles input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Micrometres to Nanometres and back`` () =
+        let property value =
+            let convertTo = micrometre.toNanometres (micrometre.create value)
+            let convertBack = nanometre.toMicrometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1<micrometre>, 8100.0)>]
+    [<TestCase(7.89<micrometre>, 7890.0)>]
+    [<TestCase(6.7<micrometre>, 6700.0)>]
+    let ``Convert known Micrometres to Nanometres`` (input, expectation) = 
+        micrometre.toNanometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Miles to Millimetres and back`` () =
         let property value =
             let convertTo = mile.toMillimetres (mile.create value)
@@ -878,6 +1238,42 @@ module LengthTests =
     [<TestCase(1.2<mile>, 1.04277)>]
     let ``Convert known Miles to Nautical Miles`` (input, expectation) = 
         mile.toNauticalMiles input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Miles to Micrometres and back`` () =
+        let property value =
+            let convertTo = mile.toMicrometres (mile.create value)
+            let convertBack = micrometre.toMiles convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00008125<mile>, 130759.2)>]
+    [<TestCase(0.0000713<mile>, 114746.2272)>]
+    [<TestCase(0.00012<mile>, 193121.28)>]
+    let ``Convert known Miles to Micrometres`` (input, expectation) = 
+        mile.toMicrometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Miles to Nanometres and back`` () =
+        let property value =
+            let convertTo = mile.toNanometres (mile.create value)
+            let convertBack = nanometre.toMiles convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234e-7<mile>, 198593.0496)>]
+    [<TestCase(7.0e-8<mile>, 112654.08)>]
+    [<TestCase(5.08e-7<mile>, 817546.752)>]
+    let ``Convert known Miles to Nanometres`` (input, expectation) = 
+        mile.toNanometres input
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
@@ -1025,6 +1421,222 @@ module LengthTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Millimetres to Micrometres and back`` () =
+        let property value =
+            let convertTo = mm.toMicrometres (mm.create value)
+            let convertBack = micrometre.toMillimetres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<mm>, 6700.0)>]
+    [<TestCase(90.9<mm>, 90900.0)>]
+    [<TestCase(12.0<mm>, 12000.0)>]
+    let ``Convert known Millimetres to Micrometres`` (input, expectation) = 
+        mm.toMicrometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Millimetres to Nanometres and back`` () =
+        let property value =
+            let convertTo = mm.toNanometres (mm.create value)
+            let convertBack = nanometre.toMillimetres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.713<mm>, 713000.0)>]
+    [<TestCase(0.33<mm>, 330000.0)>]
+    [<TestCase(0.64<mm>, 640000.0)>]
+    let ``Convert known Millimetres to Nanometres`` (input, expectation) = 
+        mm.toNanometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Nanometres to Millimetres and back`` () =
+        let property value =
+            let convertTo = nanometre.toMillimetres (nanometre.create value)
+            let convertBack = mm.toNanometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.4e+6<nanometre>, 6.4)>]
+    [<TestCase(9.09e+6<nanometre>, 9.09)>]
+    [<TestCase(3.66e+6<nanometre>, 3.66)>]
+    let ``Convert known Nanometres to Millimetres`` (input, expectation) = 
+        nanometre.toMillimetres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Nanometres to Centimetres and back`` () =
+        let property value =
+            let convertTo = nanometre.toCentimetres (nanometre.create value)
+            let convertBack = cm.toNanometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8.1e+7<nanometre>, 8.1)>]
+    [<TestCase(1.7e+7<nanometre>, 1.7)>]
+    [<TestCase(9.876e+7<nanometre>, 9.876)>]
+    let ``Convert known Nanometres to Centimetres`` (input, expectation) = 
+        nanometre.toCentimetres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Nanometres to Metres and back`` () =
+        let property value =
+            let convertTo = nanometre.toMetres (nanometre.create value)
+            let convertBack = m.toNanometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89e+9<nanometre>, 7.89)>]
+    [<TestCase(5.08e+9<nanometre>, 5.08)>]
+    [<TestCase(8.1e+9<nanometre>, 8.1)>]
+    let ``Convert known Nanometres to Metres`` (input, expectation) = 
+        nanometre.toMetres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Nanometres to Kilometres and back`` () =
+        let property value =
+            let convertTo = nanometre.toKilometres (nanometre.create value)
+            let convertBack = km.toNanometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.555e+12<nanometre>, 5.555)>]
+    [<TestCase(1.2e+12<nanometre>, 1.2)>]
+    [<TestCase(4219500000000.0<nanometre>, 4.2195)>]
+    let ``Convert known Nanometres to Kilometres`` (input, expectation) = 
+        nanometre.toKilometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Nanometres to Inches and back`` () =
+        let property value =
+            let convertTo = nanometre.toInches (nanometre.create value)
+            let convertBack = inch.toNanometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.234e+8<nanometre>, 4.858267716535)>]
+    [<TestCase(1.7e+8<nanometre>, 6.692913385827)>]
+    [<TestCase(6.7e+7<nanometre>, 2.637795275591)>]
+    let ``Convert known Nanometres to Inches`` (input, expectation) = 
+        nanometre.toInches input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Nanometres to Feet and back`` () =
+        let property value =
+            let convertTo = nanometre.toFeet (nanometre.create value)
+            let convertBack = ft.toNanometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+9<nanometre>, 3.937007874016)>]
+    [<TestCase(5.555e+8<nanometre>, 1.82250656168)>]
+    [<TestCase(2.5e+9<nanometre>, 8.202099737533)>]
+    let ``Convert known Nanometres to Feet`` (input, expectation) = 
+        nanometre.toFeet input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Nanometres to Yards and back`` () =
+        let property value =
+            let convertTo = nanometre.toYards (nanometre.create value)
+            let convertBack = yard.toNanometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.1e+9<nanometre>, 1.202974628171)>]
+    [<TestCase(4219500000.0<nanometre>, 4.614501312336)>]
+    [<TestCase(3.3e+9<nanometre>, 3.608923884514)>]
+    let ``Convert known Nanometres to Yards`` (input, expectation) = 
+        nanometre.toYards input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Nanometres to Miles and back`` () =
+        let property value =
+            let convertTo = nanometre.toMiles (nanometre.create value)
+            let convertBack = mile.toNanometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(9.09e+12<nanometre>, 5.648264137437)>]
+    [<TestCase(9.876e+12<nanometre>, 6.136661894536)>]
+    [<TestCase(8.1e+12<nanometre>, 5.033106657122)>]
+    let ``Convert known Nanometres to Miles`` (input, expectation) = 
+        nanometre.toMiles input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Nanometres to Nautical Miles and back`` () =
+        let property value =
+            let convertTo = nanometre.toNauticalMiles (nanometre.create value)
+            let convertBack = NM.toNanometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5.08e+12<nanometre>, 2.742980561555)>]
+    [<TestCase(7.0e+12<nanometre>, 3.77969762419)>]
+    [<TestCase(9.876e+12<nanometre>, 5.332613390929)>]
+    let ``Convert known Nanometres to Nautical Miles`` (input, expectation) = 
+        nanometre.toNauticalMiles input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Nanometres to Micrometres and back`` () =
+        let property value =
+            let convertTo = nanometre.toMicrometres (nanometre.create value)
+            let convertBack = micrometre.toNanometres convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(8100.0<nanometre>, 8.1)>]
+    [<TestCase(7890.0<nanometre>, 7.89)>]
+    [<TestCase(5555.0<nanometre>, 5.555)>]
+    let ``Convert known Nanometres to Micrometres`` (input, expectation) = 
+        nanometre.toMicrometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Nautical Miles to Millimetres and back`` () =
         let property value =
             let convertTo = NM.toMillimetres (NM.create value)
@@ -1169,6 +1781,42 @@ module LengthTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Nautical Miles to Micrometres and back`` () =
+        let property value =
+            let convertTo = NM.toMicrometres (NM.create value)
+            let convertBack = micrometre.toNauticalMiles convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00025<NM>, 463000.0)>]
+    [<TestCase(0.0001234<NM>, 228536.8)>]
+    [<TestCase(0.00012<NM>, 222240.0)>]
+    let ``Convert known Nautical Miles to Micrometres`` (input, expectation) = 
+        NM.toMicrometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Nautical Miles to Nanometres and back`` () =
+        let property value =
+            let convertTo = NM.toNanometres (NM.create value)
+            let convertBack = nanometre.toNauticalMiles convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.5e-7<NM>, 277800.0)>]
+    [<TestCase(3.3e-7<NM>, 611160.0)>]
+    [<TestCase(8.125e-8<NM>, 150475.0)>]
+    let ``Convert known Nautical Miles to Nanometres`` (input, expectation) = 
+        NM.toNanometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Yards to Millimetres and back`` () =
         let property value =
             let convertTo = yard.toMillimetres (yard.create value)
@@ -1310,5 +1958,41 @@ module LengthTests =
     [<TestCase(71928.0<yard>, 35.513479)>]
     let ``Convert known Yards to Nautical Miles`` (input, expectation) = 
         yard.toNauticalMiles input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Yards to Micrometres and back`` () =
+        let property value =
+            let convertTo = yard.toMicrometres (yard.create value)
+            let convertBack = micrometre.toYards convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.7<yard>, 640080.0)>]
+    [<TestCase(0.713<yard>, 651967.2)>]
+    [<TestCase(0.789<yard>, 721461.6)>]
+    let ``Convert known Yards to Micrometres`` (input, expectation) = 
+        yard.toMicrometres input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Yards to Nanometres and back`` () =
+        let property value =
+            let convertTo = yard.toNanometres (yard.create value)
+            let convertBack = nanometre.toYards convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.00017<yard>, 155448.0)>]
+    [<TestCase(0.00025<yard>, 228600.0)>]
+    [<TestCase(0.000909<yard>, 831189.6)>]
+    let ``Convert known Yards to Nanometres`` (input, expectation) = 
+        yard.toNanometres input
         |> should (equalWithin 0.01) expectation
 

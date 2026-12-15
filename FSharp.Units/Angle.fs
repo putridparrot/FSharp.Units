@@ -25,6 +25,8 @@ module Angle =
         static member toMinuteOfArc(value : float<deg>) = arcmin.create(float value * 60.0)
         /// Converts the supplied Degrees value to Seconds Of Arc
         static member toSecondsOfArc(value : float<deg>) = arcseconds.create(float value * 3600.0)
+        /// Converts the supplied Degrees value to Turns
+        static member toTurns(value : float<deg>) = turn.create(float value / 360.0)
     and /// Gradians (grad) units
         [<Measure>] grad =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<grad> value
@@ -38,6 +40,8 @@ module Angle =
         static member toMinuteOfArc(value : float<grad>) = arcmin.create(float value * 54.0)
         /// Converts the supplied Gradians value to Seconds Of Arc
         static member toSecondsOfArc(value : float<grad>) = arcseconds.create(float value * 3240.0)
+        /// Converts the supplied Gradians value to Turns
+        static member toTurns(value : float<grad>) = turn.create(float value / 400.0)
     and /// Milliradians (mrad) units
         [<Measure>] mrad =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<mrad> value
@@ -51,6 +55,8 @@ module Angle =
         static member toMinuteOfArc(value : float<mrad>) = arcmin.create(float value * (60.0 * 180.0)/(1000.0 * Math.PI))
         /// Converts the supplied Milliradians value to Seconds Of Arc
         static member toSecondsOfArc(value : float<mrad>) = arcseconds.create(float value * (3600.0 * 180.0)/(1000.0 * Math.PI))
+        /// Converts the supplied Milliradians value to Turns
+        static member toTurns(value : float<mrad>) = turn.create(float value / (2000.0 * Math.PI))
     and /// Minute Of Arc (arcmin) units
         [<Measure>] arcmin =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<arcmin> value
@@ -64,6 +70,8 @@ module Angle =
         static member toMilliradians(value : float<arcmin>) = mrad.create(float value * (1000.0 * Math.PI) / (60.0 * 180.0))
         /// Converts the supplied Minute Of Arc value to Seconds Of Arc
         static member toSecondsOfArc(value : float<arcmin>) = arcseconds.create(float value * 60.0)
+        /// Converts the supplied Minute Of Arc value to Turns
+        static member toTurns(value : float<arcmin>) = turn.create(float value / 21600.0)
     and /// Radians (rad) units
         [<Measure>] rad =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<rad> value
@@ -77,6 +85,8 @@ module Angle =
         static member toMinuteOfArc(value : float<rad>) = arcmin.create(float value * (60.0 * 180.0)/Math.PI)
         /// Converts the supplied Radians value to Seconds Of Arc
         static member toSecondsOfArc(value : float<rad>) = arcseconds.create(float value * (3600.0 * 180.0)/Math.PI)
+        /// Converts the supplied Radians value to Turns
+        static member toTurns(value : float<rad>) = turn.create(float value / (2.0 * Math.PI))
     and /// Seconds Of Arc (arcseconds) units
         [<Measure>] arcseconds =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<arcseconds> value
@@ -90,3 +100,20 @@ module Angle =
         static member toMilliradians(value : float<arcseconds>) = mrad.create(float value * (1000.0 * Math.PI) / (180.0 * 3600.0))
         /// Converts the supplied Seconds Of Arc value to Minute Of Arc
         static member toMinuteOfArc(value : float<arcseconds>) = arcmin.create(float value / 60.0)
+        /// Converts the supplied Seconds Of Arc value to Turns
+        static member toTurns(value : float<arcseconds>) = turn.create(float value / 1.296e+6)
+    and /// Turns (turn) units
+        [<Measure>] turn =
+        static member create(value : float) = LanguagePrimitives.FloatWithMeasure<turn> value
+        /// Converts the supplied Turns value to Degrees
+        static member toDegrees(value : float<turn>) = deg.create(float value * 360.0)
+        /// Converts the supplied Turns value to Radians
+        static member toRadians(value : float<turn>) = rad.create(float value * 2.0 * Math.PI)
+        /// Converts the supplied Turns value to Gradians
+        static member toGradians(value : float<turn>) = grad.create(float value * 400.0)
+        /// Converts the supplied Turns value to Milliradians
+        static member toMilliradians(value : float<turn>) = mrad.create(float value * 2000.0 * Math.PI)
+        /// Converts the supplied Turns value to Minute Of Arc
+        static member toMinuteOfArc(value : float<turn>) = arcmin.create(float value * 21600.0)
+        /// Converts the supplied Turns value to Seconds Of Arc
+        static member toSecondsOfArc(value : float<turn>) = arcseconds.create(float value * 1.296e+6)

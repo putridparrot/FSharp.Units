@@ -407,7 +407,7 @@ module AreaTests =
 
     [<TestCase(678900000.0<inch2>, 0.437999124)>]
     [<TestCase(10000000000.0<inch2>, 6.4516)>]
-    [<TestCase(9e12<inch2>, 5806.44)>]
+    [<TestCase(9.0e12<inch2>, 5806.44)>]
     let ``Convert known Square Inches to Square Kilometres`` (input, expectation) = 
         inch2.toSquareKilometres input
         |> should (equalWithin 0.01) expectation
@@ -443,7 +443,7 @@ module AreaTests =
 
     [<TestCase(1007008000.0<inch2>, 0.2508433450668)>]
     [<TestCase(1.2e12<inch2>, 298.9172023262932)>]
-    [<TestCase(250e7<inch2>, 0.6227441715131)>]
+    [<TestCase(250.0e7<inch2>, 0.6227441715131)>]
     let ``Convert known Square Inches to Square Miles`` (input, expectation) = 
         inch2.toSquareMiles input
         |> should (equalWithin 0.01) expectation
@@ -461,7 +461,7 @@ module AreaTests =
 
     [<TestCase(900.0<inch2>, 0.694444)>]
     [<TestCase(15000.0<inch2>, 11.574074)>]
-    [<TestCase(3e6<inch2>, 2314.814815)>]
+    [<TestCase(3.0e6<inch2>, 2314.814815)>]
     let ``Convert known Square Inches to Square Yards`` (input, expectation) = 
         inch2.toSquareYards input
         |> should (equalWithin 0.01) expectation
@@ -514,7 +514,7 @@ module AreaTests =
         Check.QuickThrowOnFailure (testRange property)
 
     [<TestCase(900100.0<inch2>, 0.143496199)>]
-    [<TestCase(5e6<inch2>, 0.7971125395)>]
+    [<TestCase(5.0e6<inch2>, 0.7971125395)>]
     [<TestCase(12345678.0<inch2>, 1.9681789486)>]
     let ``Convert known Square Inches to Acres`` (input, expectation) = 
         inch2.toAcres input

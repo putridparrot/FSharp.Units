@@ -83,7 +83,7 @@ module Area =
         [<Measure>] km2 =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<km2> value
         /// Converts the supplied Square Kilometres value to Square Metres
-        static member toSquareMetres(value : float<km2>) = m2.create(float value * 1e+6)
+        static member toSquareMetres(value : float<km2>) = m2.create(float value * 1.0e+6)
         /// Converts the supplied Square Kilometres value to Square Miles
         static member toSquareMiles(value : float<km2>) = mile2.create(float value / 2.58999)
         /// Converts the supplied Square Kilometres value to Square Yards
@@ -100,7 +100,7 @@ module Area =
         [<Measure>] m2 =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<m2> value
         /// Converts the supplied Square Metres value to Square Kilometres
-        static member toSquareKilometres(value : float<m2>) = km2.create(float value / 1e+6)
+        static member toSquareKilometres(value : float<m2>) = km2.create(float value / 1.0e+6)
         /// Converts the supplied Square Metres value to Square Miles
         static member toSquareMiles(value : float<m2>) = mile2.create(float value / 2589988.10)
         /// Converts the supplied Square Metres value to Square Yards

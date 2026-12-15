@@ -17,6 +17,186 @@ module PowerTests =
 
 
     [<Property>]
+    let ``From Btu Per Hour to Mechanical Horse Power and back`` () =
+        let property value =
+            let convertTo = btuh.toMechanicalHorsePower (btuh.create value)
+            let convertBack = hp.toBtuPerHour convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19990.0<btuh>, 7.856365430655)>]
+    [<TestCase(12000.0<btuh>, 4.716177347066)>]
+    [<TestCase(4219.5<btuh>, 1.658325859662)>]
+    let ``Convert known Btu Per Hour to Mechanical Horse Power`` (input, expectation) = 
+        btuh.toMechanicalHorsePower input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Btu Per Hour to Metric Horse Power and back`` () =
+        let property value =
+            let convertTo = btuh.toMetricHorsePower (btuh.create value)
+            let convertBack = ps.toBtuPerHour convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6400.0<btuh>, 2.55018087944)>]
+    [<TestCase(4219.5<btuh>, 1.6813262845)>]
+    [<TestCase(8125.0<btuh>, 3.237534319602)>]
+    let ``Convert known Btu Per Hour to Metric Horse Power`` (input, expectation) = 
+        btuh.toMetricHorsePower input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Btu Per Hour to Watts and back`` () =
+        let property value =
+            let convertTo = btuh.toWatts (btuh.create value)
+            let convertBack = W.toBtuPerHour convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.0<btuh>, 2.051497491206)>]
+    [<TestCase(123.4<btuh>, 36.16497005925)>]
+    [<TestCase(90.9<btuh>, 26.64016027866)>]
+    let ``Convert known Btu Per Hour to Watts`` (input, expectation) = 
+        btuh.toWatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Btu Per Hour to Kilowatts and back`` () =
+        let property value =
+            let convertTo = btuh.toKilowatts (btuh.create value)
+            let convertBack = kW.toBtuPerHour convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4219.5<btuh>, 1.236613380592)>]
+    [<TestCase(7130.0<btuh>, 2.089596730328)>]
+    [<TestCase(6700.0<btuh>, 1.963576170154)>]
+    let ``Convert known Btu Per Hour to Kilowatts`` (input, expectation) = 
+        btuh.toKilowatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Btu Per Hour to Megawatts and back`` () =
+        let property value =
+            let convertTo = btuh.toMegawatts (btuh.create value)
+            let convertBack = MW.toBtuPerHour convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3.66e+6<btuh>, 1.07264011683)>]
+    [<TestCase(9.876e+6<btuh>, 2.894369889021)>]
+    [<TestCase(7.13e+6<btuh>, 2.089596730328)>]
+    let ``Convert known Btu Per Hour to Megawatts`` (input, expectation) = 
+        btuh.toMegawatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilowatts to Mechanical Horse Power and back`` () =
+        let property value =
+            let convertTo = kW.toMechanicalHorsePower (kW.create value)
+            let convertBack = hp.toKilowatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<kW>, 3.352555223988)>]
+    [<TestCase(7.0<kW>, 9.387154627165)>]
+    [<TestCase(90.9<kW>, 121.8989079442)>]
+    let ``Convert known Kilowatts to Mechanical Horse Power`` (input, expectation) = 
+        kW.toMechanicalHorsePower input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilowatts to Metric Horse Power and back`` () =
+        let property value =
+            let convertTo = kW.toMetricHorsePower (kW.create value)
+            let convertBack = ps.toKilowatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(90.9<kW>, 123.5896050129)>]
+    [<TestCase(12.0<kW>, 16.31545940765)>]
+    [<TestCase(71.3<kW>, 96.94102131377)>]
+    let ``Convert known Kilowatts to Metric Horse Power`` (input, expectation) = 
+        kW.toMetricHorsePower input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilowatts to Watts and back`` () =
+        let property value =
+            let convertTo = kW.toWatts (kW.create value)
+            let convertBack = W.toKilowatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(19.99<kW>, 19990.0)>]
+    [<TestCase(3.3<kW>, 3300.0)>]
+    [<TestCase(2.5<kW>, 2500.0)>]
+    let ``Convert known Kilowatts to Watts`` (input, expectation) = 
+        kW.toWatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilowatts to Megawatts and back`` () =
+        let property value =
+            let convertTo = kW.toMegawatts (kW.create value)
+            let convertBack = MW.toKilowatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(3300.0<kW>, 3.3)>]
+    [<TestCase(1500.0<kW>, 1.5)>]
+    [<TestCase(5080.0<kW>, 5.08)>]
+    let ``Convert known Kilowatts to Megawatts`` (input, expectation) = 
+        kW.toMegawatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Kilowatts to Btu Per Hour and back`` () =
+        let property value =
+            let convertTo = kW.toBtuPerHour (kW.create value)
+            let convertBack = btuh.toKilowatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(64.0<kW>, 218377.0645202)>]
+    [<TestCase(36.6<kW>, 124884.3837725)>]
+    [<TestCase(2.5<kW>, 8530.35408282)>]
+    let ``Convert known Kilowatts to Btu Per Hour`` (input, expectation) = 
+        kW.toBtuPerHour input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Mechanical Horse Power to Metric Horse Power and back`` () =
         let property value =
             let convertTo = hp.toMetricHorsePower (hp.create value)
@@ -35,6 +215,168 @@ module PowerTests =
         |> should (equalWithin 0.01) expectation
 
     [<Property>]
+    let ``From Mechanical Horse Power to Watts and back`` () =
+        let property value =
+            let convertTo = hp.toWatts (hp.create value)
+            let convertBack = W.toMechanicalHorsePower convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<hp>, 1864.249678956)>]
+    [<TestCase(150.0<hp>, 111854.9807373)>]
+    [<TestCase(12.0<hp>, 8948.398458987)>]
+    let ``Convert known Mechanical Horse Power to Watts`` (input, expectation) = 
+        hp.toWatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mechanical Horse Power to Kilowatts and back`` () =
+        let property value =
+            let convertTo = hp.toKilowatts (hp.create value)
+            let convertBack = kW.toMechanicalHorsePower convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(6.7<hp>, 4.996189139601)>]
+    [<TestCase(333.0<hp>, 248.3180572369)>]
+    [<TestCase(55.55<hp>, 41.4236278664)>]
+    let ``Convert known Mechanical Horse Power to Kilowatts`` (input, expectation) = 
+        hp.toKilowatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mechanical Horse Power to Megawatts and back`` () =
+        let property value =
+            let convertTo = hp.toMegawatts (hp.create value)
+            let convertBack = MW.toMechanicalHorsePower convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(4500.0<hp>, 3.35564942212)>]
+    [<TestCase(6400.0<hp>, 4.772479178127)>]
+    [<TestCase(1500.0<hp>, 1.118549807373)>]
+    let ``Convert known Mechanical Horse Power to Megawatts`` (input, expectation) = 
+        hp.toMegawatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Mechanical Horse Power to Btu Per Hour and back`` () =
+        let property value =
+            let convertTo = hp.toBtuPerHour (hp.create value)
+            let convertBack = btuh.toMechanicalHorsePower convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(81.25<hp>, 206735.2281836)>]
+    [<TestCase(150.0<hp>, 381665.0366466)>]
+    [<TestCase(333.0<hp>, 847296.3813555)>]
+    let ``Convert known Mechanical Horse Power to Btu Per Hour`` (input, expectation) = 
+        hp.toBtuPerHour input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megawatts to Mechanical Horse Power and back`` () =
+        let property value =
+            let convertTo = MW.toMechanicalHorsePower (MW.create value)
+            let convertBack = hp.toMegawatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7.89<MW>, 10580.6642869)>]
+    [<TestCase(8.1<MW>, 10862.27892572)>]
+    [<TestCase(90.9<MW>, 121898.9079442)>]
+    let ``Convert known Megawatts to Mechanical Horse Power`` (input, expectation) = 
+        MW.toMechanicalHorsePower input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megawatts to Metric Horse Power and back`` () =
+        let property value =
+            let convertTo = MW.toMetricHorsePower (MW.create value)
+            let convertBack = ps.toMegawatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(12.0<MW>, 16315.45940765)>]
+    [<TestCase(333.0<MW>, 452753.9985622)>]
+    [<TestCase(123.4<MW>, 167777.3075753)>]
+    let ``Convert known Megawatts to Metric Horse Power`` (input, expectation) = 
+        MW.toMetricHorsePower input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megawatts to Watts and back`` () =
+        let property value =
+            let convertTo = MW.toWatts (MW.create value)
+            let convertBack = W.toMegawatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.45<MW>, 450000.0)>]
+    [<TestCase(0.17<MW>, 170000.0)>]
+    [<TestCase(0.8125<MW>, 812500.0)>]
+    let ``Convert known Megawatts to Watts`` (input, expectation) = 
+        MW.toWatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megawatts to Kilowatts and back`` () =
+        let property value =
+            let convertTo = MW.toKilowatts (MW.create value)
+            let convertBack = kW.toMegawatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(71.3<MW>, 71300.0)>]
+    [<TestCase(90.9<MW>, 90900.0)>]
+    [<TestCase(7.89<MW>, 7890.0)>]
+    let ``Convert known Megawatts to Kilowatts`` (input, expectation) = 
+        MW.toKilowatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Megawatts to Btu Per Hour and back`` () =
+        let property value =
+            let convertTo = MW.toBtuPerHour (MW.create value)
+            let convertBack = btuh.toMegawatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(0.05555<MW>, 189544.4677203)>]
+    [<TestCase(0.1999<MW>, 682087.1124623)>]
+    [<TestCase(0.081<MW>, 276383.4722834)>]
+    let ``Convert known Megawatts to Btu Per Hour`` (input, expectation) = 
+        MW.toBtuPerHour input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
     let ``From Metric Horse Power to Mechanical Horse Power and back`` () =
         let property value =
             let convertTo = ps.toMechanicalHorsePower (ps.create value)
@@ -50,5 +392,167 @@ module PowerTests =
     [<TestCase(425.825<ps>, 419.9997)>]
     let ``Convert known Metric Horse Power to Mechanical Horse Power`` (input, expectation) = 
         ps.toMechanicalHorsePower input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Metric Horse Power to Watts and back`` () =
+        let property value =
+            let convertTo = ps.toWatts (ps.create value)
+            let convertBack = W.toMetricHorsePower convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(2.5<ps>, 1838.746875)>]
+    [<TestCase(5.08<ps>, 3736.33365)>]
+    [<TestCase(42.195<ps>, 31034.36975625)>]
+    let ``Convert known Metric Horse Power to Watts`` (input, expectation) = 
+        ps.toWatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Metric Horse Power to Kilowatts and back`` () =
+        let property value =
+            let convertTo = ps.toKilowatts (ps.create value)
+            let convertBack = kW.toMetricHorsePower convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(17.0<ps>, 12.50347875)>]
+    [<TestCase(4.5<ps>, 3.309744375)>]
+    [<TestCase(55.55<ps>, 40.8569555625)>]
+    let ``Convert known Metric Horse Power to Kilowatts`` (input, expectation) = 
+        ps.toKilowatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Metric Horse Power to Megawatts and back`` () =
+        let property value =
+            let convertTo = ps.toMegawatts (ps.create value)
+            let convertBack = MW.toMetricHorsePower convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(5080.0<ps>, 3.73633365)>]
+    [<TestCase(1999.0<ps>, 1.47026200125)>]
+    [<TestCase(6400.0<ps>, 4.707192)>]
+    let ``Convert known Metric Horse Power to Megawatts`` (input, expectation) = 
+        ps.toMegawatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Metric Horse Power to Btu Per Hour and back`` () =
+        let property value =
+            let convertTo = ps.toBtuPerHour (ps.create value)
+            let convertBack = btuh.toMetricHorsePower convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(123.4<ps>, 309687.836799)>]
+    [<TestCase(3.3<ps>, 8281.765489762)>]
+    [<TestCase(64.0<ps>, 160616.0579833)>]
+    let ``Convert known Metric Horse Power to Btu Per Hour`` (input, expectation) = 
+        ps.toBtuPerHour input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Watts to Mechanical Horse Power and back`` () =
+        let property value =
+            let convertTo = W.toMechanicalHorsePower (W.create value)
+            let convertBack = hp.toWatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(812.5<W>, 1.089580447796)>]
+    [<TestCase(6400.0<W>, 8.582541373408)>]
+    [<TestCase(987.6<W>, 1.324393415684)>]
+    let ``Convert known Watts to Mechanical Horse Power`` (input, expectation) = 
+        W.toMechanicalHorsePower input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Watts to Metric Horse Power and back`` () =
+        let property value =
+            let convertTo = W.toMetricHorsePower (W.create value)
+            let convertBack = ps.toWatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1200.0<W>, 1.631545940765)>]
+    [<TestCase(5080.0<W>, 6.906877815904)>]
+    [<TestCase(3660.0<W>, 4.976215119332)>]
+    let ``Convert known Watts to Metric Horse Power`` (input, expectation) = 
+        W.toMetricHorsePower input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Watts to Kilowatts and back`` () =
+        let property value =
+            let convertTo = W.toKilowatts (W.create value)
+            let convertBack = kW.toWatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(7000.0<W>, 7.0)>]
+    [<TestCase(3660.0<W>, 3.66)>]
+    [<TestCase(1100.0<W>, 1.1)>]
+    let ``Convert known Watts to Kilowatts`` (input, expectation) = 
+        W.toKilowatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Watts to Megawatts and back`` () =
+        let property value =
+            let convertTo = W.toMegawatts (W.create value)
+            let convertBack = MW.toWatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(1.2e+6<W>, 1.2)>]
+    [<TestCase(6.4e+6<W>, 6.4)>]
+    [<TestCase(9.09e+6<W>, 9.09)>]
+    let ``Convert known Watts to Megawatts`` (input, expectation) = 
+        W.toMegawatts input
+        |> should (equalWithin 0.01) expectation
+
+    [<Property>]
+    let ``From Watts to Btu Per Hour and back`` () =
+        let property value =
+            let convertTo = W.toBtuPerHour (W.create value)
+            let convertBack = btuh.toWatts convertTo
+
+            convertBack
+            |> should (equalWithin 0.01) value
+
+        Check.QuickThrowOnFailure (testRange property)
+
+    [<TestCase(150.0<W>, 511.8212449692)>]
+    [<TestCase(3.3<W>, 11.26006738932)>]
+    [<TestCase(6.7<W>, 22.86134894196)>]
+    let ``Convert known Watts to Btu Per Hour`` (input, expectation) = 
+        W.toBtuPerHour input
         |> should (equalWithin 0.01) expectation
 

@@ -52,22 +52,22 @@ module Energy =
         /// Converts the supplied Calories value to Foot Pounds
         static member toFootPounds(value : float<cal>) = ftlb.create(float value * 3.08596)
         /// Converts the supplied Calories value to Electronvolts
-        static member toElectronvolts(value : float<cal>) = eV.create(float value * 2.6131936951817e+19)
+        static member toElectronvolts(value : float<cal>) = eV.create(float value * 2.6114473967543831e+19)
     and /// Electronvolts (eV) units
         [<Measure>] eV =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<eV> value
         /// Converts the supplied Electronvolts value to Kilojoules
         static member toKilojoules(value : float<eV>) = kJ.create(float value / 6241509744511500156928.00)
         /// Converts the supplied Electronvolts value to Kilocalories
-        static member toKilocalories(value : float<eV>) = kCal.create(float value / 26131952998320305078272.00)
+        static member toKilocalories(value : float<eV>) = kCal.create(float value / 2.6114473967543831e+22)
         /// Converts the supplied Electronvolts value to Joules
         static member toJoules(value : float<eV>) = J.create(float value / 6241509343300000000.0)
         /// Converts the supplied Electronvolts value to Btu
         static member toBtu(value : float<eV>) = btu.create(float value / 6585141385224143241216.0)
         /// Converts the supplied Electronvolts value to Calories
-        static member toCalories(value : float<eV>) = cal.create(float value / 2.6131936951817e+19)
+        static member toCalories(value : float<eV>) = cal.create(float value / 2.6114473967543831e+19)
         /// Converts the supplied Electronvolts value to US Therms
-        static member toUSTherms(value : float<eV>) = ustherm.create(float value / 6.5835660010911e+26)
+        static member toUSTherms(value : float<eV>) = ustherm.create(float value / 6.5835687377775102e+26)
         /// Converts the supplied Electronvolts value to Watt Hours
         static member toWattHours(value : float<eV>) = Wh.create(float value / 2.2469422907138e+22)
         /// Converts the supplied Electronvolts value to Kilowatt Hours
@@ -88,7 +88,7 @@ module Energy =
         /// Converts the supplied Foot Pounds value to Calories
         static member toCalories(value : float<ftlb>) = cal.create(float value / 3.08596)
         /// Converts the supplied Foot Pounds value to US Therms
-        static member toUSTherms(value : float<ftlb>) = ustherm.create(float value / 77816937.099186)
+        static member toUSTherms(value : float<ftlb>) = ustherm.create(float value / 77798350.530625661)
         /// Converts the supplied Foot Pounds value to Watt Hours
         static member toWattHours(value : float<ftlb>) = Wh.create(float value / 2655.22)
         /// Converts the supplied Foot Pounds value to Kilowatt Hours
@@ -136,7 +136,7 @@ module Energy =
         /// Converts the supplied Kilocalories value to Foot Pounds
         static member toFootPounds(value : float<kCal>) = ftlb.create(float value * 3085.96)
         /// Converts the supplied Kilocalories value to Electronvolts
-        static member toElectronvolts(value : float<kCal>) = eV.create(float value * 26131952998320305078272.00)
+        static member toElectronvolts(value : float<kCal>) = eV.create(float value * 2.6114473967543831e+22)
     and /// Kilojoules (kJ) units
         [<Measure>] kJ =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<kJ> value
@@ -149,7 +149,7 @@ module Energy =
         /// Converts the supplied Kilojoules value to Calories
         static member toCalories(value : float<kJ>) = cal.create(float value * 239.0057)
         /// Converts the supplied Kilojoules value to US Therms
-        static member toUSTherms(value : float<kJ>) = ustherm.create(float value / 105480.04)
+        static member toUSTherms(value : float<kJ>) = ustherm.create(float value / 105480.4)
         /// Converts the supplied Kilojoules value to Watt Hours
         static member toWattHours(value : float<kJ>) = Wh.create(float value / 3.6)
         /// Converts the supplied Kilojoules value to Kilowatt Hours
@@ -183,7 +183,7 @@ module Energy =
         [<Measure>] ustherm =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<ustherm> value
         /// Converts the supplied US Therms value to Kilojoules
-        static member toKilojoules(value : float<ustherm>) = kJ.create(float value * 105480.04)
+        static member toKilojoules(value : float<ustherm>) = kJ.create(float value * 105480.4)
         /// Converts the supplied US Therms value to Kilocalories
         static member toKilocalories(value : float<ustherm>) = kCal.create(float value * 25210.44007218)
         /// Converts the supplied US Therms value to Joules
@@ -197,9 +197,9 @@ module Energy =
         /// Converts the supplied US Therms value to Kilowatt Hours
         static member toKilowattHours(value : float<ustherm>) = kWh.create(float value * 29.3001)
         /// Converts the supplied US Therms value to Foot Pounds
-        static member toFootPounds(value : float<ustherm>) = ftlb.create(float value * 77816937.099186)
+        static member toFootPounds(value : float<ustherm>) = ftlb.create(float value * 77798350.530625661)
         /// Converts the supplied US Therms value to Electronvolts
-        static member toElectronvolts(value : float<ustherm>) = eV.create(float value * 6.5835660010911e+26)
+        static member toElectronvolts(value : float<ustherm>) = eV.create(float value * 6.5835687377775102e+26)
     and /// Watt Hours (Wh) units
         [<Measure>] Wh =
         static member create(value : float) = LanguagePrimitives.FloatWithMeasure<Wh> value
